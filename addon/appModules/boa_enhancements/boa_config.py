@@ -56,8 +56,16 @@ DEFAULT_CONFIG = {
 		"fix_list_double_read": True,
 		"document_analyzer": True,
 		"format_auditor": True,
-		"read_word_notes_inline": "native",
-		"elements_organizer": True
+		"elements_dissector": True,
+		"footnote_reading_mode": "inline",
+		"endnote_reading_mode": "native",
+		"comment_reading_mode": "native",
+		"sayall_reading_mode": "off",
+		"sayall_read_footnotes": True,
+		"sayall_read_endnotes": True,
+		"sayall_read_comments": False,
+		"sayall_ignore_resolved": True,
+		"on_demand_notes_inspection": True
 	}
 }
 
@@ -90,7 +98,15 @@ def load_config():
 							# If the user had a saved preference for this feature, apply it
 							if feature in saved_config[app]:
 								val = saved_config[app][feature]
-								if feature in ["auto_announce_first_block", "end_of_data_radar", "read_word_notes_inline", "canvas_audio_mode"]:
+								if feature in [
+									"auto_announce_first_block",
+									"end_of_data_radar",
+									"canvas_audio_mode",
+									"footnote_reading_mode",
+									"endnote_reading_mode",
+									"comment_reading_mode",
+									"sayall_reading_mode"
+								]:
 									if feature == "auto_announce_first_block":
 										if val is True:
 											val = "one_time"
@@ -102,17 +118,48 @@ def load_config():
 											val = "counta"
 										elif val is False or val == "False":
 											val = "off"
-									elif feature == "read_word_notes_inline":
-										if val is True:
-											val = "inline"
-										elif val is False:
-											val = "native"
 									elif feature == "canvas_audio_mode":
 										if val not in ["default", "default_sound", "canvas", "canvas_sound"]:
 											val = "default"
+									elif feature in ["footnote_reading_mode", "endnote_reading_mode", "comment_reading_mode"]:
+										if val in (True, "inline"):
+											val = "inline"
+										elif val == "inline_beeps":
+											val = "inline_beeps"
+										elif val in (False, "native", "off"):
+											val = "native"
+										else:
+											val = "inline" if feature == "footnote_reading_mode" else "native"
+									elif feature == "sayall_reading_mode":
+										if val not in ["off", "speech", "earcons"]:
+											val = "off"
 									_current_config[app][feature] = str(val)
 								else:
 									_current_config[app][feature] = bool(val)
+
+						# Migrate legacy elements_organizer key to elements_dissector
+						if app == "word" and "elements_dissector" not in saved_config[app] and "elements_organizer" in saved_config[app]:
+							_current_config[app]["elements_dissector"] = bool(saved_config[app]["elements_organizer"])
+
+						# Migrate legacy read_word_notes_inline key
+						if app == "word" and "read_word_notes_inline" in saved_config[app]:
+							legacy_notes_val = saved_config[app]["read_word_notes_inline"]
+							if "footnote_reading_mode" not in saved_config[app]:
+								if legacy_notes_val in (True, "inline"):
+									_current_config[app]["footnote_reading_mode"] = "inline"
+								elif legacy_notes_val == "inline_beeps":
+									_current_config[app]["footnote_reading_mode"] = "inline_beeps"
+								else:
+									_current_config[app]["footnote_reading_mode"] = "native"
+
+						# Migrate legacy inline_read_* keys
+						if app == "word":
+							if "inline_read_footnotes" in saved_config[app] and "footnote_reading_mode" not in saved_config[app]:
+								_current_config[app]["footnote_reading_mode"] = "inline" if saved_config[app]["inline_read_footnotes"] else "native"
+							if "inline_read_endnotes" in saved_config[app] and "endnote_reading_mode" not in saved_config[app]:
+								_current_config[app]["endnote_reading_mode"] = "inline" if saved_config[app]["inline_read_endnotes"] else "native"
+							if "inline_read_comments" in saved_config[app] and "comment_reading_mode" not in saved_config[app]:
+								_current_config[app]["comment_reading_mode"] = "inline" if saved_config[app]["inline_read_comments"] else "native"
 		except Exception as e:
 			log.error(f"BOA Config: Failed to load config from {CONFIG_FILE}: {e}")
 
@@ -141,6 +188,17 @@ def get_feature_state(app, feature):
 	"""
 	if _current_config is None:
 		load_config()
+	if app == "word":
+		if feature == "elements_organizer":
+			feature = "elements_dissector"
+		elif feature == "read_word_notes_inline":
+			return _current_config.get(app, {}).get("footnote_reading_mode", "inline")
+		elif feature == "inline_read_footnotes":
+			return _current_config.get(app, {}).get("footnote_reading_mode", "inline") in ("inline", "inline_beeps")
+		elif feature == "inline_read_endnotes":
+			return _current_config.get(app, {}).get("endnote_reading_mode", "native") in ("inline", "inline_beeps")
+		elif feature == "inline_read_comments":
+			return _current_config.get(app, {}).get("comment_reading_mode", "native") in ("inline", "inline_beeps")
 	return _current_config.get(app, {}).get(feature, True)
 
 def set_feature_state(app, feature, state):
@@ -152,7 +210,15 @@ def set_feature_state(app, feature, state):
 	if _current_config is None:
 		load_config()
 	if app in _current_config and feature in _current_config[app]:
-		if feature in ["auto_announce_first_block", "end_of_data_radar", "read_word_notes_inline", "canvas_audio_mode"]:
+		if feature in [
+			"auto_announce_first_block",
+			"end_of_data_radar",
+			"canvas_audio_mode",
+			"footnote_reading_mode",
+			"endnote_reading_mode",
+			"comment_reading_mode",
+			"sayall_reading_mode"
+		]:
 			_current_config[app][feature] = str(state)
 		else:
 			_current_config[app][feature] = bool(state)

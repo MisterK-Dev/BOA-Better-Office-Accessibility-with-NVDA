@@ -122,8 +122,16 @@ reads if cell or range selected or unselected.
 #### 2 Formatting Auditor
 * **Word: Formatting Auditor (`NVDA+E`, then `F`):** Scans your Word document for formatting inconsistencies to ensure visual standards.
 
-#### 3 Foot note reader:
-* **Word: Automated Footnote Announcer:** Footnotes will now be automatically announced inline as you read, depending on your custom BOA settings. *(Note: Support for endnotes and comments is planned for a future release).*
+#### 3. Footnotes, Endnotes & Comments Reading & Editing Engine
+* **Continuous & Inline Reading:** Automatically reads Footnotes, Endnotes, and Comments inline as you navigate. Includes an optional **Acoustic Earcon Mode** that frames annotations with pleasant high- and low-pitch beeps to cleanly distinguish notes from body text.
+* **On-Demand Inspection & Quick Editing:**
+  - **Footnotes (`NVDA+E`, then `N`):** Single tap reads the footnote at the cursor; quick double-tap opens the accessible **Footnote Editor** dialog.
+  - **Endnotes (`NVDA+E`, then `Shift+N`):** Single tap reads the endnote at the cursor; quick double-tap opens the accessible **Endnote Editor** dialog.
+  - **Comments & Replies (`NVDA+E`, then `C`):** Single tap reads the comment, author, and replies count at the cursor; quick double-tap opens the **Comment Editor & Thread Viewer**.
+  - *Full Customization:* All on-demand scripts are fully exposed in NVDA's Input Gestures dialog under `BOA (Better Office Accessibility)`.
+
+#### 4. Document Elements Dissector
+* **Word: Document Elements Dissector (`NVDA+E`, then `E`):** Surgically inspects, navigates, and modifies document elements (comments, revisions, footnotes, tables, equations, citations, bookmarks, etc.) in Word. A comprehensive, non-blocking navigation and inspection workstation supporting 20 distinct element types with live text preview, in-place actions, and conflict-free shortcuts.
 
 ### Infrastructure & Technical Mechanisms
 
@@ -162,6 +170,16 @@ To prevent keystroke conflicts with other NVDA plugins, BOA uses a **Command Pre
 ---
 
 ## 🛠️ Changelog
+### Version 3.0.0
+#### New Features
+* **Word: Document Elements Dissector (`NVDA+E`, then `E`):** A comprehensive, non-blocking navigation and surgical inspection workstation for Microsoft Word documents. Provides instant background scanning and dissection across 20 distinct element types (Comments, Revisions, Footnotes, Endnotes, Bookmarks, Headings, Tables, Hyperlinks, Fields, Form Fields, Content Controls, Drawing Shapes, Inline Shapes, Frames, Sections, Spelling Errors, Grammatical Errors, Math Equations, Citations & References, and Captions) with live text preview, in-place actions, and conflict-free keyboard shortcuts.
+* **STEM & Academic Package:** Integrated native support for Math Equations (`doc.OMaths`) with linear UnicodeMath preview, Citations & References (`wdFieldCitation`) cross-referenced against `doc.Bibliography.Sources`, and numbered Captions (`wdFieldSequence`) with adjacent object proximity audits.
+* **Interactive Action Engines:** Built-in Revision management (`&Accept` `Alt+A`, `Re&ject` `Alt+J`), in-place Comment text and author modification (`Alt+M` / `Alt+U`), and Footnote & Endnote safe text editing protected by the Safe Rich Content Guard.
+* **Deep Metadata Expansion:** Rich PageSetup details (margins in cm, orientation, paper size), Content Control 10-type taxonomy and checkbox state, Table uniformity checks (`tbl.Uniform`), Field dual preview, FormField status/help prompts, Heading Word style names, Bookmark StoryType, Frame dimensions in cm, and Hyperlink type/sub-address targets.
+* **Empty List Accessibility:** Accessible static placeholder row and speech announcements when 0 elements are discovered in a scope.
+* **Comment Threading & Replies:** Filtered child comment replies to eliminate clutter, added reply count indicators in the list, and introduced `Ctrl+Space` to announce the latest reply.
+* **Infallible Offset Navigation:** Stored exact `[start_pos, end_pos]` offsets for all element types with decoupled post-modal COM selection and anti-freeze guards.
+
 ### Version 2.0.1
 #### UX/UI Enhancements
 * **Tabbed Settings Dialog: [inspired by Vision Assistant Pro]** Reorganized the BOA Settings Panel into accessible tabs (&Excel, &Word, and &PowerPoint) using `wx.Notebook`, vastly improving screen reader navigation and eliminating long scrolling lists.

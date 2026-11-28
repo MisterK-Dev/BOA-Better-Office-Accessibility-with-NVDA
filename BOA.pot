@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 'BOA' '3.0.0'\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
-"POT-Creation-Date: 2026-11-08 18:14+0530\n"
+"POT-Creation-Date: 2026-11-28 15:13+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,310 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#. Title for the NVDA settings dialog list and the panel title
+#. Translators: Title of the BOA general settings dialog.
+#: addon\globalPlugins\boa_settings\boa_gui.py:33
+msgid "BOA Office Enhancements"
+msgstr ""
+
+#. Translators: Options for the sheet layout announcement mode.
+#. Translators: Options for the engine used to detect the end of data.
+#: addon\globalPlugins\boa_settings\boa_gui.py:76
+#: addon\globalPlugins\boa_settings\boa_gui.py:95
+msgid "Off"
+msgstr ""
+
+#: addon\globalPlugins\boa_settings\boa_gui.py:76
+msgid "One-time Announcement"
+msgstr ""
+
+#: addon\globalPlugins\boa_settings\boa_gui.py:76
+msgid "Guided Announcement"
+msgstr ""
+
+#. Translators: Help text explaining the layout announcement mode setting.
+#: addon\globalPlugins\boa_settings\boa_gui.py:86
+msgid ""
+"Select layout announcement mode. 'Guided Announcement' requires you to press "
+"NVDA+E, L at least once per sheet to scan the layout."
+msgstr ""
+
+#: addon\globalPlugins\boa_settings\boa_gui.py:95
+msgid "Strict Memory Check (CountA)"
+msgstr ""
+
+#: addon\globalPlugins\boa_settings\boa_gui.py:95
+msgid "Visible Data Only (Math Engine)"
+msgstr ""
+
+#. Translators: Help text explaining the end of data radar engine setting.
+#: addon\globalPlugins\boa_settings\boa_gui.py:105
+msgid "Select the engine used to detect the end of data in a row or column."
+msgstr ""
+
+#. Translators: Option for default NVDA behavior for notes and comments during character/word navigation.
+#: addon\globalPlugins\boa_settings\boa_gui.py:115
+msgid "Default NVDA behavior"
+msgstr ""
+
+#. Translators: Option to announce note or comment content with speech only during character/word navigation.
+#: addon\globalPlugins\boa_settings\boa_gui.py:117
+msgid "Announce content (speech only)"
+msgstr ""
+
+#. Translators: Option to announce note or comment content framed with acoustic earcons during character/word navigation.
+#: addon\globalPlugins\boa_settings\boa_gui.py:119
+msgid "Announce content with acoustic earcons (beeps)"
+msgstr ""
+
+#. Translators: Help text explaining the footnote caret-landing setting.
+#: addon\globalPlugins\boa_settings\boa_gui.py:131
+msgid ""
+"Controls how footnotes are read when navigating by character or word onto a "
+"footnote reference marker."
+msgstr ""
+
+#. Translators: Help text explaining the endnote caret-landing setting.
+#: addon\globalPlugins\boa_settings\boa_gui.py:134
+msgid ""
+"Controls how endnotes are read when navigating by character or word onto an "
+"endnote reference marker."
+msgstr ""
+
+#. Translators: Help text explaining the comment caret-landing setting.
+#: addon\globalPlugins\boa_settings\boa_gui.py:137
+msgid ""
+"Controls how comments are read when navigating by character or word into a "
+"commented text span."
+msgstr ""
+
+#. Translators: Option to turn off continuous reading annotations.
+#: addon\globalPlugins\boa_settings\boa_gui.py:148
+msgid "Off (Default NVDA behavior)"
+msgstr ""
+
+#. Translators: Option to read annotations during Say All and continuous reading with speech only.
+#: addon\globalPlugins\boa_settings\boa_gui.py:150
+msgid "Speech only"
+msgstr ""
+
+#. Translators: Option to read annotations during Say All and continuous reading with acoustic earcons.
+#: addon\globalPlugins\boa_settings\boa_gui.py:152
+msgid "Speech with acoustic earcons (beeps)"
+msgstr ""
+
+#. Translators: Help text explaining the continuous reading announcement mode setting.
+#: addon\globalPlugins\boa_settings\boa_gui.py:163
+msgid ""
+"Controls how footnotes, endnotes, and comments are announced during Say All, "
+"line, paragraph, and chunk reading in Word. Character/word navigation uses "
+"the individual settings above."
+msgstr ""
+
+#. Translators: Automatically added by BOA compliance auditor
+#: addon\globalPlugins\boa_settings\boa_gui.py:176
+msgid "Default NVDA Behavior"
+msgstr ""
+
+#. Translators: Automatically added by BOA compliance auditor
+#: addon\globalPlugins\boa_settings\boa_gui.py:178
+msgid "Default Behavior + 3D Spatial Audio (Experimental)"
+msgstr ""
+
+#. Translators: Help text explaining the Audio Canvas mode setting.
+#: addon\globalPlugins\boa_settings\boa_gui.py:187
+msgid ""
+"Controls how NVDA announces shape movement in PowerPoint. Canvas modes "
+"translate raw math coordinates into human-readable locations like 'Top-Left "
+"Quadrant'."
+msgstr ""
+
+#. Translators: Label for the Bulk Sheet Organizer setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:221
+msgid "Enable &Bulk Sheet Organizer and Quick Sheet Mover"
+msgstr ""
+
+#. Translators: Label for the accessible Sheet Rename setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:223
+msgid "Use accessible Sheet &Rename dialog instead of native edit field"
+msgstr ""
+
+#. Translators: Label for the SafeRichEdit in Excel setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:225
+msgid "Prevent NVDA &crashes in Excel text fields (SafeRichEdit)"
+msgstr ""
+
+#. Translators: Label for the multi-cell selection tracking setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:227
+msgid "Announce when a m&ulti-cell selection is unexpectedly lost"
+msgstr ""
+
+#. Translators: Label for the hidden row skip announcement setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:229
+msgid "Proactively announce when navigating past &hidden rows or columns"
+msgstr ""
+
+#. Translators: Label for the Sheet Layout Analyzer setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:231
+msgid "Enable Sheet &Layout Analyzer via NVDA+E, L"
+msgstr ""
+
+#. Translators: Label for the auto-announce mode dropdown setting.
+#: addon\globalPlugins\boa_settings\boa_gui.py:233
+msgid "Sheet Layout Auto-Announce &Mode:"
+msgstr ""
+
+#. Translators: Label for the conditional formatting tracking setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:235
+msgid "Conditional &Formatting and color"
+msgstr ""
+
+#. Translators: Label for the Cell Monitor setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:237
+msgid "Enable Cell Moni&tor (slots 1-9 and continuous background monitoring)"
+msgstr ""
+
+#. Translators: Label for the End of Data Radar setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:239
+msgid ""
+"Announce when there is no more data in the direction you are &navigating"
+msgstr ""
+
+#. Translators: Label for the Formula Auditor features setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:241
+msgid "Enable Formula Auditor &features"
+msgstr ""
+
+#. Translators: Label for the merged cell tracking setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:243
+msgid "Explicitly announce mer&ged cells"
+msgstr ""
+
+#. Translators: Title of the Excel settings tab.
+#: addon\globalPlugins\boa_settings\boa_gui.py:246
+msgid "&Excel"
+msgstr ""
+
+#. Translators: Label for the SafeRichEdit in Word setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:251
+msgid "Prevent NVDA &crashes in Word text fields (SafeRichEdit)"
+msgstr ""
+
+#. Translators: Label for the list double-read fix in Word setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:253
+msgid "Prevent &double-reading of list items during paragraph navigation"
+msgstr ""
+
+#. Translators: Label for the document analyzer setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:255
+msgid "Enable Document &Analyzer via NVDA+E, D"
+msgstr ""
+
+#. Translators: Label for the format auditor setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:257
+msgid "Enable &Format Auditor via NVDA+E, F"
+msgstr ""
+
+#. Translators: Label for the elements dissector setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:259
+msgid "Enable &Elements Dissector via NVDA+E, E"
+msgstr ""
+
+#. Translators: Label for Footnote character/word reading mode dropdown.
+#: addon\globalPlugins\boa_settings\boa_gui.py:261
+msgid "F&ootnote reading (character/word navigation):"
+msgstr ""
+
+#. Translators: Label for Endnote character/word reading mode dropdown.
+#: addon\globalPlugins\boa_settings\boa_gui.py:263
+msgid "End&note reading (character/word navigation):"
+msgstr ""
+
+#. Translators: Label for Comment character/word reading mode dropdown.
+#: addon\globalPlugins\boa_settings\boa_gui.py:265
+msgid "Co&mment reading (character/word navigation):"
+msgstr ""
+
+#. Translators: Label for continuous reading announcement mode dropdown.
+#: addon\globalPlugins\boa_settings\boa_gui.py:267
+msgid "Continuous reading announcements (Say A&ll, line, paragraph):"
+msgstr ""
+
+#. Translators: Label for including footnotes during continuous reading checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:269
+msgid "Include foo&tnotes during continuous reading"
+msgstr ""
+
+#. Translators: Label for including endnotes during continuous reading checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:271
+msgid "Include endnote&s during continuous reading"
+msgstr ""
+
+#. Translators: Label for including comments during continuous reading checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:273
+msgid "In&clude comments during continuous reading"
+msgstr ""
+
+#. Translators: Label for ignoring resolved comments during continuous reading checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:275
+msgid "&Ignore resolved comments during continuous reading"
+msgstr ""
+
+#. Translators: Label for on-demand notes and comments inspection hotkeys checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:277
+msgid "Enable on-demand inspection &hotkeys (Prefix + N, Shift+N, C)"
+msgstr ""
+
+#. Translators: Title of the Word settings tab.
+#: addon\globalPlugins\boa_settings\boa_gui.py:280
+msgid "&Word"
+msgstr ""
+
+#. Translators: Label for the PowerPoint color grid setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:285
+msgid "Read hidden &hex codes when navigating the Standard Color hexagon grid"
+msgstr ""
+
+#. Translators: Label for the PowerPoint hex color edit field setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:287
+msgid "Ensure the Hex Color edit &field is properly labeled"
+msgstr ""
+
+#. Translators: Label for the PowerPoint RGB color edit field setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:289
+msgid "Ensure the R&GB Color edit fields are properly labeled"
+msgstr ""
+
+#. Translators: Label for the SafeRichEdit in PowerPoint setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:291
+msgid "Prevent NVDA cr&ashes in PowerPoint text fields (SafeRichEdit)"
+msgstr ""
+
+#. Translators: Label for the PowerPoint Bulk Slide Organizer setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:293
+msgid "Enable Bulk Slide Organi&zer dialog (Prefix + X)"
+msgstr ""
+
+#. Translators: Label for the PowerPoint Slide Layout Analyzer setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:295
+msgid "Enable &Slide Layout Analyzer (Prefix + L)"
+msgstr ""
+
+#. Translators: Label for the PowerPoint Document Analyzer setting checkbox.
+#: addon\globalPlugins\boa_settings\boa_gui.py:297
+msgid "Enable PowerPoint &Document Analyzer (Prefix + D)"
+msgstr ""
+
+#. Translators: Label for the PowerPoint Canvas Audio Mode setting dropdown.
+#: addon\globalPlugins\boa_settings\boa_gui.py:299
+msgid "Shape Movement &Audio Mode:"
+msgstr ""
+
+#. Translators: Title of the PowerPoint settings tab.
+#: addon\globalPlugins\boa_settings\boa_gui.py:302
+msgid "&PowerPoint"
+msgstr ""
 
 #. Translators: The category name for NVDA gestures belonging to this add-on.
 #: addon\appModules\excel.py:22 addon\appModules\powerpnt.py:21
@@ -40,7 +344,7 @@ msgstr ""
 #. Translators: Describes the script that triggers the BOA command prefix for PowerPoint.
 #. Translators: Describes the script that triggers the BOA command prefix for Word.
 #: addon\appModules\excel.py:134 addon\appModules\powerpnt.py:74
-#: addon\appModules\winword.py:64
+#: addon\appModules\winword.py:92
 msgid ""
 "Triggers the BOA command prefix. Press this, followed by a specific command "
 "key."
@@ -131,22 +435,42 @@ msgid ""
 msgstr ""
 
 #. Translators: Description for the Input Gestures dialog.
-#: addon\appModules\winword.py:94
+#: addon\appModules\winword.py:147
 msgid ""
 "Analyzes the current Word document and displays a comprehensive layout and "
 "health report."
 msgstr ""
 
 #. Translators: Description for the Format Auditor Input Gestures dialog.
-#: addon\appModules\winword.py:104
+#: addon\appModules\winword.py:157
 msgid "Audits the current Word document for visual formatting inconsistencies."
 msgstr ""
 
-#. Translators: Description for Elements Organizer Input Gestures dialog.
-#: addon\appModules\winword.py:114
+#. Translators: Description for Element Dissector Input Gestures dialog.
+#: addon\appModules\winword.py:167
 msgid ""
-"Searches and lists document elements (comments, revisions, footnotes, "
-"tables, headings) in Word."
+"Helps surgically inspect, navigate, and modify document elements (comments, "
+"revisions, footnotes, tables, equations, citations, bookmarks, etc.) in Word."
+msgstr ""
+
+#. Translators: Description for the Read or Edit Footnote script in Input Gestures dialog.
+#: addon\appModules\winword.py:185
+msgid ""
+"Reads the footnote at the cursor. Double-tap opens the footnote editor "
+"dialog."
+msgstr ""
+
+#. Translators: Description for the Read or Edit Endnote script in Input Gestures dialog.
+#: addon\appModules\winword.py:200
+msgid ""
+"Reads the endnote at the cursor. Double-tap opens the endnote editor dialog."
+msgstr ""
+
+#. Translators: Description for the Read or Edit Comment script in Input Gestures dialog.
+#: addon\appModules\winword.py:215
+msgid ""
+"Reads the comment and author at the cursor. Double-tap opens the comment "
+"editor dialog."
 msgstr ""
 
 #. Translators: Message spoken when an async background task is cancelled.
@@ -157,227 +481,6 @@ msgstr ""
 #. Translators: Message spoken when an async background task fails.
 #: addon\appModules\boa_enhancements\async_engine.py:81
 msgid "An error occurred during analysis."
-msgstr ""
-
-#. Title for the NVDA settings dialog list and the panel title
-#. Translators: Title of the BOA general settings dialog.
-#: addon\appModules\boa_enhancements\boa_gui.py:33
-msgid "BOA Office Enhancements"
-msgstr ""
-
-#. Translators: Options for the sheet layout announcement mode.
-#. Translators: Options for the engine used to detect the end of data.
-#: addon\appModules\boa_enhancements\boa_gui.py:73
-#: addon\appModules\boa_enhancements\boa_gui.py:92
-msgid "Off"
-msgstr ""
-
-#: addon\appModules\boa_enhancements\boa_gui.py:73
-msgid "One-time Announcement"
-msgstr ""
-
-#: addon\appModules\boa_enhancements\boa_gui.py:73
-msgid "Guided Announcement"
-msgstr ""
-
-#. Translators: Tooltip explaining the layout announcement mode setting.
-#: addon\appModules\boa_enhancements\boa_gui.py:83
-msgid ""
-"Select layout announcement mode. 'Guided Announcement' requires you to press "
-"NVDA+E, L at least once per sheet to scan the layout."
-msgstr ""
-
-#: addon\appModules\boa_enhancements\boa_gui.py:92
-msgid "Strict Memory Check (CountA)"
-msgstr ""
-
-#: addon\appModules\boa_enhancements\boa_gui.py:92
-msgid "Visible Data Only (Math Engine)"
-msgstr ""
-
-#. Translators: Tooltip explaining the end of data radar engine setting.
-#: addon\appModules\boa_enhancements\boa_gui.py:102
-msgid "Select the engine used to detect the end of data in a row or column."
-msgstr ""
-
-#. Translators: Options for inline reading of Word notes
-#: addon\appModules\boa_enhancements\boa_gui.py:111
-msgid "Default NVDA Behavior (Reference Only)"
-msgstr ""
-
-#: addon\appModules\boa_enhancements\boa_gui.py:111
-msgid "Read Note Content Inline"
-msgstr ""
-
-#. Translators: Tooltip for inline reading of Word notes.
-#: addon\appModules\boa_enhancements\boa_gui.py:119
-msgid ""
-"Choose whether NVDA should automatically read the text of footnotes and "
-"endnotes inline with the document text."
-msgstr ""
-
-#. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\boa_gui.py:130
-msgid "Default NVDA Behavior"
-msgstr ""
-
-#. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\boa_gui.py:132
-msgid "Default Behavior + 3D Spatial Audio (Experimental)"
-msgstr ""
-
-#. Translators: Tooltip explaining the Audio Canvas mode setting.
-#: addon\appModules\boa_enhancements\boa_gui.py:141
-msgid ""
-"Controls how NVDA announces shape movement in PowerPoint. Canvas modes "
-"translate raw math coordinates into human-readable locations like 'Top-Left "
-"Quadrant'."
-msgstr ""
-
-#. Translators: Label for the Bulk Sheet Organizer setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:159
-msgid "Enable &Bulk Sheet Organizer and Quick Sheet Mover"
-msgstr ""
-
-#. Translators: Label for the accessible Sheet Rename setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:161
-msgid "Use accessible Sheet &Rename dialog instead of native edit field"
-msgstr ""
-
-#. Translators: Label for the SafeRichEdit in Excel setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:163
-msgid "Prevent NVDA &crashes in Excel text fields (SafeRichEdit)"
-msgstr ""
-
-#. Translators: Label for the multi-cell selection tracking setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:165
-msgid "Announce when a m&ulti-cell selection is unexpectedly lost"
-msgstr ""
-
-#. Translators: Label for the hidden row skip announcement setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:167
-msgid "Proactively announce when navigating past &hidden rows or columns"
-msgstr ""
-
-#. Translators: Label for the Sheet Layout Analyzer setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:169
-msgid "Enable Sheet &Layout Analyzer via NVDA+E, L"
-msgstr ""
-
-#. Translators: Label for the auto-announce mode dropdown setting.
-#: addon\appModules\boa_enhancements\boa_gui.py:171
-msgid "Sheet Layout Auto-Announce &Mode:"
-msgstr ""
-
-#. Translators: Label for the conditional formatting tracking setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:173
-msgid "Conditional &Formatting and color"
-msgstr ""
-
-#. Translators: Label for the Cell Monitor setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:175
-msgid "Enable Cell Moni&tor (slots 1-9 and continuous background monitoring)"
-msgstr ""
-
-#. Translators: Label for the End of Data Radar setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:177
-msgid ""
-"Announce when there is no more data in the direction you are &navigating"
-msgstr ""
-
-#. Translators: Label for the Formula Auditor features setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:179
-msgid "Enable Formula Auditor &features"
-msgstr ""
-
-#. Translators: Label for the merged cell tracking setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:181
-msgid "Explicitly announce mer&ged cells"
-msgstr ""
-
-#. Translators: Title of the Excel settings tab.
-#: addon\appModules\boa_enhancements\boa_gui.py:184
-msgid "&Excel"
-msgstr ""
-
-#. Translators: Label for the SafeRichEdit in Word setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:189
-msgid "Prevent NVDA &crashes in Word text fields (SafeRichEdit)"
-msgstr ""
-
-#. Translators: Label for the list double-read fix in Word setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:191
-msgid "Prevent &double-reading of list items during paragraph navigation"
-msgstr ""
-
-#. Translators: Label for the document analyzer setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:193
-msgid "Enable Document &Analyzer via NVDA+E, D"
-msgstr ""
-
-#. Translators: Label for the format auditor setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:195
-msgid "Enable Format &Auditor via NVDA+E, F"
-msgstr ""
-
-#. Translators: Label for reading word notes inline setting.
-#: addon\appModules\boa_enhancements\boa_gui.py:197
-msgid "Footnotes and Endnotes reading &mode:"
-msgstr ""
-
-#. Translators: Label for the elements organizer setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:199
-msgid "Enable Document &Elements Organizer via NVDA+E, E"
-msgstr ""
-
-#. Translators: Title of the Word settings tab.
-#: addon\appModules\boa_enhancements\boa_gui.py:202
-msgid "&Word"
-msgstr ""
-
-#. Translators: Label for the PowerPoint color grid setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:207
-msgid "Read hidden &hex codes when navigating the Standard Color hexagon grid"
-msgstr ""
-
-#. Translators: Label for the PowerPoint hex color edit field setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:209
-msgid "Ensure the Hex Color edit &field is properly labeled"
-msgstr ""
-
-#. Translators: Label for the PowerPoint RGB color edit field setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:211
-msgid "Ensure the R&GB Color edit fields are properly labeled"
-msgstr ""
-
-#. Translators: Label for the SafeRichEdit in PowerPoint setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:213
-msgid "Prevent NVDA cr&ashes in PowerPoint text fields (SafeRichEdit)"
-msgstr ""
-
-#. Translators: Label for the PowerPoint Bulk Slide Organizer setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:215
-msgid "Enable Bulk Slide Organi&zer dialog (Prefix + X)"
-msgstr ""
-
-#. Translators: Label for the PowerPoint Slide Layout Analyzer setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:217
-msgid "Enable &Slide Layout Analyzer (Prefix + L)"
-msgstr ""
-
-#. Translators: Label for the PowerPoint Document Analyzer setting checkbox.
-#: addon\appModules\boa_enhancements\boa_gui.py:219
-msgid "Enable PowerPoint &Document Analyzer (Prefix + D)"
-msgstr ""
-
-#. Translators: Label for the PowerPoint Canvas Audio Mode setting dropdown.
-#: addon\appModules\boa_enhancements\boa_gui.py:221
-msgid "Shape Movement &Audio Mode:"
-msgstr ""
-
-#. Translators: Title of the PowerPoint settings tab.
-#: addon\appModules\boa_enhancements\boa_gui.py:224
-msgid "&PowerPoint"
 msgstr ""
 
 #. Translators: Dialog text prompting the user to enter a new sheet name.
@@ -481,10 +584,12 @@ msgstr ""
 #. Translators: Label for the Cancel button.
 #. Translators: Label for the cancel button in the dialog.
 #. Translators: Label for the Cancel button.
+#. Translators: Label for the Cancel button in the note editor.
 #: addon\appModules\boa_enhancements\excel_enhancements\bulk_sheet_organizer.py:236
 #: addon\appModules\boa_enhancements\excel_enhancements\cell_editor.py:77
 #: addon\appModules\boa_enhancements\excel_enhancements\formula_auditor.py:46
 #: addon\appModules\boa_enhancements\powerpoint_enhancements\bulk_slide_organizer.py:297
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1248
 msgid "&Cancel"
 msgstr ""
 
@@ -705,7 +810,9 @@ msgid "&Jump"
 msgstr ""
 
 #. Translators: Label for the Close button.
+#. Translators: Label for the Close button in the comment editor.
 #: addon\appModules\boa_enhancements\excel_enhancements\cell_monitor.py:556
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1466
 msgid "&Close"
 msgstr ""
 
@@ -881,8 +988,8 @@ msgstr ""
 
 #. Translators: String indicating no value or none.
 #: addon\appModules\boa_enhancements\excel_enhancements\conditional_formatting.py:44
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2365
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2367
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2365
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2367
 msgid "None"
 msgstr ""
 
@@ -1027,9 +1134,9 @@ msgstr ""
 #. Translators: Automatically added by BOA compliance auditor
 #. Translators: Author fallback when comment author is blank
 #: addon\appModules\boa_enhancements\excel_enhancements\conditional_formatting.py:221
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:427
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:379
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2195
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:450
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:379
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2195
 msgid "Unknown"
 msgstr ""
 
@@ -1915,10 +2022,10 @@ msgstr ""
 #. Translators: Header for Tables
 #. Tables
 #. Translators: Heading for Tables list
-#. Translators: Document element type in Elements Organizer
+#. Translators: Document element type in Document Elements Dissector
 #: addon\appModules\boa_enhancements\powerpoint_enhancements\slide_layout_analyzer.py:377
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:495
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:307
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:518
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:307
 msgid "Tables"
 msgstr ""
 
@@ -1963,333 +2070,335 @@ msgid "Failed to start document analyzer."
 msgstr ""
 
 #. Translators: Main title of the Document Analyzer report
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:124
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:147
 msgid "Word Document Analyzer Report"
 msgstr ""
 
 #. 1. Cursor Context
 #. Translators: Heading for cursor context
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:128
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:151
 msgid "1. Cursor Context"
 msgstr ""
 
 #. Translators: Context inside a table
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:154
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:177
 #, python-brace-format
 msgid "In Section {sec}, Page {page}, Table Cell (Row {row}, Column {col})"
 msgstr ""
 
 #. Translators: Context inside a table without exact cell
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:157
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:180
 #, python-brace-format
 msgid "In Section {sec}, Page {page} (Inside a Table)"
 msgstr ""
 
 #. Translators: Context in normal text
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:160
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:183
 #, python-brace-format
 msgid "In Section {sec}, Page {page}, Line {line}, Column {col}"
 msgstr ""
 
 #. Translators: Error when cursor position cannot be read
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:163
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:186
 msgid "Could not retrieve cursor position."
 msgstr ""
 
 #. Translators: General error retrieving cursor context
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:166
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:189
 msgid "Error retrieving cursor context."
 msgstr ""
 
 #. 2. Document Properties & Options
 #. Translators: Heading for document properties
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:173
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:196
 msgid "2. Document Properties & Options"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:179
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:202
 msgid "Unprotected"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:181
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:204
 msgid "Allow Only Revisions (Tracked Changes)"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:183
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:206
 msgid "Allow Only Comments"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:185
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:208
 msgid "Allow Only Form Fields"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:188
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:211
 msgid "Unknown Protection"
 msgstr ""
 
 #. Translators: Document protection status
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:190
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:213
 #, python-brace-format
 msgid "Document Protection: {status}"
 msgstr ""
 
 #. Translators: File Name: {name}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:197
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:220
 #, python-brace-format
 msgid "File Name: {name}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:203
+#. Translators: Column header for the comment author.
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:226
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1406
 msgid "Author"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:205
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:228
 msgid "Creation Date"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:207
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:230
 msgid "Revision Number"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:209
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:232
 msgid "Title"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:211
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:234
 msgid "Subject"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:213
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:236
 msgid "Company"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:232
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:234
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:236
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:246
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:255
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:257
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:259
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:269
 msgid "Enabled"
 msgstr ""
 
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:232
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:234
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:236
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:246
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:255
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:257
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:259
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:269
 msgid "Disabled"
 msgstr ""
 
 #. Translators: Check spelling as you type: {status}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:239
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:262
 #, python-brace-format
 msgid "Check spelling as you type: {status}"
 msgstr ""
 
 #. Translators: Check grammar as you type: {status}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:241
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:264
 #, python-brace-format
 msgid "Check grammar as you type: {status}"
 msgstr ""
 
 #. Translators: Check grammar with spelling
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:243
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:266
 #, python-brace-format
 msgid "Check grammar with spelling: {status}"
 msgstr ""
 
 #. Translators: Track revisions status
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:248
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:271
 #, python-brace-format
 msgid "Track Revisions (Recording): {status}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:252
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:275
 msgid "Visible"
 msgstr ""
 
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:252
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:275
 msgid "Hidden"
 msgstr ""
 
 #. Translators: Hidden text visibility
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:254
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:277
 #, python-brace-format
 msgid "Display hidden text on screen: {status}"
 msgstr ""
 
 #. Translators: Error when properties cannot be read
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:261
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:284
 msgid "Could not retrieve document properties."
 msgstr ""
 
 #. 3. Overall Statistics
 #. Translators: Heading for overall statistics
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:267
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:290
 msgid "3. Overall Statistics"
 msgstr ""
 
 #. Translators: Pages: {pages}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:295
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:318
 #, python-brace-format
 msgid "Pages: {pages}"
 msgstr ""
 
 #. Translators: Words (including footnotes): {words}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:297
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:320
 #, python-brace-format
 msgid "Words (including footnotes): {words}"
 msgstr ""
 
 #. Translators: Characters (including footnotes): {chars}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:299
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:322
 #, python-brace-format
 msgid "Characters (including footnotes): {chars}"
 msgstr ""
 
 #. Translators: Text Paragraphs: {paras}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:301
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:324
 #, python-brace-format
 msgid "Text Paragraphs: {paras}"
 msgstr ""
 
 #. Translators: Structural Paragraphs (incl. blank lines & tables): {paras}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:303
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:326
 #, python-brace-format
 msgid "Structural Paragraphs (incl. blank lines & tables): {paras}"
 msgstr ""
 
 #. Translators: Lines: {lines}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:305
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:328
 #, python-brace-format
 msgid "Lines: {lines}"
 msgstr ""
 
 #. Translators: Lists: {lists}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:307
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:330
 #, python-brace-format
 msgid "Lists: {lists}"
 msgstr ""
 
 #. Translators: Spelling errors: {errors}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:309
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:332
 #, python-brace-format
 msgid "Spelling errors: {errors}"
 msgstr ""
 
 #. Translators: Error when structural statistics cannot be read
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:312
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:335
 msgid "Could not retrieve structural statistics."
 msgstr ""
 
 #. 4. Collaboration Status
 #. Translators: Heading for collaboration status
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:318
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:341
 msgid "4. Collaboration Status"
 msgstr ""
 
 #. Translators: Comments: {count}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:322
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:345
 #, python-brace-format
 msgid "Comments: {count}"
 msgstr ""
 
 #. Translators: Unresolved Tracked Changes: {count}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:327
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:350
 #, python-brace-format
 msgid "Unresolved Tracked Changes: {count}"
 msgstr ""
 
 #. Translators: Unresolved Tracked Changes: 0
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:330
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:353
 msgid "Unresolved Tracked Changes: 0"
 msgstr ""
 
 #. Translators: Footnotes: {count}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:334
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:357
 #, python-brace-format
 msgid "Footnotes: {count}"
 msgstr ""
 
 #. Translators: Endnotes: {count}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:338
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:361
 #, python-brace-format
 msgid "Endnotes: {count}"
 msgstr ""
 
 #. Translators: Error when collaboration stats cannot be read
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:341
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:364
 msgid "Could not retrieve collaboration statistics."
 msgstr ""
 
 #. 5. Accessibility Audit Summary
 #. Translators: Heading for accessibility summary
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:347
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:370
 msgid "5. Accessibility Audit Summary"
 msgstr ""
 
 #. Async loop yield
 #. Translators: Images (Inline): {count}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:364
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:387
 #, python-brace-format
 msgid "Images (Inline): {count}"
 msgstr ""
 
 #. Translators: Warning: {count} images are missing alternative text!
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:367
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:390
 #, python-brace-format
 msgid "Warning: {count} images are missing alternative text!"
 msgstr ""
 
 #. Translators: Warning: {count} floating shapes detected. These are often inaccessible.
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:372
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:395
 #, python-brace-format
 msgid ""
 "Warning: {count} floating shapes detected. These are often inaccessible."
 msgstr ""
 
 #. Translators: Hyperlinks: {count}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:376
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:399
 #, python-brace-format
 msgid "Hyperlinks: {count}"
 msgstr ""
 
 #. Translators: Error when accessibility stats cannot be read
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:379
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:402
 msgid "Could not retrieve accessibility statistics."
 msgstr ""
 
 #. 6. Layout & Structural Breakdown
 #. Translators: Heading for layout breakdown
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:385
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:408
 msgid "6. Layout & Structural Breakdown"
 msgstr ""
 
 #. Sections
 #. Translators: Heading for Sections list
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:389
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:323
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:412
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:323
 msgid "Sections"
 msgstr ""
 
 #. Translators: No sections found message
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:394
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:417
 msgid "No sections found."
 msgstr ""
 
 #. Translators: Section heading number
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:397
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:420
 #, python-brace-format
 msgid "Section {num}"
 msgstr ""
@@ -2297,227 +2406,227 @@ msgstr ""
 #. Translators: Portrait Orientation
 #. Translators: Page orientation
 #. Translators: Fallback orientation
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:403
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:246
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1361
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:426
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:246
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1361
 msgid "Portrait"
 msgstr ""
 
 #. Translators: Page orientation
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:403
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:248
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:426
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:248
 msgid "Landscape"
 msgstr ""
 
 #. Translators: Orientation info
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:405
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:428
 #, python-brace-format
 msgid "Orientation: {orient}"
 msgstr ""
 
 #. Translators: Margin dimensions string
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:412
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:435
 #, python-brace-format
 msgid "Top: {t:.2f}cm, Bottom: {b:.2f}cm, Left: {l:.2f}cm, Right: {r:.2f}cm"
 msgstr ""
 
 #. Translators: Margins info
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:414
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:437
 #, python-brace-format
 msgid "Margins: {margins}"
 msgstr ""
 
 #. Translators: Different first page header warning
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:418
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:441
 msgid "Warning: Different first page header/footer."
 msgstr ""
 
 #. Translators: Odd/Even header warning
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:421
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:444
 msgid "Warning: Odd and even pages have different headers/footers."
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
 #. Translators: Section break type
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:425
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:254
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:448
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:254
 msgid "Continuous"
 msgstr ""
 
 #. Translators: Section break type
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:425
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:256
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:448
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:256
 msgid "New Column"
 msgstr ""
 
 #. Translators: Section break type
 #. Translators: Fallback section start
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:425
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:258
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1373
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:448
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:258
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1373
 msgid "New Page"
 msgstr ""
 
 #. Translators: Section break type
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:425
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:260
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:448
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:260
 msgid "Even Page"
 msgstr ""
 
 #. Translators: Section break type
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:425
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:262
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:448
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:262
 msgid "Odd Page"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:429
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:452
 #, python-brace-format
 msgid "Section start: {start}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:435
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:437
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:458
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:460
 msgid "Top"
 msgstr ""
 
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:435
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:458
 msgid "Center"
 msgstr ""
 
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:435
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:458
 msgid "Justify"
 msgstr ""
 
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:435
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:458
 msgid "Bottom"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:439
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:462
 #, python-brace-format
 msgid "Vertical alignment: {align}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:447
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:470
 #, python-brace-format
 msgid "Distance from top to header: {d:.2f}cm"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:449
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:472
 #, python-brace-format
 msgid "Distance from bottom to footer: {d:.2f}cm"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:455
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:474
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:543
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:559
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:478
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:497
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:566
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:582
 msgid "Yes"
 msgstr ""
 
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:455
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:474
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:543
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:559
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:478
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:497
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:566
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:582
 msgid "No"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:457
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:480
 #, python-brace-format
 msgid "Text modification only in form fields: {status}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
 #. Translators: Custom paper size
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:463
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:289
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:486
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:289
 msgid "Custom"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:465
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:488
 msgid "Standard/Other"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:469
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:492
 #, python-brace-format
 msgid "Paper size: {size}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:471
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:494
 #, python-brace-format
 msgid "Page dimensions: {w:.2f}cm width, {h:.2f}cm height"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:476
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:499
 #, python-brace-format
 msgid "Print two pages per sheet: {status}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:479
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:502
 msgid "Right-to-Left (RTL)"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:479
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:481
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:502
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:504
 msgid "Left-to-Right (LTR)"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:483
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:506
 #, python-brace-format
 msgid "Reading direction: {dir}"
 msgstr ""
 
 #. Translators: No tables found message
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:500
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:523
 msgid "No tables found."
 msgstr ""
 
 #. Translators: Table heading number
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:503
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:526
 #, python-brace-format
 msgid "Table {num}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:510
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:533
 msgid "uniform"
 msgstr ""
 
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:510
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:533
 msgid "non-uniform"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:512
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:535
 msgid "nested "
 msgstr ""
 
 #. Translators: Table dimensions
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:514
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:537
 #, python-brace-format
 msgid "Dimensions: {nest}table ({uni}) of {rows} Rows, {cols} Columns"
 msgstr ""
 
 #. Translators: Error when table dimensions cannot be read due to merged cells
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:517
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:540
 msgid "Dimensions: Complex (Contains merged/split cells preventing row count)"
 msgstr ""
 
 #. Translators: Localized at page {page}, line {line}
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:525
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:548
 #, python-brace-format
 msgid "Localized at page {page}, line {line}"
 msgstr ""
@@ -2525,638 +2634,638 @@ msgstr ""
 #. Translators: Automatically added by BOA compliance auditor
 #. Translators: Alternative text title of table
 #. Translators: Title of a graphic in preview pane
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:533
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2236
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2424
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:556
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2236
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2424
 #, python-brace-format
 msgid "Title: {t}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
 #. Translators: Alternative text description of table
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:537
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2239
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:560
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2239
 #, python-brace-format
 msgid "Description: {d}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:545
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:568
 #, python-brace-format
 msgid "Automatic resize to fit content: {status}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:551
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:574
 #, python-brace-format
 msgid "Top padding: {pad:.4f}cm, Bottom padding: {bpad:.4f}cm"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:553
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:576
 #, python-brace-format
 msgid "Spacing between cells: {sp:.4f}cm"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:561
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:584
 #, python-brace-format
 msgid "Borders Enabled: {status}"
 msgstr ""
 
 #. Translators: Automatically added by BOA compliance auditor
-#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:577
+#: addon\appModules\boa_enhancements\word_enhancements\document_analyzer.py:600
 msgid "Word Document Analyzer"
 msgstr ""
 
 #. Translators: Math equation display type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:27
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:27
 msgid "Inline"
 msgstr ""
 
 #. Translators: Math equation display type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:29
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:29
 msgid "Display (Centered)"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:40
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:40
 msgid "No Revision"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:42
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:42
 msgid "Insertion"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:44
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:44
 msgid "Deletion"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:46
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:46
 msgid "Property Changed"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:48
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:48
 msgid "Paragraph Number Changed"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:50
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:50
 msgid "Field Display Changed"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:52
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:52
 msgid "Reconciled Conflict"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:54
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:54
 msgid "Conflict"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:56
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:56
 msgid "Style Changed"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:58
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:58
 msgid "Replaced"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:60
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:60
 msgid "Paragraph Property Changed"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:62
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:62
 msgid "Table Property Changed"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:64
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:64
 msgid "Section Property Changed"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:66
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:66
 msgid "Style Definition Changed"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:68
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:68
 msgid "Moved From"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:70
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:70
 msgid "Moved To"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:72
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:72
 msgid "Table Cell Inserted"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:74
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:74
 msgid "Table Cell Deleted"
 msgstr ""
 
 #. Translators: Word revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:76
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:76
 msgid "Table Cell Merged"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:82
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:82
 msgid "AutoShape"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:84
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:84
 msgid "Callout"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:86
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:160
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:86
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:160
 msgid "Chart"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:88
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:88
 msgid "Comment"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:90
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:90
 msgid "Freeform"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:92
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:188
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:92
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:188
 msgid "Group"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:94
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:138
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:94
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:138
 msgid "Embedded OLE Object"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:96
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:96
 msgid "Form Control"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:98
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:98
 msgid "Line"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:100
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:140
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:100
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:140
 msgid "Linked OLE Object"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:102
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:144
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:102
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:144
 msgid "Linked Picture"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:104
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:146
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:104
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:146
 msgid "OLE Control Object"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:106
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:142
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:178
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:106
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:142
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:178
 msgid "Picture"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:108
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:108
 msgid "Placeholder"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:110
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:110
 msgid "Text Effect"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:112
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:112
 msgid "Media"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:114
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:114
 msgid "Text Box"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:116
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:156
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:116
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:156
 msgid "Script Anchor"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:118
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:118
 msgid "Table"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:120
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:120
 msgid "Canvas"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:122
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:162
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:122
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:162
 msgid "Diagram"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:124
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:124
 msgid "Ink"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:126
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:126
 msgid "Ink Comment"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:128
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:166
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:128
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:166
 msgid "SmartArt"
 msgstr ""
 
 #. Translators: Office shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:130
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:130
 msgid "Slicer"
 msgstr ""
 
 #. Translators: Office shape type
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:132
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:168
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:132
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:168
 msgid "Web Video"
 msgstr ""
 
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:148
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:148
 msgid "Horizontal Line"
 msgstr ""
 
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:150
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:150
 msgid "Picture with Horizontal Line"
 msgstr ""
 
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:152
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:152
 msgid "Linked Picture with Horizontal Line"
 msgstr ""
 
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:154
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:154
 msgid "Picture Bullet"
 msgstr ""
 
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:158
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:158
 msgid "OWS Anchor"
 msgstr ""
 
 #. Translators: Word inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:164
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:164
 msgid "Locked Canvas"
 msgstr ""
 
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:174
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:174
 msgid "Rich Text"
 msgstr ""
 
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:176
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:176
 msgid "Plain Text"
 msgstr ""
 
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:180
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:180
 msgid "Combo Box"
 msgstr ""
 
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:182
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:182
 msgid "Drop-Down List"
 msgstr ""
 
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:184
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:184
 msgid "Building Block Gallery"
 msgstr ""
 
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:186
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:186
 msgid "Date Picker"
 msgstr ""
 
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:190
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:190
 msgid "Checkbox"
 msgstr ""
 
 #. Translators: Word content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:192
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:192
 msgid "Repeating Section"
 msgstr ""
 
 #. Translators: Word story type
 #. Translators: Check if bookmark is outside main text story
 #. Translators: Fallback story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:198
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:399
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:746
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:198
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:399
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:746
 msgid "Main Text"
 msgstr ""
 
 #. Translators: Word story type
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:200
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:299
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:200
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:299
 msgid "Footnotes"
 msgstr ""
 
 #. Translators: Word story type
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:202
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:301
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:202
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:301
 msgid "Endnotes"
 msgstr ""
 
 #. Translators: Word story type
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:204
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:295
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:204
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:295
 msgid "Comments"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:206
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:206
 msgid "Text Frame"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:208
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:208
 msgid "Even Pages Header"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:210
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:210
 msgid "Primary Header"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:212
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:212
 msgid "Even Pages Footer"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:214
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:214
 msgid "Primary Footer"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:216
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:216
 msgid "First Page Header"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:218
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:218
 msgid "First Page Footer"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:220
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:220
 msgid "Footnote Separator"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:222
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:222
 msgid "Footnote Continuation Separator"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:224
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:224
 msgid "Footnote Continuation Notice"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:226
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:226
 msgid "Endnote Separator"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:228
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:228
 msgid "Endnote Continuation Separator"
 msgstr ""
 
 #. Translators: Word story type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:230
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:230
 msgid "Endnote Continuation Notice"
 msgstr ""
 
 #. Translators: Hyperlink type
 #. Translators: Fallback label for an unknown hyperlink type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:236
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:906
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:236
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:906
 msgid "Text Range"
 msgstr ""
 
 #. Translators: Hyperlink type
 #. Translators: Fallback label for an unknown shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:238
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1143
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:238
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1143
 msgid "Shape"
 msgstr ""
 
 #. Translators: Hyperlink type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:240
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:240
 msgid "Inline Shape"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:297
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:297
 msgid "Revisions (Track Changes)"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:303
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:303
 msgid "Bookmarks"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:305
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:305
 msgid "Headings / Titles"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:309
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:309
 msgid "Hyperlinks"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:311
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:311
 msgid "Fields"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:313
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:313
 msgid "Form Fields"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:315
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:315
 msgid "Content Controls"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:317
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:317
 msgid "Drawing Shapes (Floating)"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:319
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:319
 msgid "Inline Shapes (Text Layer)"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:321
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:321
 msgid "Frames"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:325
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:325
 msgid "Spelling Errors"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:327
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:327
 msgid "Grammatical Errors"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:329
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:329
 msgid "Math Equations"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:331
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:331
 msgid "Citations & References"
 msgstr ""
 
-#. Translators: Document element type in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:333
+#. Translators: Document element type in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:333
 msgid "Captions (Figures & Tables)"
 msgstr ""
 
-#. Translators: Search scope option in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:339
+#. Translators: Search scope option in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:339
 msgid "Selection / Cursor Area"
 msgstr ""
 
-#. Translators: Search scope option in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:341
+#. Translators: Search scope option in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:341
 msgid "Whole Document"
 msgstr ""
 
-#. Translators: Search scope option in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:343
+#. Translators: Search scope option in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:343
 msgid "Current Page"
 msgstr ""
 
-#. Translators: Search scope option in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:345
+#. Translators: Search scope option in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:345
 msgid "Cursor to End of Document"
 msgstr ""
 
-#. Translators: Search scope option in Elements Organizer
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:347
+#. Translators: Search scope option in Document Elements Dissector
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:347
 msgid "Start of Document to Cursor"
 msgstr ""
 
 #. Translators: Comment metadata in list showing author and single reply count
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:382
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:382
 #, python-brace-format
 msgid "{author} (1 reply)"
 msgstr ""
 
 #. Translators: Comment metadata in list showing author and multiple reply count
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:385
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:385
 #, python-brace-format
 msgid "{author} ({count} replies)"
 msgstr ""
 
 #. Translators: Fallback label for an unknown revision type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:611
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:611
 msgid "Revision"
 msgstr ""
 
 #. Translators: Table dimension format: rows by columns
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:861
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:861
 #, python-brace-format
 msgid "Table {idx} ({r}x{c}): {desc}"
 msgstr ""
 
 #. Translators: Fallback label for an unknown content control type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1073
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1073
 msgid "Content Control"
 msgstr ""
 
 #. Translators: Fallback title for an unnamed content control
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1083
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1083
 msgid "Unnamed Control"
 msgstr ""
 
 #. Translators: Checkbox checked prefix in elements list
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1089
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1089
 msgid "[Checked]"
 msgstr ""
 
 #. Translators: Checkbox unchecked prefix in elements list
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1092
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1092
 msgid "[Not Checked]"
 msgstr ""
 
 #. Translators: Prefix for text box element snippet
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1171
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1171
 #, python-brace-format
 msgid "[Text Box] {text}"
 msgstr ""
@@ -3164,180 +3273,180 @@ msgstr ""
 #. Translators: Prefix for graphic missing alternative text
 #. Translators: Prefix for inline graphic missing alternative text
 #. Translators: Prefix for graphic missing alternative text
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1177
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1243
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2706
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1177
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1243
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2706
 #, python-brace-format
 msgid "[No Alt Text] {name}"
 msgstr ""
 
 #. Translators: Fallback label for an unknown inline shape type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1226
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1226
 msgid "Inline Graphic"
 msgstr ""
 
 #. Translators: Fallback paper size
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1367
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1367
 msgid "Standard"
 msgstr ""
 
 #. Translators: Fallback equation type name
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1523
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1523
 msgid "Equation"
 msgstr ""
 
 #. Translators: Prefix in list when a citation source is not found in bibliography
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1660
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1660
 msgid "[Unresolved Source]"
 msgstr ""
 
 #. Translators: Proximity audit indicating graphic above caption
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1751
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1751
 msgid "Image / Shape Present (Above caption)"
 msgstr ""
 
 #. Translators: Proximity audit indicating table above caption
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1754
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1754
 msgid "Table Present (Above caption)"
 msgstr ""
 
 #. Translators: Proximity audit indicating table below caption
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1764
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1764
 msgid "Table Present (Below caption)"
 msgstr ""
 
 #. Translators: Proximity audit indicating graphic below caption
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1767
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1767
 msgid "Image / Shape Present (Below caption)"
 msgstr ""
 
 #. Translators: Proximity audit when no table or image is directly adjacent
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1773
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1773
 msgid "None detected nearby (Floating shape or text-only caption)"
 msgstr ""
 
-#. Translators: Title of the Word Elements Organizer dialog
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1818
-msgid "Word Document Elements Organizer"
+#. Translators: Title of the Word Document Elements Dissector dialog
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1818
+msgid "Word Document Elements Dissector"
 msgstr ""
 
 #. Combo 1: Element Type
 #. Translators: Label for Element Type combo box
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1841
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1841
 msgid "&Element Type:"
 msgstr ""
 
 #. Combo 2: Scope
 #. Translators: Label for Scope combo box
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1851
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1851
 msgid "&Scope:"
 msgstr ""
 
 #. Translators: Column header for element index
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1865
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1865
 msgid "#"
 msgstr ""
 
 #. Translators: Column header for element text snippet
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1867
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1867
 msgid "Text / Snippet"
 msgstr ""
 
 #. Translators: Column header for author or reference metadata
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1869
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1869
 msgid "Author / Ref"
 msgstr ""
 
 #. Preview Text Control (assigned Alt+P to avoid hotkey clash with Delete Alt+D)
 #. Translators: Label for element preview text box
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1880
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1880
 msgid "Element &Preview:"
 msgstr ""
 
 #. Translators: Button to navigate Word focus to the selected element
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1890
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1890
 msgid "&Go To"
 msgstr ""
 
 #. Translators: Button to load more elements for capped scans
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1895
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1895
 msgid "&Load More"
 msgstr ""
 
 #. Translators: Button to open a hyperlink directly in the default web browser
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1901
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1901
 msgid "&Open Link"
 msgstr ""
 
 #. Translators: Button to rename a bookmark
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1907
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1907
 msgid "Re&name..."
 msgstr ""
 
 #. Translators: Button to apply a spelling suggestion
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1913
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1913
 msgid "&Apply..."
 msgstr ""
 
 #. Translators: Button to edit or add alternative text to a graphic or shape
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1919
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1919
 msgid "Edit Alt &Text..."
 msgstr ""
 
 #. Translators: Button to reply to a comment
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1925
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1925
 msgid "&Reply..."
 msgstr ""
 
 #. Translators: Button to modify the text content of a comment, footnote, or endnote
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1931
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1931
 msgid "&Modify Text..."
 msgstr ""
 
 #. Translators: Button to modify the author name of a comment
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1937
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1937
 msgid "Modify A&uthor..."
 msgstr ""
 
 #. Translators: Button to accept a tracked change revision
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1943
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1943
 msgid "&Accept"
 msgstr ""
 
 #. Translators: Button to reject a tracked change revision
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1949
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1949
 msgid "Re&ject"
 msgstr ""
 
 #. Translators: Button to delete the selected element
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1955
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1955
 msgid "&Delete"
 msgstr ""
 
 #. Translators: Button to copy all listed elements to clipboard
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1960
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1960
 msgid "&Copy All"
 msgstr ""
 
 #. Translators: Button to close dialog
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:1967
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:1967
 msgid "Close"
 msgstr ""
 
 #. Translators: Placeholder text displayed in list when zero elements are found
 #. Translators: Spoken announcement when spacebar is pressed on the placeholder row in an empty elements list
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2090
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2558
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2090
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2558
 msgid "No elements found"
 msgstr ""
 
 #. Translators: Announcement when zero elements are discovered
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2094
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2094
 msgid "No items found in selected scope."
 msgstr ""
 
 #. Translators: Announced when headings batch limit is reached and more paragraphs remain
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2107
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2107
 #, python-brace-format
 msgid ""
 "Found {count} headings in first {p} paragraphs. More paragraphs remain. "
@@ -3345,30 +3454,30 @@ msgid ""
 msgstr ""
 
 #. Translators: Announced when element scan batch limit is reached and more items remain
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2110
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2110
 #, python-brace-format
 msgid "Found {count} {elem_label}. Limit reached. Press Alt+L to load more."
 msgstr ""
 
 #. Translators: Announced when elements scan completes with items found
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2114
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2114
 #, python-brace-format
 msgid "Found {count} {elem_label} in {scope_label}."
 msgstr ""
 
 #. Translators: Announced when zero elements are found in selected scope
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2117
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2117
 #, python-brace-format
 msgid "No {elem_label} found in {scope_label}."
 msgstr ""
 
 #. Translators: Spoken announcement when loading more elements starts
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2132
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2132
 msgid "Loading more..."
 msgstr ""
 
 #. Translators: Announced when more elements were loaded and additional items still remain
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2163
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2163
 #, python-brace-format
 msgid ""
 "Loaded {new_n} more {elem_label}. Total {total_n} loaded. Press Alt+L to "
@@ -3376,31 +3485,31 @@ msgid ""
 msgstr ""
 
 #. Translators: Announced when more elements were loaded and end of document was reached
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2166
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2166
 #, python-brace-format
 msgid "Loaded {new_n} more {elem_label}. Total {total_n} loaded. End reached."
 msgstr ""
 
 #. Translators: Location header in element preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2191
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2191
 #, python-brace-format
 msgid "[Page {p}, Line {l}]"
 msgstr ""
 
 #. Translators: Comment details header
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2195
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2195
 #, python-brace-format
 msgid "Author: {a} | Date: {d}"
 msgstr ""
 
 #. Translators: Commented text excerpt
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2198
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2198
 #, python-brace-format
 msgid "Commented Text: \"{t}\""
 msgstr ""
 
 #. Translators: Replies section header
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2204
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2204
 #, python-brace-format
 msgid ""
 "\n"
@@ -3408,85 +3517,85 @@ msgid ""
 msgstr ""
 
 #. Translators: Summary header for revision element preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2210
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2210
 #, python-brace-format
 msgid "Type: {t} | Author: {a} | Date: {d}"
 msgstr ""
 
 #. Translators: Table dimensions summary in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2221
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2221
 #, python-brace-format
 msgid "Dimensions: {r} rows x {c} columns"
 msgstr ""
 
 #. Translators: Indicates table has a uniform rectangular grid structure
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2224
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2224
 msgid "Grid Structure: Uniform (Clean rectangular grid)"
 msgstr ""
 
 #. Translators: Indicates table has merged or split cells
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2227
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2227
 msgid "Grid Structure: Irregular (Contains merged or split cells)"
 msgstr ""
 
 #. Translators: Indicates table row 1 repeats as a header
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2230
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2230
 msgid "Header Row: Present (Row 1 repeats across pages)"
 msgstr ""
 
 #. Translators: Indicates table has no repeated header row
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2233
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2233
 msgid "Header Row: None (Repeat header row not configured)"
 msgstr ""
 
 #. Translators: Hyperlink type in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2246
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2246
 #, python-brace-format
 msgid "Hyperlink Type: {t}"
 msgstr ""
 
 #. Translators: Label for hyperlink display text in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2248
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2248
 #, python-brace-format
 msgid "Text: {t}"
 msgstr ""
 
 #. Translators: Label for hyperlink destination URL in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2253
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2253
 #, python-brace-format
 msgid "Target URL: {u}"
 msgstr ""
 
 #. Translators: Label for internal bookmark or destination in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2256
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2256
 #, python-brace-format
 msgid "Internal Destination: {dest}"
 msgstr ""
 
 #. Translators: Label for bookmark name in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2260
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2260
 #, python-brace-format
 msgid "Bookmark Name: {n}"
 msgstr ""
 
 #. Translators: Bookmark story location in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2264
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2264
 #, python-brace-format
 msgid "Location Story: {story}"
 msgstr ""
 
 #. Translators: Bookmark empty status
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2268
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2268
 msgid "Type: Empty Position Marker (No enclosed text)"
 msgstr ""
 
 #. Translators: Bookmark enclosing text status
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2271
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2271
 msgid "Type: Encloses Text"
 msgstr ""
 
 #. Translators: Bookmarked text content
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2274
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2274
 #, python-brace-format
 msgid ""
 "Bookmarked Text:\n"
@@ -3494,13 +3603,13 @@ msgid ""
 msgstr ""
 
 #. Translators: Field type header in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2282
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2282
 #, python-brace-format
 msgid "Field Type: {t}"
 msgstr ""
 
 #. Translators: Rendered visual result of a field
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2285
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2285
 #, python-brace-format
 msgid ""
 "Visual Result:\n"
@@ -3508,7 +3617,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Formula or code underlying a field
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2287
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2287
 #, python-brace-format
 msgid ""
 "Field Code:\n"
@@ -3516,59 +3625,59 @@ msgid ""
 msgstr ""
 
 #. Translators: Form field name in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2291
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2291
 #, python-brace-format
 msgid "Field Name: {name}"
 msgstr ""
 
 #. Translators: Status bar prompt configured for a form field
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2296
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2296
 #, python-brace-format
 msgid "Status Prompt: {text}"
 msgstr ""
 
 #. Translators: Help text prompt configured for a form field
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2299
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2299
 #, python-brace-format
 msgid "Help Text: {text}"
 msgstr ""
 
 #. Translators: Form field current value
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2302
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2302
 #, python-brace-format
 msgid "Current Value: {val}"
 msgstr ""
 
 #. Translators: Content control type in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2308
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2308
 #, python-brace-format
 msgid "Control Type: {t}"
 msgstr ""
 
 #. Translators: Content control title in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2311
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2311
 #, python-brace-format
 msgid "Title: {title}"
 msgstr ""
 
 #. Translators: Content control tag in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2314
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2314
 #, python-brace-format
 msgid "Tag: {tag}"
 msgstr ""
 
 #. Translators: Checkbox content control state in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2319
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2319
 msgid "State: Checked (Yes)"
 msgstr ""
 
 #. Translators: Checkbox content control state in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2322
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2322
 msgid "State: Not Checked (No)"
 msgstr ""
 
 #. Translators: Content control text contents in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2325
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2325
 #, python-brace-format
 msgid ""
 "Content:\n"
@@ -3576,27 +3685,27 @@ msgid ""
 msgstr ""
 
 #. Translators: Heading level and Word style name in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2332
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2332
 #, python-brace-format
 msgid "Level: Heading {lvl} | Style: {style}"
 msgstr ""
 
 #. Translators: Heading level in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2335
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2335
 #, python-brace-format
 msgid "Level: Heading {lvl}"
 msgstr ""
 
 #. Translators: Frame dimensions in preview pane (centimeters)
 #. Translators: Graphic dimensions in preview pane (centimeters)
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2344
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2416
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2344
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2416
 #, python-brace-format
 msgid "Dimensions: {w} cm wide x {h} cm high"
 msgstr ""
 
 #. Translators: Frame text content in preview pane
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2347
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2347
 #, python-brace-format
 msgid ""
 "Frame Content:\n"
@@ -3604,13 +3713,13 @@ msgid ""
 msgstr ""
 
 #. Translators: Section layout summary in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2361
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2361
 #, python-brace-format
 msgid "Orientation: {orient} | Paper Size: {paper} | Break: {start_t}"
 msgstr ""
 
 #. Translators: Margins summary in centimeters
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2363
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2363
 #, python-brace-format
 msgid ""
 "Margins: Top {top} cm, Bottom {bot} cm, Left {left} cm, Right {right} cm"
@@ -3618,47 +3727,47 @@ msgstr ""
 
 #. Translators: Header presence in section
 #. Translators: Footer presence in section
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2365
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2367
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2365
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2367
 msgid "Present"
 msgstr ""
 
 #. Translators: Presence of headers and footers in section
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2369
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2369
 #, python-brace-format
 msgid "Headers: {h} | Footers: {f}"
 msgstr ""
 
 #. Translators: Label for spelling error text in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2375
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2375
 #, python-brace-format
 msgid "Spelling Error: {word}"
 msgstr ""
 
 #. Translators: Label for spelling suggestions in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2388
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2388
 #, python-brace-format
 msgid "Suggestions: {s}"
 msgstr ""
 
 #. Translators: Spoken when no spelling suggestions are found
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2391
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2391
 msgid "Suggestions: None found"
 msgstr ""
 
 #. Translators: Header for grammatical error preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2395
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2395
 msgid "Type: Grammatical / Style Error"
 msgstr ""
 
 #. Translators: Label for sentence in grammatical error preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2397
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2397
 #, python-brace-format
 msgid "Sentence: \"{text}\""
 msgstr ""
 
 #. Translators: Explanatory note in preview for how to review grammar suggestions
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2399
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2399
 msgid ""
 "Suggestions: Managed by Microsoft Editor.\n"
 "Press Enter or click 'Go To' to navigate to this error in Word, then press "
@@ -3667,19 +3776,19 @@ msgstr ""
 
 #. Translators: Fallback label for a graphic element
 #. Translators: Fallback name for a graphic without a title
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2403
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2687
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2403
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2687
 msgid "Graphic"
 msgstr ""
 
 #. Translators: Shape type in preview pane
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2413
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2413
 #, python-brace-format
 msgid "Type: {t}"
 msgstr ""
 
 #. Translators: Label for text box contents in preview pane
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2420
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2420
 #, python-brace-format
 msgid ""
 "Text Content:\n"
@@ -3687,7 +3796,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Alternative text description of a graphic in preview pane
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2427
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2427
 #, python-brace-format
 msgid ""
 "Alternative Text:\n"
@@ -3695,23 +3804,23 @@ msgid ""
 msgstr ""
 
 #. Translators: Status indicator when a graphic has no alternative text
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2430
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2430
 msgid "Alt Text Status: MISSING (Inaccessible to screen readers)"
 msgstr ""
 
 #. Translators: Guidance for editing missing alternative text
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2432
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2432
 msgid "Press Alt+T or click 'Edit Alt Text' to add a description."
 msgstr ""
 
 #. Translators: Math equation type header in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2440
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2440
 #, python-brace-format
 msgid "Equation Type: {t}"
 msgstr ""
 
 #. Translators: Header for visual rendered formula in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2443
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2443
 #, python-brace-format
 msgid ""
 "Visual Formula Rendering:\n"
@@ -3719,7 +3828,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Enclosing context header for equation preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2446
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2446
 #, python-brace-format
 msgid ""
 "Enclosing Context:\n"
@@ -3727,7 +3836,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Header for visual rendered in-text citation in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2457
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2457
 #, python-brace-format
 msgid ""
 "Visual In-Text Citation:\n"
@@ -3735,18 +3844,18 @@ msgid ""
 msgstr ""
 
 #. Translators: Citation tag / key header in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2459
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2459
 #, python-brace-format
 msgid "Citation Key: {key}"
 msgstr ""
 
 #. Translators: Indicates citation key was verified in master bibliography
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2463
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2463
 msgid "Source Status: Verified in Bibliography"
 msgstr ""
 
 #. Translators: Master bibliography source entry in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2476
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2476
 #, python-brace-format
 msgid ""
 "Bibliographic Reference:\n"
@@ -3754,12 +3863,12 @@ msgid ""
 msgstr ""
 
 #. Translators: Indicates citation key could not be found in bibliography
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2479
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2479
 msgid "Source Status: UNRESOLVED (Source missing from Bibliography)"
 msgstr ""
 
 #. Translators: Context sentence for citation in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2483
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2483
 #, python-brace-format
 msgid ""
 "Cited In Sentence:\n"
@@ -3767,13 +3876,13 @@ msgid ""
 msgstr ""
 
 #. Translators: Raw citation field code in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2486
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2486
 #, python-brace-format
 msgid "Field Code: {{{code}}}"
 msgstr ""
 
 #. Translators: Header for rendered visual caption in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2497
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2497
 #, python-brace-format
 msgid ""
 "Visual Caption (As Rendered):\n"
@@ -3781,36 +3890,36 @@ msgid ""
 msgstr ""
 
 #. Translators: Category and sequence number for caption in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2499
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2499
 #, python-brace-format
 msgid "Category: {cat} | Number: {num}"
 msgstr ""
 
 #. Translators: Caption description text without label
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2502
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2502
 #, python-brace-format
 msgid "Description: {desc}"
 msgstr ""
 
 #. Translators: Proximity check audit in preview
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2505
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2505
 #, python-brace-format
 msgid "Associated Object: {obj}"
 msgstr ""
 
 #. Translators: Spoken announcement of latest comment reply
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2550
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2550
 #, python-brace-format
 msgid "Latest reply from {author}: {text}"
 msgstr ""
 
 #. Translators: Spoken announcement when Ctrl+Space is pressed on a comment with no replies
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2553
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2553
 msgid "No replies to this comment."
 msgstr ""
 
 #. Translators: Spoken when a hyperlink points to an internal bookmark or heading
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2588
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2588
 #, python-brace-format
 msgid ""
 "Internal document link to '{dest}'. Press Enter or click 'Go To' to jump to "
@@ -3818,137 +3927,137 @@ msgid ""
 msgstr ""
 
 #. Translators: Spoken when a hyperlink has no target address
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2592
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2592
 msgid "No target address for this hyperlink."
 msgstr ""
 
 #. Translators: Spoken when a hyperlink is opened in browser
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2597
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2597
 #, python-brace-format
 msgid "Opening link in browser: {url}"
 msgstr ""
 
 #. Translators: Spoken when opening a hyperlink fails
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2601
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2601
 #, python-brace-format
 msgid "Failed to open link: {err}"
 msgstr ""
 
 #. Translators: Prompt for renaming a bookmark
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2609
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2609
 #, python-brace-format
 msgid "Enter new name for bookmark '{old}':"
 msgstr ""
 
 #. Translators: Title of rename bookmark dialog
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2611
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2611
 msgid "Rename Bookmark"
 msgstr ""
 
 #. Translators: Error message for invalid Word bookmark name
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2620
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2620
 msgid ""
 "Invalid bookmark name. It must start with a letter and contain only letters, "
 "numbers, and underscores (no spaces)."
 msgstr ""
 
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2620
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2620
 msgid "Error"
 msgstr ""
 
 #. Translators: Spoken when a bookmark is successfully renamed
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2637
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2637
 #, python-brace-format
 msgid "Bookmark renamed to {name}"
 msgstr ""
 
 #. Translators: Error message when renaming a bookmark fails
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2641
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2641
 #, python-brace-format
 msgid "Failed to rename bookmark: {err}"
 msgstr ""
 
 #. Translators: Spoken when no suggestions are available to apply
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2651
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2651
 msgid "No suggestions available for this word."
 msgstr ""
 
 #. Translators: Dialog prompt to select a spelling replacement
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2654
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2654
 #, python-brace-format
 msgid "Select replacement for '{word}':"
 msgstr ""
 
 #. Translators: Dialog title for applying a spelling replacement
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2656
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2656
 msgid "Apply Correction"
 msgstr ""
 
 #. Translators: Spoken when spelling replacement is applied
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2674
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2674
 #, python-brace-format
 msgid "Replaced with {word}"
 msgstr ""
 
 #. Translators: Error message when replacing spelling fails
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2678
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2678
 #, python-brace-format
 msgid "Failed to apply correction: {err}"
 msgstr ""
 
 #. Translators: Prompt message to enter alternative text for a graphic
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2689
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2689
 #, python-brace-format
 msgid "Enter alternative text description for '{name}':"
 msgstr ""
 
 #. Translators: Title of the alternative text editor dialog
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2691
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2691
 msgid "Edit Alternative Text"
 msgstr ""
 
 #. Translators: Spoken announcement when alternative text is successfully updated
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2712
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2712
 msgid "Alternative text updated."
 msgstr ""
 
 #. Translators: Error message when updating alternative text fails
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2716
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2716
 #, python-brace-format
 msgid "Failed to update alternative text: {err}"
 msgstr ""
 
 #. Translators: Dialog title for comment reply
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2725
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2725
 msgid "Reply to Comment"
 msgstr ""
 
 #. Translators: Message prompt for comment reply text
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2727
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2727
 msgid "Enter reply text:"
 msgstr ""
 
 #. Translators: Success announcement
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2736
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2736
 msgid "Reply added."
 msgstr ""
 
 #. Translators: Error adding reply
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2741
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2741
 msgid "Failed to add reply."
 msgstr ""
 
 #. Translators: Element type label for footnote
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2772
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2772
 msgid "footnote"
 msgstr ""
 
 #. Translators: Element type label for endnote
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2774
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2774
 msgid "endnote"
 msgstr ""
 
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2780
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2780
 #, python-brace-format
 msgid ""
 "This {note_type} contains non-text elements (such as embedded fields, math "
@@ -3959,161 +4068,161 @@ msgid ""
 msgstr ""
 
 #. Translators: Title of warning dialog for rich note content
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2785
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2785
 msgid "Rich Content Warning"
 msgstr ""
 
 #. Translators: Prompt message for modifying footnote or endnote text
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2790
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2790
 #, python-brace-format
 msgid "Enter new text for {note_type}:"
 msgstr ""
 
 #. Translators: Title of footnote text modification dialog
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2792
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2792
 msgid "Modify Footnote"
 msgstr ""
 
 #. Translators: Title of endnote text modification dialog
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2794
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2794
 msgid "Modify Endnote"
 msgstr ""
 
 #. Translators: Success announcement when note text is modified
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2817
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2817
 #, python-brace-format
 msgid "{note_type} text updated."
 msgstr ""
 
 #. Translators: Error message when modifying note text fails
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2821
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2821
 #, python-brace-format
 msgid "Failed to update {note_type} text."
 msgstr ""
 
 #. Translators: Prompt message for modifying comment text
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2828
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2828
 msgid "Enter new text for comment:"
 msgstr ""
 
 #. Translators: Title of comment text modification dialog
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2830
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2830
 msgid "Modify Comment Text"
 msgstr ""
 
 #. Translators: Success announcement when comment text is modified
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2849
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2849
 msgid "Comment text updated."
 msgstr ""
 
 #. Translators: Error message when modifying comment text fails
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2853
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2853
 msgid "Failed to update comment text."
 msgstr ""
 
 #. Translators: Prompt message for modifying comment author name
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2863
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2863
 msgid "Enter new author name for comment:"
 msgstr ""
 
 #. Translators: Title of comment author modification dialog
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2865
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2865
 msgid "Modify Comment Author"
 msgstr ""
 
 #. Translators: Success announcement when comment author is modified
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2881
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2881
 #, python-brace-format
 msgid "Comment author updated to {name}"
 msgstr ""
 
 #. Translators: Error message when modifying comment author fails
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2885
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2885
 msgid "Failed to update comment author."
 msgstr ""
 
 #. Translators: Success announcement when a revision is accepted
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2894
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2894
 msgid "Revision accepted."
 msgstr ""
 
 #. Translators: Error message when accepting revision fails
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2899
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2899
 msgid "Failed to accept revision."
 msgstr ""
 
 #. Translators: Success announcement when a revision is rejected
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2907
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2935
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2907
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2935
 msgid "Revision rejected."
 msgstr ""
 
 #. Translators: Error message when rejecting revision fails
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2912
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2940
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2912
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2940
 msgid "Failed to reject revision."
 msgstr ""
 
 #. Translators: Confirmation prompt before rejecting a tracked change revision
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2928
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2928
 #, python-brace-format
 msgid "Are you sure you want to reject '{name}' ({type})?"
 msgstr ""
 
 #. Translators: Title of confirmation dialog before rejecting a revision
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2930
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2930
 msgid "Confirm Rejection"
 msgstr ""
 
 #. Standard deletion for comments, bookmarks, footnotes, endnotes, tables, shapes, frames, hyperlinks, equations, citations, captions
 #. Translators: Confirmation prompt before deleting an element with its name and type
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2945
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2945
 #, python-brace-format
 msgid "Are you sure you want to delete '{name}' ({type})?"
 msgstr ""
 
 #. Translators: Title of confirmation dialog before deleting an element
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2947
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2947
 msgid "Confirm Deletion"
 msgstr ""
 
 #. Translators: Success announcement
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2958
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2958
 msgid "Item deleted."
 msgstr ""
 
 #. Translators: Error deleting item
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2963
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2963
 msgid "Failed to delete element."
 msgstr ""
 
 #. Translators: Success announcement when items copied to clipboard
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:2980
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:2980
 #, python-brace-format
 msgid "Copied {n} items to clipboard."
 msgstr ""
 
 #. Translators: Spoken after jumping to a grammatical error in Word
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:3087
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:3087
 msgid ""
 "Navigated to grammatical error. Press Alt+DownArrow or Shift+F10 to review "
 "suggestions."
 msgstr ""
 
 #. Translators: Error navigating to element
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:3090
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:3094
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:3090
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:3094
 msgid "Failed to jump to element."
 msgstr ""
 
 #. Translators: Error message when Word COM document is unavailable
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:3106
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:3106
 msgid "Cannot access Word document."
 msgstr ""
 
-#. Translators: Error message launching dialog
-#: addon\appModules\boa_enhancements\word_enhancements\elements_organizer.py:3115
-msgid "Failed to open Elements Organizer."
+#. Translators: Error message launching Element Dissector dialog
+#: addon\appModules\boa_enhancements\word_enhancements\elements_dissector.py:3115
+msgid "Failed to open Element Dissector."
 msgstr ""
 
 #. Translators: Initial message when starting the format auditor
@@ -4291,6 +4400,263 @@ msgstr ""
 msgid "top"
 msgstr ""
 
+#. Translators: Spoken in-stream during Say All when encountering a comment with author and replies.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:625
+#, python-brace-format
+msgid "Comment by {author}: {text}, has replies"
+msgstr ""
+
+#. Translators: Spoken in-stream during Say All when encountering a comment with author.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:628
+#, python-brace-format
+msgid "Comment by {author}: {text}"
+msgstr ""
+
+#. Translators: Spoken in-stream during Say All when encountering a comment with replies.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:632
+#, python-brace-format
+msgid "Comment: {text}, has replies"
+msgstr ""
+
+#. Translators: Spoken in-stream during Say All when encountering a comment.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:635
+#, python-brace-format
+msgid "Comment: {text}"
+msgstr ""
+
+#. Translators: Spoken in-stream during Say All for an endnote.
+#. Translators: Spoken in-stream during Say All when encountering an endnote without a mark.
+#. Translators: Spoken inline when landing directly on an endnote without a mark.
+#. Translators: Spoken on-demand when an endnote without a mark is inspected.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:687
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:798
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:926
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1024
+#, python-brace-format
+msgid "Endnote: {text}"
+msgstr ""
+
+#. Translators: Spoken in-stream during Say All for a footnote.
+#. Translators: Spoken in-stream during Say All when encountering a footnote without a mark.
+#. Translators: Spoken inline when landing directly on a footnote without a mark.
+#. Translators: Spoken on-demand when a footnote without a mark is inspected.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:690
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:763
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:907
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:993
+#, python-brace-format
+msgid "Footnote: {text}"
+msgstr ""
+
+#. Translators: Spoken in-stream during Say All when encountering a footnote with a mark.
+#. Translators: Spoken inline when landing directly on a footnote marker.
+#. Translators: Spoken on-demand when a footnote with a mark is inspected.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:760
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:904
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:990
+#, python-brace-format
+msgid "Footnote {mark}: {text}"
+msgstr ""
+
+#. Translators: Spoken in-stream during Say All when encountering an endnote with a mark.
+#. Translators: Spoken inline when landing directly on an endnote marker.
+#. Translators: Spoken on-demand when an endnote with a mark is inspected.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:795
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:923
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1021
+#, python-brace-format
+msgid "Endnote {mark}: {text}"
+msgstr ""
+
+#. Translators: Spoken inline when entering a commented text range.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:946
+#, python-brace-format
+msgid "has comment by {author}: {text}"
+msgstr ""
+
+#. Translators: Spoken inline when entering a comment without author.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:949
+#, python-brace-format
+msgid "has comment: {text}"
+msgstr ""
+
+#. Translators: Spoken inline indicating the number of replies in a comment thread.
+#. Translators: Spoken on-demand describing comment replies count.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:953
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1066
+#, python-brace-format
+msgid ", has {count} replies"
+msgstr ""
+
+#. Translators: Spoken on-demand when attempting to open editor but no footnotes exist in document.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:981
+msgid "No footnotes in document."
+msgstr ""
+
+#. Translators: Spoken on-demand when no footnote exists at the cursor.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:997
+msgid "No footnote at cursor."
+msgstr ""
+
+#. Translators: Spoken on-demand when attempting to open editor but no endnotes exist in document.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1012
+msgid "No endnotes in document."
+msgstr ""
+
+#. Translators: Spoken on-demand when no endnote exists at the cursor.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1028
+msgid "No endnote at cursor."
+msgstr ""
+
+#. Translators: Spoken on-demand when attempting to open editor but no comments exist in document.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1043
+msgid "No comments in document."
+msgstr ""
+
+#. Translators: Prefix spoken when an inspected comment is marked as resolved.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1052
+msgid "[Resolved] "
+msgstr ""
+
+#. Translators: Spoken on-demand when a comment with an author is inspected.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1055
+#, python-brace-format
+msgid "{prefix}Comment by {author}: {text}"
+msgstr ""
+
+#. Translators: Spoken on-demand when a comment without an author is inspected.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1058
+#, python-brace-format
+msgid "{prefix}Comment: {text}"
+msgstr ""
+
+#. Translators: Spoken on-demand describing comment replies and latest reply text.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1063
+#, python-brace-format
+msgid ", has {count} replies. Latest: {reply}"
+msgstr ""
+
+#. Translators: Spoken on-demand when no comment exists at the cursor.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1070
+msgid "No comment at cursor."
+msgstr ""
+
+#. Translators: Title of the Footnote Editor dialog.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1126
+msgid "Footnote Editor"
+msgstr ""
+
+#. Translators: Title of the Endnote Editor dialog.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1129
+msgid "Endnote Editor"
+msgstr ""
+
+#. 1. Notes Overview List
+#. Translators: Label for the list of notes in the document.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1189
+msgid "&Available Notes (Shift+Tab from text to browse):"
+msgstr ""
+
+#. Translators: Column header for the note identifier or mark.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1194
+msgid "Mark / Index"
+msgstr ""
+
+#. Translators: Column header for the preview text of a note.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1196
+msgid "Preview"
+msgstr ""
+
+#. 2. Editable Text Field
+#. Translators: Label for the multi-line note content edit box.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1215
+msgid "&Note Text:"
+msgstr ""
+
+#. Translators: Warning message shown in the note editor when the document is read-only.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1233
+msgid "Notice: Document is read-only or protected. Text editing is disabled."
+msgstr ""
+
+#. Translators: Label for the Save button in the note editor.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1242
+msgid "&Save Note"
+msgstr ""
+
+#. Translators: Announcement spoken when a note's text is successfully saved.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1303
+msgid "Note updated successfully."
+msgstr ""
+
+#. Translators: Spoken error message when saving a note fails.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1308
+msgid "Failed to update note: Document error."
+msgstr ""
+
+#. Translators: Title of the Comment Editor dialog.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1342
+msgid "Comment Editor & Thread Viewer"
+msgstr ""
+
+#. 1. Comments List
+#. Translators: Label for the list of comments in the document.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1401
+msgid "&Comments List (Shift+Tab from text to browse):"
+msgstr ""
+
+#. Translators: Column header for the status of a comment (Active or Resolved).
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1408
+msgid "Status"
+msgstr ""
+
+#. Translators: Column header for the comment content preview.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1410
+msgid "Comment Preview"
+msgstr ""
+
+#. Translators: Status indicator for a resolved comment.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1416
+msgid "Resolved"
+msgstr ""
+
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1416
+msgid "Active"
+msgstr ""
+
+#. 2. Editable Comment Text
+#. Translators: Label for the editable comment text box.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1432
+msgid "&Comment Text:"
+msgstr ""
+
+#. 3. Replies Thread Display
+#. Translators: Label for the replies thread box.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1449
+msgid "&Thread Replies (Read-Only):"
+msgstr ""
+
+#. Translators: Label for the Save Comment button.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1460
+msgid "&Save Comment"
+msgstr ""
+
+#. Translators: Displayed when a comment has no replies.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1486
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1493
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1509
+msgid "No replies in this thread."
+msgstr ""
+
+#. Translators: Announcement spoken when a comment is successfully saved.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1555
+msgid "Comment updated successfully."
+msgstr ""
+
+#. Translators: Spoken error message when saving a comment fails.
+#: addon\appModules\boa_enhancements\word_enhancements\notes_and_comments.py:1560
+msgid "Failed to update comment: Document error."
+msgstr ""
+
 #. Add-on description
 #: buildVars.py:18
 msgid ""
@@ -4317,24 +4683,36 @@ msgstr ""
 msgid ""
 "### Version 3.0.0\n"
 "#### New Features\n"
-"* **Word: Document Elements Organizer (`NVDA+E`, then `E`):** A "
-"comprehensive, non-blocking navigation and management organizer for "
-"Microsoft Word documents. Provides instant background scanning and review "
-"across 17 distinct element types (Comments, Revisions, Headings, Tables, "
-"Bookmarks, Hyperlinks, Footnotes, Endnotes, Fields, Form Fields, Content "
-"Controls, Drawing Shapes, Inline Shapes, Frames, Sections, Spelling Errors, "
-"and Grammatical Errors) with live text preview, in-place actions, and "
-"conflict-free keyboard shortcuts.\n"
+"* **Word: Document Elements Dissector (`NVDA+E`, then `E`):** A "
+"comprehensive, non-blocking navigation and surgical inspection workstation "
+"for Microsoft Word documents. Provides instant background scanning and "
+"dissection across 20 distinct element types (Comments, Revisions, Footnotes, "
+"Endnotes, Bookmarks, Headings, Tables, Hyperlinks, Fields, Form Fields, "
+"Content Controls, Drawing Shapes, Inline Shapes, Frames, Sections, Spelling "
+"Errors, Grammatical Errors, Math Equations, Citations & References, and "
+"Captions) with live text preview, in-place actions, and conflict-free "
+"keyboard shortcuts.\n"
+"* **STEM & Academic Package:** Integrated native support for Math Equations "
+"(`doc.OMaths`) with linear UnicodeMath preview, Citations & References "
+"(`wdFieldCitation`) cross-referenced against `doc.Bibliography.Sources`, and "
+"numbered Captions (`wdFieldSequence`) with adjacent object proximity "
+"audits.\n"
+"* **Interactive Action Engines:** Built-in Revision management (`&Accept` "
+"`Alt+A`, `Re&ject` `Alt+J`), in-place Comment text and author modification "
+"(`Alt+M` / `Alt+U`), and Footnote & Endnote safe text editing protected by "
+"the Safe Rich Content Guard.\n"
+"* **Deep Metadata Expansion:** Rich PageSetup details (margins in cm, "
+"orientation, paper size), Content Control 10-type taxonomy and checkbox "
+"state, Table uniformity checks (`tbl.Uniform`), Field dual preview, "
+"FormField status/help prompts, Heading Word style names, Bookmark StoryType, "
+"Frame dimensions in cm, and Hyperlink type/sub-address targets.\n"
 "* **Empty List Accessibility:** Accessible static placeholder row and speech "
 "announcements when 0 elements are discovered in a scope.\n"
 "* **Comment Threading & Replies:** Filtered child comment replies to "
 "eliminate clutter, added reply count indicators in the list, and introduced "
 "`Ctrl+Space` to announce the latest reply.\n"
-"* **Grammar Error Review:** Cleanly separated grammar preview from spelling "
-"lookups, added direct `&Review in Word...` action (`Alt+R`) to trigger "
-"Microsoft Editor suggestion cards.\n"
 "* **Infallible Offset Navigation:** Stored exact `[start_pos, end_pos]` "
-"offsets for all 17 element types with decoupled post-modal COM selection and "
+"offsets for all element types with decoupled post-modal COM selection and "
 "anti-freeze guards.\n"
 "\n"
 "### Version 2.0.1\n"

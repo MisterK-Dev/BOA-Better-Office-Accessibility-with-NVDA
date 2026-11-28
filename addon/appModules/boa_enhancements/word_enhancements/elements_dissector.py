@@ -291,59 +291,59 @@ WD_PAPER_SIZES = {
 
 # Supported Element Types
 ELEMENT_TYPES = [
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("comment", _("Comments")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("revision", _("Revisions (Track Changes)")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("footnote", _("Footnotes")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("endnote", _("Endnotes")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("bookmark", _("Bookmarks")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("heading", _("Headings / Titles")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("table", _("Tables")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("hyperlink", _("Hyperlinks")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("field", _("Fields")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("formfield", _("Form Fields")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("contentcontrol", _("Content Controls")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("drawingshape", _("Drawing Shapes (Floating)")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("inlineshape", _("Inline Shapes (Text Layer)")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("frame", _("Frames")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("section", _("Sections")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("spellingerror", _("Spelling Errors")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("grammaticalerror", _("Grammatical Errors")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("equation", _("Math Equations")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("citation", _("Citations & References")),
-	# Translators: Document element type in Elements Organizer
+	# Translators: Document element type in Document Elements Dissector
 	("caption", _("Captions (Figures & Tables)")),
 ]
 
 # Supported Search Scopes
 SCOPE_TYPES = [
-	# Translators: Search scope option in Elements Organizer
+	# Translators: Search scope option in Document Elements Dissector
 	("selection", _("Selection / Cursor Area")),
-	# Translators: Search scope option in Elements Organizer
+	# Translators: Search scope option in Document Elements Dissector
 	("document", _("Whole Document")),
-	# Translators: Search scope option in Elements Organizer
+	# Translators: Search scope option in Document Elements Dissector
 	("page", _("Current Page")),
-	# Translators: Search scope option in Elements Organizer
+	# Translators: Search scope option in Document Elements Dissector
 	("cursortoend", _("Cursor to End of Document")),
-	# Translators: Search scope option in Elements Organizer
+	# Translators: Search scope option in Document Elements Dissector
 	("starttocursor", _("Start of Document to Cursor")),
 ]
 
@@ -480,7 +480,7 @@ def get_scope_range(doc, selection, scope_key):
 			return doc.Range(0, selection.End)
 
 	except Exception as e:
-		log.debugWarning(f"BOA ElementsOrganizer get_scope_range error: {e}")
+		log.debugWarning(f"BOA ElementsDissector get_scope_range error: {e}")
 
 	# Default fallback: Whole Document
 	return doc.Range(0, doc.Content.End)
@@ -584,7 +584,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer comment error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector comment error at {i}: {e}")
 
 		# 2. REVISIONS (TRACK CHANGES)
 		elif elem_type == "revision":
@@ -628,7 +628,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer revision error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector revision error at {i}: {e}")
 
 		# 3. FOOTNOTES
 		elif elem_type == "footnote":
@@ -667,7 +667,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer footnote error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector footnote error at {i}: {e}")
 
 		# 4. ENDNOTES
 		elif elem_type == "endnote":
@@ -706,7 +706,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer endnote error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector endnote error at {i}: {e}")
 
 		# 5. BOOKMARKS
 		elif elem_type == "bookmark":
@@ -763,7 +763,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer bookmark error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector bookmark error at {i}: {e}")
 
 		# 6. HEADINGS / TITLES
 		elif elem_type == "heading":
@@ -812,7 +812,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 						)
 						results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer heading error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector heading error at {i}: {e}")
 
 		# 7. TABLES
 		elif elem_type == "table":
@@ -879,7 +879,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer table error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector table error at {i}: {e}")
 
 		# 8. HYPERLINKS
 		elif elem_type == "hyperlink":
@@ -936,7 +936,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer hyperlink error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector hyperlink error at {i}: {e}")
 
 		# 9. FIELDS
 		elif elem_type == "field":
@@ -990,7 +990,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer field error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector field error at {i}: {e}")
 
 		# 10. FORM FIELDS
 		elif elem_type == "formfield":
@@ -1046,7 +1046,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer formfield error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector formfield error at {i}: {e}")
 
 		# 11. CONTENT CONTROLS
 		elif elem_type == "contentcontrol":
@@ -1116,7 +1116,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer contentcontrol error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector contentcontrol error at {i}: {e}")
 
 		# 12. DRAWING SHAPES (FLOATING)
 		elif elem_type == "drawingshape":
@@ -1199,7 +1199,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer drawingshape error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector drawingshape error at {i}: {e}")
 
 		# 13. INLINE SHAPES (TEXT LAYER)
 		elif elem_type == "inlineshape":
@@ -1264,7 +1264,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer inlineshape error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector inlineshape error at {i}: {e}")
 
 		# 14. FRAMES
 		elif elem_type == "frame":
@@ -1319,7 +1319,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer frame error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector frame error at {i}: {e}")
 
 		# 15. SECTIONS
 		elif elem_type == "section":
@@ -1421,7 +1421,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer section error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector section error at {i}: {e}")
 
 		# 16. SPELLING ERRORS
 		elif elem_type == "spellingerror":
@@ -1457,7 +1457,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer spellingerror error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector spellingerror error at {i}: {e}")
 
 		# 17. GRAMMATICAL ERRORS
 		elif elem_type == "grammaticalerror":
@@ -1493,7 +1493,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer grammaticalerror error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector grammaticalerror error at {i}: {e}")
 
 		# 18. MATH EQUATIONS
 		elif elem_type == "equation":
@@ -1555,7 +1555,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer equation error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector equation error at {i}: {e}")
 
 		# 19. CITATIONS & REFERENCES
 		elif elem_type == "citation":
@@ -1603,7 +1603,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 							except Exception:
 								pass
 			except Exception as b_err:
-				log.debugWarning(f"BOA ElementsOrganizer bibliography scan error: {b_err}")
+				log.debugWarning(f"BOA ElementsDissector bibliography scan error: {b_err}")
 
 			fields = doc.Fields
 			count = fields.Count
@@ -1686,7 +1686,7 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer citation error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector citation error at {i}: {e}")
 
 		# 20. CAPTIONS (FIGURES, TABLES, EQUATIONS)
 		elif elem_type == "caption":
@@ -1795,10 +1795,10 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 					)
 					results.append(item)
 				except Exception as e:
-					log.debugWarning(f"BOA ElementsOrganizer caption error at {i}: {e}")
+					log.debugWarning(f"BOA ElementsDissector caption error at {i}: {e}")
 
 	except Exception as err:
-		log.error(f"BOA ElementsOrganizer generator error: {err}", exc_info=True)
+		log.error(f"BOA ElementsDissector generator error: {err}", exc_info=True)
 
 	return {
 		"items": results,
@@ -1808,14 +1808,14 @@ def extract_elements_generator(doc, selection, elem_type, scope_key, start_offse
 	}
 
 
-class WordElementsOrganizerDialog(wx.Dialog):
+class WordElementsDissectorDialog(wx.Dialog):
 	"""
 	Interactive multi-element document navigation and review dialog for Word.
-	Provides dynamic AsyncCOMTask background scanning across all 17 element types.
+	Provides dynamic AsyncCOMTask background scanning across all 20 element types.
 	"""
 	def __init__(self, parent, doc, selection, app):
-		# Translators: Title of the Word Elements Organizer dialog
-		super(WordElementsOrganizerDialog, self).__init__(parent, title=_("Word Document Elements Organizer"), size=(740, 530))
+		# Translators: Title of the Word Document Elements Dissector dialog
+		super(WordElementsDissectorDialog, self).__init__(parent, title=_("Word Document Elements Dissector"), size=(740, 530))
 		self.doc = doc
 		self.selection = selection
 		self.app = app
@@ -1839,7 +1839,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 		# Combo 1: Element Type
 		# Translators: Label for Element Type combo box
 		lbl_type = wx.StaticText(self, label=_("&Element Type:"))
-		self.combo_type = wx.Choice(self, choices=[label for _, label in ELEMENT_TYPES])
+		self.combo_type = wx.Choice(self, choices=[label for _unused, label in ELEMENT_TYPES])
 		self.combo_type.SetSelection(0)
 		self.combo_type.Bind(wx.EVT_CHOICE, self.on_filter_changed)
 
@@ -1849,7 +1849,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 		# Combo 2: Scope
 		# Translators: Label for Scope combo box
 		lbl_scope = wx.StaticText(self, label=_("&Scope:"))
-		self.combo_scope = wx.Choice(self, choices=[label for _, label in SCOPE_TYPES])
+		self.combo_scope = wx.Choice(self, choices=[label for _unused, label in SCOPE_TYPES])
 		# Default scope is Selection / Cursor Area
 		self.combo_scope.SetSelection(0)
 		self.combo_scope.Bind(wx.EVT_CHOICE, self.on_filter_changed)
@@ -2596,7 +2596,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 			# Translators: Spoken when a hyperlink is opened in browser
 			ui.message(_("Opening link in browser: {url}").format(url=addr))
 		except Exception as err:
-			log.error(f"BOA ElementsOrganizer open link error: {err}")
+			log.error(f"BOA ElementsDissector open link error: {err}")
 			# Translators: Spoken when opening a hyperlink fails
 			ui.message(_("Failed to open link: {err}").format(err=str(err)))
 
@@ -2636,7 +2636,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 				# Translators: Spoken when a bookmark is successfully renamed
 				ui.message(_("Bookmark renamed to {name}").format(name=new_name))
 			except Exception as err:
-				log.error(f"BOA ElementsOrganizer rename bookmark error: {err}")
+				log.error(f"BOA ElementsDissector rename bookmark error: {err}")
 				# Translators: Error message when renaming a bookmark fails
 				ui.message(_("Failed to rename bookmark: {err}").format(err=str(err)))
 		dlg.Destroy()
@@ -2673,7 +2673,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 					# Translators: Spoken when spelling replacement is applied
 					ui.message(_("Replaced with {word}").format(word=chosen))
 				except Exception as err:
-					log.error(f"BOA ElementsOrganizer apply spelling error: {err}")
+					log.error(f"BOA ElementsDissector apply spelling error: {err}")
 					# Translators: Error message when replacing spelling fails
 					ui.message(_("Failed to apply correction: {err}").format(err=str(err)))
 		dlg.Destroy()
@@ -2711,7 +2711,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 				# Translators: Spoken announcement when alternative text is successfully updated
 				ui.message(_("Alternative text updated."))
 			except Exception as err:
-				log.error(f"BOA ElementsOrganizer edit alt text error: {err}")
+				log.error(f"BOA ElementsDissector edit alt text error: {err}")
 				# Translators: Error message when updating alternative text fails
 				ui.message(_("Failed to update alternative text: {err}").format(err=str(err)))
 		dlg.Destroy()
@@ -2736,7 +2736,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 					ui.message(_("Reply added."))
 					self._start_scan(preserve_selection=True)
 				except Exception as e:
-					log.error(f"BOA ElementsOrganizer Reply Error: {e}")
+					log.error(f"BOA ElementsDissector Reply Error: {e}")
 					# Translators: Error adding reply
 					ui.message(_("Failed to add reply."))
 		reply_dlg.Destroy()
@@ -2816,7 +2816,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 					# Translators: Success announcement when note text is modified
 					ui.message(_("{note_type} text updated.").format(note_type=note_label.capitalize()))
 				except Exception as e:
-					log.error(f"BOA ElementsOrganizer modify note error: {e}")
+					log.error(f"BOA ElementsDissector modify note error: {e}")
 					# Translators: Error message when modifying note text fails
 					ui.message(_("Failed to update {note_type} text.").format(note_type=note_label))
 			dlg.Destroy()
@@ -2848,7 +2848,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 					# Translators: Success announcement when comment text is modified
 					ui.message(_("Comment text updated."))
 				except Exception as e:
-					log.error(f"BOA ElementsOrganizer modify comment text error: {e}")
+					log.error(f"BOA ElementsDissector modify comment text error: {e}")
 					# Translators: Error message when modifying comment text fails
 					ui.message(_("Failed to update comment text."))
 			dlg.Destroy()
@@ -2880,7 +2880,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 				# Translators: Success announcement when comment author is modified
 				ui.message(_("Comment author updated to {name}").format(name=new_author))
 			except Exception as e:
-				log.error(f"BOA ElementsOrganizer modify comment author error: {e}")
+				log.error(f"BOA ElementsDissector modify comment author error: {e}")
 				# Translators: Error message when modifying comment author fails
 				ui.message(_("Failed to update comment author."))
 		dlg.Destroy()
@@ -2894,7 +2894,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 				ui.message(_("Revision accepted."))
 				self._start_scan(preserve_selection=True)
 			except Exception as e:
-				log.error(f"BOA ElementsOrganizer Accept Error: {e}")
+				log.error(f"BOA ElementsDissector Accept Error: {e}")
 				# Translators: Error message when accepting revision fails
 				ui.message(_("Failed to accept revision."))
 
@@ -2907,7 +2907,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 				ui.message(_("Revision rejected."))
 				self._start_scan(preserve_selection=True)
 			except Exception as e:
-				log.error(f"BOA ElementsOrganizer Reject Error: {e}")
+				log.error(f"BOA ElementsDissector Reject Error: {e}")
 				# Translators: Error message when rejecting revision fails
 				ui.message(_("Failed to reject revision."))
 
@@ -2935,7 +2935,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 					ui.message(_("Revision rejected."))
 					self._start_scan(preserve_selection=True)
 				except Exception as e:
-					log.error(f"BOA ElementsOrganizer Reject Error: {e}")
+					log.error(f"BOA ElementsDissector Reject Error: {e}")
 					# Translators: Error message when rejecting revision fails
 					ui.message(_("Failed to reject revision."))
 			return
@@ -2958,7 +2958,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 				ui.message(_("Item deleted."))
 				self._start_scan(preserve_selection=True)
 			except Exception as e:
-				log.error(f"BOA ElementsOrganizer Delete Error: {e}")
+				log.error(f"BOA ElementsDissector Delete Error: {e}")
 				# Translators: Error deleting item
 				ui.message(_("Failed to delete element."))
 
@@ -2979,7 +2979,7 @@ class WordElementsOrganizerDialog(wx.Dialog):
 			# Translators: Success announcement when items copied to clipboard
 			ui.message(_("Copied {n} items to clipboard.").format(n=len(self.items)))
 		except Exception as e:
-			log.error(f"BOA ElementsOrganizer Copy Error: {e}")
+			log.error(f"BOA ElementsDissector Copy Error: {e}")
 
 	def clean_up(self):
 		"""
@@ -3011,9 +3011,9 @@ class WordElementsOrganizerDialog(wx.Dialog):
 		self.EndModal(wx.ID_CANCEL)
 
 
-class WordElementsOrganizer:
+class WordElementsDissector:
 	"""
-	Launcher for the Word Document Elements Organizer.
+	Launcher for the Word Document Elements Dissector.
 	"""
 	@staticmethod
 	def _launch_dialog(doc, selection, app):
@@ -3021,7 +3021,7 @@ class WordElementsOrganizer:
 		dlg = None
 		nav_target = None
 		try:
-			dlg = WordElementsOrganizerDialog(gui.mainFrame, doc, selection, app)
+			dlg = WordElementsDissectorDialog(gui.mainFrame, doc, selection, app)
 			result = dlg.ShowModal()
 			if result == wx.ID_OK:
 				nav_target = getattr(dlg, "_nav_target", None)
@@ -3089,7 +3089,7 @@ class WordElementsOrganizer:
 						# Translators: Error navigating to element
 						ui.message(_("Failed to jump to element."))
 				except Exception as e:
-					log.error(f"BOA ElementsOrganizer navigation error: {e}", exc_info=True)
+					log.error(f"BOA ElementsDissector navigation error: {e}", exc_info=True)
 					# Translators: Error navigating to element
 					ui.message(_("Failed to jump to element."))
 
@@ -3107,9 +3107,9 @@ class WordElementsOrganizer:
 				return
 
 			# Dispatch dialog safely via wx.CallAfter to guarantee the message pump never deadlocks
-			wx.CallAfter(WordElementsOrganizer._launch_dialog, doc, selection, app)
+			wx.CallAfter(WordElementsDissector._launch_dialog, doc, selection, app)
 
 		except Exception as e:
-			log.error(f"BOA WordElementsOrganizer Launcher Error: {e}", exc_info=True)
-			# Translators: Error message launching dialog
-			ui.message(_("Failed to open Elements Organizer."))
+			log.error(f"BOA WordElementsDissector Launcher Error: {e}", exc_info=True)
+			# Translators: Error message launching Element Dissector dialog
+			ui.message(_("Failed to open Element Dissector."))

@@ -64,6 +64,9 @@ class BOASettingsPanel(SettingsPanel):
 			page_sizer = wx.BoxSizer(wx.VERTICAL)
 			self.checkboxes[app_name] = {}
 
+			sayall_child_keys = ["sayall_read_footnotes", "sayall_read_endnotes", "sayall_read_comments", "sayall_ignore_resolved"]
+			sayall_choice_ctrl = None
+
 			for feature_key, label in features.items():
 				if feature_key == "auto_announce_first_block":
 					sizer = wx.BoxSizer(wx.HORIZONTAL)
@@ -79,8 +82,8 @@ class BOASettingsPanel(SettingsPanel):
 						cb.SetSelection(2)
 					else:
 						cb.SetSelection(1)
-					# Translators: Tooltip explaining the layout announcement mode setting.
-					cb.SetToolTip(_("Select layout announcement mode. 'Guided Announcement' requires you to press NVDA+E, L at least once per sheet to scan the layout."))
+					# Translators: Help text explaining the layout announcement mode setting.
+					cb.SetHelpText(_("Select layout announcement mode. 'Guided Announcement' requires you to press NVDA+E, L at least once per sheet to scan the layout."))
 					sizer.Add(cb)
 					page_sizer.Add(sizer, flag=wx.BOTTOM, border=5)
 					self.checkboxes[app_name][feature_key] = cb
@@ -98,28 +101,71 @@ class BOASettingsPanel(SettingsPanel):
 						cb.SetSelection(2)
 					else:
 						cb.SetSelection(1)
-					# Translators: Tooltip explaining the end of data radar engine setting.
-					cb.SetToolTip(_("Select the engine used to detect the end of data in a row or column."))
+					# Translators: Help text explaining the end of data radar engine setting.
+					cb.SetHelpText(_("Select the engine used to detect the end of data in a row or column."))
 					sizer.Add(cb)
 					page_sizer.Add(sizer, flag=wx.BOTTOM, border=5)
 					self.checkboxes[app_name][feature_key] = cb
-				elif feature_key == "read_word_notes_inline":
+				elif feature_key in ["footnote_reading_mode", "endnote_reading_mode", "comment_reading_mode"]:
 					sizer = wx.BoxSizer(wx.HORIZONTAL)
 					lbl = wx.StaticText(page, label=label)
 					sizer.Add(lbl, flag=wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, border=5)
-					# Translators: Options for inline reading of Word notes
-					choices = [_("Default NVDA Behavior (Reference Only)"), _("Read Note Content Inline")]
+					choices = [
+						# Translators: Option for default NVDA behavior for notes and comments during character/word navigation.
+						_("Default NVDA behavior"),
+						# Translators: Option to announce note or comment content with speech only during character/word navigation.
+						_("Announce content (speech only)"),
+						# Translators: Option to announce note or comment content framed with acoustic earcons during character/word navigation.
+						_("Announce content with acoustic earcons (beeps)")
+					]
 					cb = wx.Choice(page, choices=choices)
-					val = config.get(app_name, {}).get(feature_key, "native")
+					val = config.get(app_name, {}).get(feature_key, "inline" if feature_key == "footnote_reading_mode" else "native")
 					if val == "inline":
 						cb.SetSelection(1)
+					elif val == "inline_beeps":
+						cb.SetSelection(2)
 					else:
 						cb.SetSelection(0)
-					# Translators: Tooltip for inline reading of Word notes.
-					cb.SetToolTip(_("Choose whether NVDA should automatically read the text of footnotes and endnotes inline with the document text."))
+					if feature_key == "footnote_reading_mode":
+						# Translators: Help text explaining the footnote caret-landing setting.
+						cb.SetHelpText(_("Controls how footnotes are read when navigating by character or word onto a footnote reference marker."))
+					elif feature_key == "endnote_reading_mode":
+						# Translators: Help text explaining the endnote caret-landing setting.
+						cb.SetHelpText(_("Controls how endnotes are read when navigating by character or word onto an endnote reference marker."))
+					else:
+						# Translators: Help text explaining the comment caret-landing setting.
+						cb.SetHelpText(_("Controls how comments are read when navigating by character or word into a commented text span."))
 					sizer.Add(cb)
 					page_sizer.Add(sizer, flag=wx.BOTTOM, border=5)
 					self.checkboxes[app_name][feature_key] = cb
+				elif feature_key == "sayall_reading_mode":
+					sizer = wx.BoxSizer(wx.HORIZONTAL)
+					lbl = wx.StaticText(page, label=label)
+					sizer.Add(lbl, flag=wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, border=5)
+					# Translators: Options for reading annotations in Word during Say All and continuous reading.
+					choices = [
+						# Translators: Option to turn off continuous reading annotations.
+						_("Off (Default NVDA behavior)"),
+						# Translators: Option to read annotations during Say All and continuous reading with speech only.
+						_("Speech only"),
+						# Translators: Option to read annotations during Say All and continuous reading with acoustic earcons.
+						_("Speech with acoustic earcons (beeps)")
+					]
+					cb = wx.Choice(page, choices=choices)
+					val = config.get(app_name, {}).get(feature_key, "off")
+					if val == "speech":
+						cb.SetSelection(1)
+					elif val == "earcons":
+						cb.SetSelection(2)
+					else:
+						cb.SetSelection(0)
+					# Translators: Help text explaining the continuous reading announcement mode setting.
+					cb.SetHelpText(_("Controls how footnotes, endnotes, and comments are announced during Say All, line, paragraph, and chunk reading in Word. Character/word navigation uses the individual settings above."))
+					sizer.Add(cb)
+					page_sizer.Add(sizer, flag=wx.BOTTOM, border=5)
+					self.checkboxes[app_name][feature_key] = cb
+					if app_name == "word":
+						sayall_choice_ctrl = cb
 				elif feature_key == "canvas_audio_mode":
 					sizer = wx.BoxSizer(wx.HORIZONTAL)
 					lbl = wx.StaticText(page, label=label)
@@ -137,16 +183,32 @@ class BOASettingsPanel(SettingsPanel):
 						cb.SetSelection(1)
 					else:
 						cb.SetSelection(0)
-					# Translators: Tooltip explaining the Audio Canvas mode setting.
-					cb.SetToolTip(_("Controls how NVDA announces shape movement in PowerPoint. Canvas modes translate raw math coordinates into human-readable locations like 'Top-Left Quadrant'."))
+					# Translators: Help text explaining the Audio Canvas mode setting.
+					cb.SetHelpText(_("Controls how NVDA announces shape movement in PowerPoint. Canvas modes translate raw math coordinates into human-readable locations like 'Top-Left Quadrant'."))
 					sizer.Add(cb)
 					page_sizer.Add(sizer, flag=wx.BOTTOM, border=5)
 					self.checkboxes[app_name][feature_key] = cb
 				else:
 					cb = wx.CheckBox(page, label=label)
-					cb.SetValue(config.get(app_name, {}).get(feature_key, True))
+					default_val = False if feature_key == "sayall_read_comments" else True
+					cb.SetValue(config.get(app_name, {}).get(feature_key, default_val))
+					if app_name == "word" and feature_key in sayall_child_keys:
+						is_sayall_active = (config.get("word", {}).get("sayall_reading_mode", "off") != "off")
+						if not is_sayall_active:
+							cb.Show(False)
 					page_sizer.Add(cb, flag=wx.BOTTOM, border=5)
 					self.checkboxes[app_name][feature_key] = cb
+
+			if app_name == "word" and sayall_choice_ctrl is not None:
+				def onSayAllChoiceChanged(event):
+					sel = event.GetSelection()
+					active = (sel != 0)
+					for k in sayall_child_keys:
+						if k in self.checkboxes["word"]:
+							self.checkboxes["word"][k].Show(active)
+					page.Layout()
+					event.Skip()
+				sayall_choice_ctrl.Bind(wx.EVT_CHOICE, onSayAllChoiceChanged)
 
 			outer_sizer = wx.BoxSizer(wx.VERTICAL)
 			outer_sizer.Add(page_sizer, proportion=1, flag=wx.ALL | wx.EXPAND, border=10)
@@ -192,11 +254,27 @@ class BOASettingsPanel(SettingsPanel):
 			# Translators: Label for the document analyzer setting checkbox.
 			"document_analyzer": _("Enable Document &Analyzer via NVDA+E, D"),
 			# Translators: Label for the format auditor setting checkbox.
-			"format_auditor": _("Enable Format &Auditor via NVDA+E, F"),
-			# Translators: Label for reading word notes inline setting.
-			"read_word_notes_inline": _("Footnotes and Endnotes reading &mode:"),
-			# Translators: Label for the elements organizer setting checkbox.
-			"elements_organizer": _("Enable Document &Elements Organizer via NVDA+E, E")
+			"format_auditor": _("Enable &Format Auditor via NVDA+E, F"),
+			# Translators: Label for the elements dissector setting checkbox.
+			"elements_dissector": _("Enable &Elements Dissector via NVDA+E, E"),
+			# Translators: Label for Footnote character/word reading mode dropdown.
+			"footnote_reading_mode": _("F&ootnote reading (character/word navigation):"),
+			# Translators: Label for Endnote character/word reading mode dropdown.
+			"endnote_reading_mode": _("End&note reading (character/word navigation):"),
+			# Translators: Label for Comment character/word reading mode dropdown.
+			"comment_reading_mode": _("Co&mment reading (character/word navigation):"),
+			# Translators: Label for continuous reading announcement mode dropdown.
+			"sayall_reading_mode": _("Continuous reading announcements (Say A&ll, line, paragraph):"),
+			# Translators: Label for including footnotes during continuous reading checkbox.
+			"sayall_read_footnotes": _("Include foo&tnotes during continuous reading"),
+			# Translators: Label for including endnotes during continuous reading checkbox.
+			"sayall_read_endnotes": _("Include endnote&s during continuous reading"),
+			# Translators: Label for including comments during continuous reading checkbox.
+			"sayall_read_comments": _("In&clude comments during continuous reading"),
+			# Translators: Label for ignoring resolved comments during continuous reading checkbox.
+			"sayall_ignore_resolved": _("&Ignore resolved comments during continuous reading"),
+			# Translators: Label for on-demand notes and comments inspection hotkeys checkbox.
+			"on_demand_notes_inspection": _("Enable on-demand inspection &hotkeys (Prefix + N, Shift+N, C)")
 		}
 		# Translators: Title of the Word settings tab.
 		create_tab("word", _("&Word"), word_features)
@@ -282,12 +360,24 @@ class BOASettingsPanel(SettingsPanel):
 					else:
 						val = "counta"
 					boa_config.set_feature_state(app, feature_key, val)
-				elif feature_key == "read_word_notes_inline":
+				elif feature_key in ["footnote_reading_mode", "endnote_reading_mode", "comment_reading_mode"]:
 					sel = cb.GetSelection()
 					if sel == 1:
-						boa_config.set_feature_state(app, feature_key, "inline")
+						val = "inline"
+					elif sel == 2:
+						val = "inline_beeps"
 					else:
-						boa_config.set_feature_state(app, feature_key, "native")
+						val = "native"
+					boa_config.set_feature_state(app, feature_key, val)
+				elif feature_key == "sayall_reading_mode":
+					sel = cb.GetSelection()
+					if sel == 1:
+						val = "speech"
+					elif sel == 2:
+						val = "earcons"
+					else:
+						val = "off"
+					boa_config.set_feature_state(app, feature_key, val)
 				elif feature_key == "canvas_audio_mode":
 					sel = cb.GetSelection()
 					if sel == 1:

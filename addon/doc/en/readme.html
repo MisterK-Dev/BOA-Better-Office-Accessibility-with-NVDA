@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="../style.css" media="screen">
-<title>BOA: Better Office Accessibility 2.0.1</title>
+<title>BOA: Better Office Accessibility 3.0.0</title>
 </head>
 <body>
 <h1>BOA: Better Office Accessibility</h1>
@@ -266,9 +266,18 @@
 <ul>
 <li><strong>Word: Formatting Auditor (<code>NVDA+E</code>, then <code>F</code>):</strong> Scans your Word document for formatting inconsistencies to ensure visual standards.</li>
 </ul>
-<h4>3 Foot note reader:</h4>
+<h4>3. Footnotes, Endnotes &amp; Comments Reading &amp; Editing Engine</h4>
 <ul>
-<li><strong>Word: Automated Footnote Announcer:</strong> Footnotes will now be automatically announced inline as you read, depending on your custom BOA settings. <em>(Note: Support for endnotes and comments is planned for a future release).</em></li>
+<li><strong>Continuous &amp; Inline Reading:</strong> Automatically reads Footnotes, Endnotes, and Comments inline as you navigate. Includes an optional <strong>Acoustic Earcon Mode</strong> that frames annotations with pleasant high- and low-pitch beeps to cleanly distinguish notes from body text.</li>
+<li><strong>On-Demand Inspection &amp; Quick Editing:</strong></li>
+<li><strong>Footnotes (<code>NVDA+E</code>, then <code>N</code>):</strong> Single tap reads the footnote at the cursor; quick double-tap opens the accessible <strong>Footnote Editor</strong> dialog.</li>
+<li><strong>Endnotes (<code>NVDA+E</code>, then <code>Shift+N</code>):</strong> Single tap reads the endnote at the cursor; quick double-tap opens the accessible <strong>Endnote Editor</strong> dialog.</li>
+<li><strong>Comments &amp; Replies (<code>NVDA+E</code>, then <code>C</code>):</strong> Single tap reads the comment, author, and replies count at the cursor; quick double-tap opens the <strong>Comment Editor &amp; Thread Viewer</strong>.</li>
+<li><em>Full Customization:</em> All on-demand scripts are fully exposed in NVDA's Input Gestures dialog under <code>BOA (Better Office Accessibility)</code>.</li>
+</ul>
+<h4>4. Document Elements Dissector</h4>
+<ul>
+<li><strong>Word: Document Elements Dissector (<code>NVDA+E</code>, then <code>E</code>):</strong> Surgically inspects, navigates, and modifies document elements (comments, revisions, footnotes, tables, equations, citations, bookmarks, etc.) in Word. A comprehensive, non-blocking navigation and inspection workstation supporting 20 distinct element types with live text preview, in-place actions, and conflict-free shortcuts.</li>
 </ul>
 <h3>Infrastructure &amp; Technical Mechanisms</h3>
 <h4>The Command Prefix Mode</h4>
@@ -304,6 +313,17 @@
 </ol>
 <hr />
 <h2>🛠️ Changelog</h2>
+<h3>Version 3.0.0</h3>
+<h4>New Features</h4>
+<ul>
+<li><strong>Word: Document Elements Dissector (<code>NVDA+E</code>, then <code>E</code>):</strong> A comprehensive, non-blocking navigation and surgical inspection workstation for Microsoft Word documents. Provides instant background scanning and dissection across 20 distinct element types (Comments, Revisions, Footnotes, Endnotes, Bookmarks, Headings, Tables, Hyperlinks, Fields, Form Fields, Content Controls, Drawing Shapes, Inline Shapes, Frames, Sections, Spelling Errors, Grammatical Errors, Math Equations, Citations &amp; References, and Captions) with live text preview, in-place actions, and conflict-free keyboard shortcuts.</li>
+<li><strong>STEM &amp; Academic Package:</strong> Integrated native support for Math Equations (<code>doc.OMaths</code>) with linear UnicodeMath preview, Citations &amp; References (<code>wdFieldCitation</code>) cross-referenced against <code>doc.Bibliography.Sources</code>, and numbered Captions (<code>wdFieldSequence</code>) with adjacent object proximity audits.</li>
+<li><strong>Interactive Action Engines:</strong> Built-in Revision management (<code>&amp;Accept</code> <code>Alt+A</code>, <code>Re&amp;ject</code> <code>Alt+J</code>), in-place Comment text and author modification (<code>Alt+M</code> / <code>Alt+U</code>), and Footnote &amp; Endnote safe text editing protected by the Safe Rich Content Guard.</li>
+<li><strong>Deep Metadata Expansion:</strong> Rich PageSetup details (margins in cm, orientation, paper size), Content Control 10-type taxonomy and checkbox state, Table uniformity checks (<code>tbl.Uniform</code>), Field dual preview, FormField status/help prompts, Heading Word style names, Bookmark StoryType, Frame dimensions in cm, and Hyperlink type/sub-address targets.</li>
+<li><strong>Empty List Accessibility:</strong> Accessible static placeholder row and speech announcements when 0 elements are discovered in a scope.</li>
+<li><strong>Comment Threading &amp; Replies:</strong> Filtered child comment replies to eliminate clutter, added reply count indicators in the list, and introduced <code>Ctrl+Space</code> to announce the latest reply.</li>
+<li><strong>Infallible Offset Navigation:</strong> Stored exact <code>[start_pos, end_pos]</code> offsets for all element types with decoupled post-modal COM selection and anti-freeze guards.</li>
+</ul>
 <h3>Version 2.0.1</h3>
 <h4>UX/UI Enhancements</h4>
 <ul>

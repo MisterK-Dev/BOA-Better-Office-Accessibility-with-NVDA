@@ -93,7 +93,6 @@ If you encounter a bug, face an architectural doubt, or are unsure of an NVDA AP
 │   │   │   ├── __init__.py
 │   │   │   ├── async_engine.py
 │   │   │   ├── boa_config.py
-│   │   │   ├── boa_gui.py
 │   │   │   └── safe_rich_edit.py
 │   │   ├── excel.py
 │   │   ├── powerpnt.py
@@ -176,7 +175,9 @@ If you encounter a bug, face an architectural doubt, or are unsure of an NVDA AP
 │   │   │   └── readme.md
 │   │   └── style.css
 │   ├── globalPlugins/
-│   │   └── boa_settings.py
+│   │   └── boa_settings/
+│   │       ├── __init__.py
+│   │       └── boa_gui.py
 │   ├── locale/
 │   │   ├── ar/
 │   │   │   ├── LC_MESSAGES/
@@ -252,7 +253,31 @@ If you encounter a bug, face an architectural doubt, or are unsure of an NVDA AP
 │   │       └── manifest.ini
 │   └── manifest.ini
 ├── scratch/
-│   └── BOA_Word_Test_Suite.docx
+│   ├── VisionMate/
+│   │   ├── addon/
+│   │   │   ├── doc/
+│   │   │   ├── engine/
+│   │   │   ├── globalPlugins/
+│   │   │   ├── sounds/
+│   │   │   ├── COPYING.txt
+│   │   │   ├── LICENSE
+│   │   │   ├── installTasks.py
+│   │   │   └── manifest.ini
+│   │   ├── datasrc/
+│   │   │   └── NOTICE.txt
+│   │   ├── tests/
+│   │   │   ├── rangeserver.py
+│   │   │   ├── test_datapack.py
+│   │   │   └── test_speaker.py
+│   │   ├── tools/
+│   │   │   └── stats.py
+│   │   ├── .gitignore
+│   │   ├── BUILD.md
+│   │   ├── LICENSE
+│   │   ├── README.md
+│   │   └── build.py
+│   ├── BOA_Word_Test_Suite.docx
+│   └── test_math.txt
 ├── .gitignore
 ├── .sconsign.dblite
 ├── CHANGELOG.md

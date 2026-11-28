@@ -70,9 +70,32 @@ class WordDocumentAnalyzer:
 		selection = None
 		app = None
 		
+		# 0. Primary Native OM Acquisition via Window Handle (Works across Modern UIA & Legacy COM)
+		hwnd = getattr(obj, "windowHandle", 0)
+		if hwnd:
+			try:
+				import oleacc
+				import winUser
+				import comtypes.client
+				import comtypes.automation
+				pDispatch = oleacc.AccessibleObjectFromWindow(
+					hwnd,
+					getattr(winUser, "OBJID_NATIVEOM", -16),
+					interface=comtypes.automation.IDispatch
+				)
+				if pDispatch:
+					win_obj = comtypes.client.dynamic.Dispatch(pDispatch)
+					doc = getattr(win_obj, "Document", getattr(win_obj, "document", None))
+					selection = getattr(win_obj, "Selection", getattr(win_obj, "selection", None))
+					app = getattr(win_obj, "Application", getattr(win_obj, "application", None))
+			except Exception:
+				pass
+
 		# 1. Try native NVDA Legacy properties
-		doc = getattr(obj, "winwordDocumentObject", None)
-		selection = getattr(obj, "winwordSelectionObject", None)
+		if not doc:
+			doc = getattr(obj, "winwordDocumentObject", None)
+		if not selection:
+			selection = getattr(obj, "winwordSelectionObject", None)
 		if not doc:
 			doc = getattr(obj, "WinwordDocumentObject", None)
 		if not selection:
