@@ -12,7 +12,25 @@ import wx
 import core
 import gui
 from logHandler import log
+from appModules.boa_enhancements import boa_config
 from appModules.boa_enhancements.async_engine import AsyncCOMTask
+
+try:
+	from appModules.boa_enhancements.word_enhancements.notes_and_comments import (
+		computeNotePageSpan,
+		ViewModeControl,
+		getFocusedWindowSafe,
+		handleViewAndPaneNavigationHook,
+		beginSafeTreeRebuild,
+		endSafeTreeRebuild,
+	)
+except Exception:
+	computeNotePageSpan = None
+	ViewModeControl = None
+	getFocusedWindowSafe = None
+	handleViewAndPaneNavigationHook = None
+	beginSafeTreeRebuild = None
+	endSafeTreeRebuild = None
 
 addonHandler.initTranslation()
 
@@ -366,6 +384,7 @@ class WordElementItem:
 		self.extra = extra or {}
 		self._page = None
 		self._line = None
+		self._note_page_span = None
 
 	def get_meta_display(self):
 		"""
@@ -417,17 +436,63 @@ class WordElementItem:
 			return self.extra.get("label", self.ref_id)
 		return self.author or self.ref_id
 
+	def get_note_page_span(self):
+		"""
+		Lazily computes and caches anchor page, anchor line, body span, and overflow info
+		for Footnotes and Endnotes using .Reference before .Range.
+
+		:return: Dictionary returned by computeNotePageSpan or None for non-note elements.
+		"""
+		if self.elem_type not in ("footnote", "endnote"):
+			return None
+		if self._note_page_span is not None:
+			return self._note_page_span
+		try:
+			span_fn = computeNotePageSpan
+			if span_fn is None:
+				from appModules.boa_enhancements.word_enhancements.notes_and_comments import computeNotePageSpan as span_fn
+			span = span_fn(self.raw_obj, self.elem_type)
+		except Exception:
+			span = {
+				"anchorPage": None,
+				"anchorLine": None,
+				"bodyStartPage": None,
+				"bodyEndPage": None,
+				"isOverflowing": False,
+				"columnLabel": "",
+				"previewLabel": "",
+				"treeBadge": "",
+			}
+		self._note_page_span = span
+		if span.get("anchorPage") is not None and self._page is None:
+			self._page = span["anchorPage"]
+		if span.get("anchorLine") is not None and self._line is None:
+			self._line = span["anchorLine"]
+		return self._note_page_span
+
 	def get_page_line(self, doc):
 		"""
 		Lazily computes the Page and Line numbers only when the item is inspected.
-		This completely eliminates the COM RPC pagination freeze.
+		Prioritizes .Reference for footnotes/endnotes so page reports reflect the
+		main-text anchor rather than secondary footnote/endnote story ranges.
 		"""
 		if self._page is not None and self._line is not None:
 			return self._page, self._line
+
+		if self.elem_type in ("footnote", "endnote"):
+			self.get_note_page_span()
+			if self._page is not None or self._line is not None:
+				return self._page, self._line
+
 		try:
 			r = None
 			if self.elem_type in ("spellingerror", "grammaticalerror"):
 				r = self.raw_obj
+			elif self.elem_type in ("footnote", "endnote"):
+				try:
+					r = getattr(self.raw_obj, "Reference", None)
+				except Exception:
+					r = None
 			else:
 				try:
 					if hasattr(self.raw_obj, "Range"):
@@ -1815,14 +1880,25 @@ class WordElementsDissectorDialog(wx.Dialog):
 	"""
 	def __init__(self, parent, doc, selection, app):
 		# Translators: Title of the Word Document Elements Dissector dialog
-		super(WordElementsDissectorDialog, self).__init__(parent, title=_("Word Document Elements Dissector"), size=(740, 530))
+		super(WordElementsDissectorDialog, self).__init__(parent, title=_("Word Document Elements Dissector"), size=(760, 560))
 		self.doc = doc
 		self.selection = selection
 		self.app = app
 		self.items = []
 		self.active_task = None
+		self._page_task = None
 		self.batch_has_more = False
 		self.batch_next_offset = None
+		self.view_mode = self._load_view_mode()
+		self._tree_root = None
+		self._item_tree_ids = {}
+		self._group_tree_ids = {}
+		self._expanded_groups = set()
+		self._has_initialized_tree_expansion = False
+		self._pending_page_flush = 0
+		self._restore_anchor = None
+		self._is_rebuilding_tree = False
+		self._last_criteria_focus = "type"
 
 		self._init_ui()
 		self.CentreOnScreen()
@@ -1830,16 +1906,60 @@ class WordElementsDissectorDialog(wx.Dialog):
 		core.callLater(50, self.combo_type.SetFocus)
 		core.callLater(100, self._start_scan)
 
+	@staticmethod
+	def _load_view_mode():
+		"""Loads the persisted presentation view mode ('list' or 'tree') cleanly."""
+		try:
+			mode = boa_config.get_feature_state("word", "dissector_view_mode")
+			return "tree" if mode == "tree" else "list"
+		except Exception:
+			return "list"
+
+	@staticmethod
+	def _save_view_mode(mode):
+		"""Saves the chosen presentation view mode to boa_config cleanly."""
+		normalized = "tree" if mode == "tree" else "list"
+		try:
+			boa_config.set_feature_state("word", "dissector_view_mode", normalized)
+			boa_config.save_config()
+		except Exception:
+			pass
+
 	def _init_ui(self):
+		self.panel = wx.Panel(self)
 		main_sizer = wx.BoxSizer(wx.VERTICAL)
+
+		# 0. Isolated Presentation Switcher Panel (before Combo Boxes; initial focus stays on Element Type combo)
+		if ViewModeControl is not None:
+			self.radio_view = ViewModeControl(self.panel, self.view_mode, self.on_view_mode_changed)
+			main_sizer.Add(self.radio_view.panel, 0, wx.TOP | wx.LEFT | wx.RIGHT, 10)
+		else:
+			view_panel = wx.Panel(self.panel)
+			view_sizer = wx.BoxSizer(wx.HORIZONTAL)
+			# Translators: Label for switching between List view and Tree view in Elements Dissector
+			view_label = wx.StaticText(view_panel, label=_("Presentation &View:"))
+			view_sizer.Add(view_label, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
+			# Translators: Option label for flat List view presentation
+			list_rb = wx.RadioButton(view_panel, label=_("List view"), style=getattr(wx, "RB_GROUP", 0))
+			# Translators: Option label for hierarchical Tree view presentation
+			tree_rb = wx.RadioButton(view_panel, label=_("Tree view"))
+			list_rb.SetValue(self.view_mode != "tree")
+			tree_rb.SetValue(self.view_mode == "tree")
+			list_rb.Bind(wx.EVT_RADIOBUTTON, self.on_view_mode_changed)
+			tree_rb.Bind(wx.EVT_RADIOBUTTON, self.on_view_mode_changed)
+			view_sizer.Add(list_rb, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
+			view_sizer.Add(tree_rb, 0, wx.ALIGN_CENTER_VERTICAL)
+			view_panel.SetSizer(view_sizer)
+			self.radio_view = view_panel
+			main_sizer.Add(view_panel, 0, wx.TOP | wx.LEFT | wx.RIGHT, 10)
 
 		# Top Control Bar (Combos)
 		top_sizer = wx.BoxSizer(wx.HORIZONTAL)
 
 		# Combo 1: Element Type
 		# Translators: Label for Element Type combo box
-		lbl_type = wx.StaticText(self, label=_("&Element Type:"))
-		self.combo_type = wx.Choice(self, choices=[label for _unused, label in ELEMENT_TYPES])
+		lbl_type = wx.StaticText(self.panel, label=_("&Element Type:"))
+		self.combo_type = wx.Choice(self.panel, choices=[label for _unused, label in ELEMENT_TYPES])
 		self.combo_type.SetSelection(0)
 		self.combo_type.Bind(wx.EVT_CHOICE, self.on_filter_changed)
 
@@ -1848,8 +1968,8 @@ class WordElementsDissectorDialog(wx.Dialog):
 
 		# Combo 2: Scope
 		# Translators: Label for Scope combo box
-		lbl_scope = wx.StaticText(self, label=_("&Scope:"))
-		self.combo_scope = wx.Choice(self, choices=[label for _unused, label in SCOPE_TYPES])
+		lbl_scope = wx.StaticText(self.panel, label=_("&Scope:"))
+		self.combo_scope = wx.Choice(self.panel, choices=[label for _unused, label in SCOPE_TYPES])
 		# Default scope is Selection / Cursor Area
 		self.combo_scope.SetSelection(0)
 		self.combo_scope.Bind(wx.EVT_CHOICE, self.on_filter_changed)
@@ -1859,8 +1979,8 @@ class WordElementsDissectorDialog(wx.Dialog):
 
 		main_sizer.Add(top_sizer, 0, wx.EXPAND | wx.ALL, 10)
 
-		# Central ListCtrl
-		self.list_ctrl = wx.ListCtrl(self, style=wx.LC_REPORT | wx.LC_SINGLE_SEL | wx.BORDER_SUNKEN)
+		# Central ListCtrl & Optional TreeCtrl sharing the same vertical slot
+		self.list_ctrl = wx.ListCtrl(self.panel, style=wx.LC_REPORT | wx.LC_SINGLE_SEL | wx.BORDER_SUNKEN)
 		# Translators: Column header for element index
 		self.list_ctrl.InsertColumn(0, _("#"), width=40)
 		# Translators: Column header for element text snippet
@@ -1875,10 +1995,25 @@ class WordElementsDissectorDialog(wx.Dialog):
 
 		main_sizer.Add(self.list_ctrl, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 10)
 
+		self.tree_ctrl = wx.TreeCtrl(
+			self.panel,
+			style=wx.TR_HIDE_ROOT | wx.TR_HAS_BUTTONS | wx.TR_LINES_AT_ROOT | wx.TR_SINGLE | wx.BORDER_SUNKEN,
+		)
+		self._tree_root = self.tree_ctrl.AddRoot("root")
+		self.tree_ctrl.Bind(wx.EVT_TREE_SEL_CHANGED, self.on_tree_selection_changed)
+		self.tree_ctrl.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self.on_tree_item_activated)
+		self.tree_ctrl.Bind(wx.EVT_TREE_ITEM_EXPANDED, self.on_tree_item_expanded)
+		self.tree_ctrl.Bind(wx.EVT_TREE_ITEM_COLLAPSED, self.on_tree_item_collapsed)
+		self.tree_ctrl.Bind(wx.EVT_KEY_DOWN, self.on_tree_key_down)
+
+		main_sizer.Add(self.tree_ctrl, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 10)
+		self.list_ctrl.Show(self.view_mode != "tree")
+		self.tree_ctrl.Show(self.view_mode == "tree")
+
 		# Preview Text Control (assigned Alt+P to avoid hotkey clash with Delete Alt+D)
 		# Translators: Label for element preview text box
-		lbl_preview = wx.StaticText(self, label=_("Element &Preview:"))
-		self.preview_ctrl = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY, size=(-1, 85))
+		lbl_preview = wx.StaticText(self.panel, label=_("Element &Preview:"))
+		self.preview_ctrl = wx.TextCtrl(self.panel, style=wx.TE_MULTILINE | wx.TE_READONLY, size=(-1, 85))
 
 		main_sizer.Add(lbl_preview, 0, wx.LEFT | wx.RIGHT | wx.TOP, 10)
 		main_sizer.Add(self.preview_ctrl, 0, wx.EXPAND | wx.ALL, 10)
@@ -1887,105 +2022,154 @@ class WordElementsDissectorDialog(wx.Dialog):
 		self.btn_sizer = wx.BoxSizer(wx.HORIZONTAL)
 
 		# Translators: Button to navigate Word focus to the selected element
-		self.btn_goto = wx.Button(self, label=_("&Go To"))
+		self.btn_goto = wx.Button(self.panel, label=_("&Go To"))
 		self.btn_goto.Bind(wx.EVT_BUTTON, self.on_go_to)
 		self.btn_sizer.Add(self.btn_goto, 0, wx.RIGHT, 5)
 
 		# Translators: Button to load more elements for capped scans
-		self.btn_load_more = wx.Button(self, label=_("&Load More"))
+		self.btn_load_more = wx.Button(self.panel, label=_("&Load More"))
 		self.btn_load_more.Bind(wx.EVT_BUTTON, self.on_load_more)
 		self.btn_load_more.Hide()
 		self.btn_sizer.Add(self.btn_load_more, 0, wx.RIGHT, 5)
 
 		# Translators: Button to open a hyperlink directly in the default web browser
-		self.btn_open_link = wx.Button(self, label=_("&Open Link"))
+		self.btn_open_link = wx.Button(self.panel, label=_("&Open Link"))
 		self.btn_open_link.Bind(wx.EVT_BUTTON, self.on_open_link)
 		self.btn_open_link.Hide()
 		self.btn_sizer.Add(self.btn_open_link, 0, wx.RIGHT, 5)
 
 		# Translators: Button to rename a bookmark
-		self.btn_rename = wx.Button(self, label=_("Re&name..."))
+		self.btn_rename = wx.Button(self.panel, label=_("Re&name..."))
 		self.btn_rename.Bind(wx.EVT_BUTTON, self.on_rename_bookmark)
 		self.btn_rename.Hide()
 		self.btn_sizer.Add(self.btn_rename, 0, wx.RIGHT, 5)
 
 		# Translators: Button to apply a spelling suggestion
-		self.btn_apply = wx.Button(self, label=_("&Apply..."))
+		self.btn_apply = wx.Button(self.panel, label=_("&Apply..."))
 		self.btn_apply.Bind(wx.EVT_BUTTON, self.on_apply_spelling)
 		self.btn_apply.Hide()
 		self.btn_sizer.Add(self.btn_apply, 0, wx.RIGHT, 5)
 
 		# Translators: Button to edit or add alternative text to a graphic or shape
-		self.btn_edit_alt = wx.Button(self, label=_("Edit Alt &Text..."))
+		self.btn_edit_alt = wx.Button(self.panel, label=_("Edit Alt &Text..."))
 		self.btn_edit_alt.Bind(wx.EVT_BUTTON, self.on_edit_alt_text)
 		self.btn_edit_alt.Hide()
 		self.btn_sizer.Add(self.btn_edit_alt, 0, wx.RIGHT, 5)
 
 		# Translators: Button to reply to a comment
-		self.btn_reply = wx.Button(self, label=_("&Reply..."))
+		self.btn_reply = wx.Button(self.panel, label=_("&Reply..."))
 		self.btn_reply.Bind(wx.EVT_BUTTON, self.on_reply)
 		self.btn_reply.Hide()
 		self.btn_sizer.Add(self.btn_reply, 0, wx.RIGHT, 5)
 
 		# Translators: Button to modify the text content of a comment, footnote, or endnote
-		self.btn_modify_text = wx.Button(self, label=_("&Modify Text..."))
+		self.btn_modify_text = wx.Button(self.panel, label=_("&Modify Text..."))
 		self.btn_modify_text.Bind(wx.EVT_BUTTON, self.on_modify_text)
 		self.btn_modify_text.Hide()
 		self.btn_sizer.Add(self.btn_modify_text, 0, wx.RIGHT, 5)
 
 		# Translators: Button to modify the author name of a comment
-		self.btn_modify_author = wx.Button(self, label=_("Modify A&uthor..."))
+		self.btn_modify_author = wx.Button(self.panel, label=_("Modify A&uthor..."))
 		self.btn_modify_author.Bind(wx.EVT_BUTTON, self.on_modify_author)
 		self.btn_modify_author.Hide()
 		self.btn_sizer.Add(self.btn_modify_author, 0, wx.RIGHT, 5)
 
 		# Translators: Button to accept a tracked change revision
-		self.btn_accept = wx.Button(self, label=_("&Accept"))
+		self.btn_accept = wx.Button(self.panel, label=_("&Accept"))
 		self.btn_accept.Bind(wx.EVT_BUTTON, self.on_accept_revision)
 		self.btn_accept.Hide()
 		self.btn_sizer.Add(self.btn_accept, 0, wx.RIGHT, 5)
 
 		# Translators: Button to reject a tracked change revision
-		self.btn_reject = wx.Button(self, label=_("Re&ject"))
+		self.btn_reject = wx.Button(self.panel, label=_("Re&ject"))
 		self.btn_reject.Bind(wx.EVT_BUTTON, self.on_reject_revision)
 		self.btn_reject.Hide()
 		self.btn_sizer.Add(self.btn_reject, 0, wx.RIGHT, 5)
 
 		# Translators: Button to delete the selected element
-		self.btn_delete = wx.Button(self, label=_("&Delete"))
+		self.btn_delete = wx.Button(self.panel, label=_("&Delete"))
 		self.btn_delete.Bind(wx.EVT_BUTTON, self.on_delete)
 		self.btn_sizer.Add(self.btn_delete, 0, wx.RIGHT, 5)
 
 		# Translators: Button to copy all listed elements to clipboard
-		self.btn_copy_all = wx.Button(self, label=_("&Copy All"))
+		self.btn_copy_all = wx.Button(self.panel, label=_("&Copy All"))
 		self.btn_copy_all.Bind(wx.EVT_BUTTON, self.on_copy_all)
 		self.btn_sizer.Add(self.btn_copy_all, 0, wx.RIGHT, 5)
 
 		self.btn_sizer.AddStretchSpacer()
 
 		# Translators: Button to close dialog
-		self.btn_close = wx.Button(self, wx.ID_CANCEL, label=_("Close"))
+		self.btn_close = wx.Button(self.panel, wx.ID_CANCEL, label=_("Close"))
 		self.btn_close.Bind(wx.EVT_BUTTON, lambda evt: self.EndModal(wx.ID_CANCEL))
 		self.btn_sizer.Add(self.btn_close, 0)
 
 		main_sizer.Add(self.btn_sizer, 0, wx.EXPAND | wx.ALL, 10)
-		self.SetSizer(main_sizer)
+		self.panel.SetSizer(main_sizer)
+		outer_sizer = wx.BoxSizer(wx.VERTICAL)
+		outer_sizer.Add(self.panel, 1, wx.EXPAND)
+		self.SetSizer(outer_sizer)
 
+		self.Bind(wx.EVT_CHAR_HOOK, self.on_char_hook)
 		self.Bind(wx.EVT_CLOSE, self.on_dialog_close)
 		self.update_action_states()
+		# Set synchronous initial focus before ShowModal() so Windows never briefly lands on radio buttons
+		self.combo_type.SetFocus()
+
+	def _get_active_elem_type(self):
+		"""Returns the canonical element type key selected in Element Type combo box."""
+		elem_idx = self.combo_type.GetSelection()
+		return ELEMENT_TYPES[elem_idx][0] if 0 <= elem_idx < len(ELEMENT_TYPES) else ""
+
+	def _is_valid_tree_item(self, tid):
+		"""Validates a wx.TreeItemId cleanly before calling GetItemData or IsExpanded on Windows."""
+		if not tid or tid == getattr(self, "_tree_root", None):
+			return False
+		is_ok_fn = getattr(tid, "IsOk", None)
+		if callable(is_ok_fn):
+			try:
+				return bool(is_ok_fn())
+			except Exception:
+				return False
+		return True
+
+	def _get_selected_tree_payload(self):
+		"""Returns the payload dictionary attached to the active tree selection, or None."""
+		if not getattr(self, "tree_ctrl", None):
+			return None
+		try:
+			tid = self.tree_ctrl.GetSelection()
+			if not self._is_valid_tree_item(tid):
+				return None
+			data = self.tree_ctrl.GetItemData(tid)
+			return data if isinstance(data, dict) else None
+		except Exception:
+			return None
 
 	def update_action_states(self):
 		"""
-		Synchronizes both visibility and enablement across all action buttons:
-		- Irrelevant buttons for the active element type are hidden from UI and keyboard navigation.
-		- Action buttons are disabled if the list is empty or no item is currently selected.
-		- Layout is recalculated on both the button sizer and the dialog window.
+		Synchronizes visibility and enablement across all action buttons for both List View
+		and Tree View, strictly disabling mutating actions on folder and detail tree nodes.
 		"""
-		elem_idx = self.combo_type.GetSelection()
-		elem_type = ELEMENT_TYPES[elem_idx][0] if 0 <= elem_idx < len(ELEMENT_TYPES) else ""
+		elem_type = self._get_active_elem_type()
 		has_items = len(self.items) > 0
-		selected_idx = self.list_ctrl.GetFirstSelected() if hasattr(self, "list_ctrl") else -1
-		has_selection = has_items and (selected_idx >= 0)
+		is_strict_item = False
+		is_navigable = False
+
+		if getattr(self, "view_mode", "list") == "tree":
+			payload = self._get_selected_tree_payload()
+			if payload is not None:
+				kind = payload.get("kind")
+				bound_item = payload.get("item")
+				if kind == "item" and bound_item is not None:
+					is_strict_item = True
+					is_navigable = True
+				elif kind == "detail" and bound_item is not None:
+					is_navigable = True
+		else:
+			selected_idx = self.list_ctrl.GetFirstSelected() if hasattr(self, "list_ctrl") else -1
+			if has_items and selected_idx >= 0:
+				is_strict_item = True
+				is_navigable = True
 
 		# 1. Visibility (Show only buttons relevant to active element type)
 		self.btn_sizer.Show(self.btn_reply, elem_type == "comment")
@@ -1999,30 +2183,44 @@ class WordElementsDissectorDialog(wx.Dialog):
 		self.btn_sizer.Show(self.btn_edit_alt, elem_type in ("drawingshape", "inlineshape"))
 		self.btn_sizer.Show(self.btn_load_more, getattr(self, "batch_has_more", False))
 
-		# 2. Enablement (Enable only when an item is available and selected)
-		self.btn_goto.Enable(has_selection)
+		# 2. Enablement
+		self.btn_goto.Enable(is_navigable)
 		self.btn_copy_all.Enable(has_items)
-		can_delete = has_selection and elem_type in (
+		can_delete = is_strict_item and elem_type in (
 			"comment", "revision", "footnote", "endnote", "bookmark",
 			"table", "hyperlink", "drawingshape", "inlineshape", "frame",
 			"equation", "citation", "caption"
 		)
 		self.btn_delete.Enable(can_delete)
-		self.btn_reply.Enable(has_selection)
-		self.btn_modify_text.Enable(has_selection and elem_type in ("comment", "footnote", "endnote"))
-		self.btn_modify_author.Enable(has_selection and elem_type == "comment")
-		self.btn_accept.Enable(has_selection)
-		self.btn_reject.Enable(has_selection)
-		self.btn_open_link.Enable(has_selection)
-		self.btn_rename.Enable(has_selection)
-		self.btn_apply.Enable(has_selection and elem_type == "spellingerror")
-		self.btn_edit_alt.Enable(has_selection and elem_type in ("drawingshape", "inlineshape"))
+		self.btn_reply.Enable(is_strict_item)
+		self.btn_modify_text.Enable(is_strict_item and elem_type in ("comment", "footnote", "endnote"))
+		self.btn_modify_author.Enable(is_strict_item and elem_type == "comment")
+		self.btn_accept.Enable(is_strict_item)
+		self.btn_reject.Enable(is_strict_item)
+		self.btn_open_link.Enable(is_strict_item)
+		self.btn_rename.Enable(is_strict_item)
+		self.btn_apply.Enable(is_strict_item and elem_type == "spellingerror")
+		self.btn_edit_alt.Enable(is_strict_item and elem_type in ("drawingshape", "inlineshape"))
 
 		self.btn_sizer.Layout()
+		if getattr(self, "panel", None):
+			self.panel.Layout()
 		self.Layout()
 
 	def on_filter_changed(self, evt):
+		self._expanded_groups.clear()
+		self._has_initialized_tree_expansion = False
 		self._start_scan()
+
+	def _cancel_page_task(self):
+		"""Stops any active silent background page hydration task cleanly."""
+		if getattr(self, "_page_task", None) is not None:
+			try:
+				self._page_task.cancel()
+			except Exception:
+				pass
+			self._page_task = None
+		self._pending_page_flush = 0
 
 	def _start_scan(self, preserve_selection=False):
 		elem_idx = self.combo_type.GetSelection()
@@ -2031,28 +2229,65 @@ class WordElementsDissectorDialog(wx.Dialog):
 		elem_type = ELEMENT_TYPES[elem_idx][0]
 		scope_key = SCOPE_TYPES[scope_idx][0]
 
-		if preserve_selection and hasattr(self, "list_ctrl"):
-			self._restore_index = self.list_ctrl.GetFirstSelected()
+		if preserve_selection:
+			cur_item = self._get_selected_item(allow_detail=True)
+			if cur_item is not None and cur_item in self.items:
+				self._restore_index = self.items.index(cur_item)
+				self._restore_anchor = (cur_item.start_pos, cur_item.ref_id)
+			elif hasattr(self, "list_ctrl"):
+				self._restore_index = self.list_ctrl.GetFirstSelected()
+				self._restore_anchor = None
+			else:
+				self._restore_index = 0
+				self._restore_anchor = None
 		else:
 			self._restore_index = 0
+			self._restore_anchor = None
 
 		self.batch_has_more = False
 		self.batch_next_offset = None
 
+		self._cancel_page_task()
 		self.list_ctrl.DeleteAllItems()
+		if getattr(self, "tree_ctrl", None):
+			self.tree_ctrl.DeleteAllItems()
+			self._tree_root = self.tree_ctrl.AddRoot("root")
+		self._item_tree_ids.clear()
+		self._group_tree_ids.clear()
 		self.preview_ctrl.Clear()
 		self.items = []
 		self.update_action_states()
 
 		if self.active_task:
-			self.active_task.is_running = False
+			self.active_task.cancel()
+			self.active_task = None
 
 		gen = extract_elements_generator(self.doc, self.selection, elem_type, scope_key, start_offset=1)
 		self.active_task = AsyncCOMTask(gen, on_complete=self._on_scan_complete, max_tick_time=0.05)
 		self.active_task.start()
 
+	def _resolve_restore_target_item(self):
+		"""Finds the best surviving item after a rescan/delete using anchor or row index."""
+		if not self.items:
+			return None
+		target_idx = getattr(self, "_restore_index", 0)
+		anchor = getattr(self, "_restore_anchor", None)
+		if anchor is not None:
+			a_pos, a_ref = anchor
+			if a_ref:
+				for it in self.items:
+					if it.ref_id == a_ref and it.start_pos == a_pos:
+						return it
+			best_item = min(self.items, key=lambda it: abs(it.start_pos - a_pos))
+			return best_item
+		if target_idx < 0:
+			target_idx = 0
+		elif target_idx >= len(self.items):
+			target_idx = max(0, len(self.items) - 1)
+		return self.items[target_idx]
+
 	def _on_scan_complete(self, result):
-		if not self or not self.list_ctrl:
+		if getattr(self, "_cleaned_up", False) or not self or not getattr(self, "list_ctrl", None):
 			return
 
 		if isinstance(result, dict):
@@ -2073,23 +2308,24 @@ class WordElementsDissectorDialog(wx.Dialog):
 			self.list_ctrl.SetItem(row, 1, item.snippet)
 			self.list_ctrl.SetItem(row, 2, item.get_meta_display())
 
+		target_item = self._resolve_restore_target_item()
 		if self.items:
-			target_idx = getattr(self, "_restore_index", 0)
-			if target_idx < 0:
-				target_idx = 0
-			elif target_idx >= len(self.items):
-				target_idx = max(0, len(self.items) - 1)
-			# Automatically select and focus the target element so screen reader announces it upon tabbing
+			target_idx = self.items.index(target_item) if target_item in self.items else 0
 			self.list_ctrl.SetItemState(target_idx, wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED)
-			self._display_item_preview(self.items[target_idx])
+			if self.view_mode == "tree":
+				self._rebuild_tree_view(target_item=target_item, preserve_expansion=True)
+				self._start_page_hydration_if_needed()
+			self._display_item_preview(target_item)
 			self._restore_index = 0
+			self._restore_anchor = None
 		else:
-			# Insert a clean placeholder row so screen reader announces status instead of empty silence
 			row = self.list_ctrl.InsertItem(0, "-")
 			# Translators: Placeholder text displayed in list when zero elements are found
 			self.list_ctrl.SetItem(row, 1, _("No elements found"))
 			self.list_ctrl.SetItem(row, 2, "")
 			self.list_ctrl.SetItemState(0, wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED)
+			if self.view_mode == "tree":
+				self._rebuild_tree_view(target_item=None, preserve_expansion=False)
 			# Translators: Announcement when zero elements are discovered
 			self.preview_ctrl.SetValue(_("No items found in selected scope."))
 
@@ -2126,7 +2362,8 @@ class WordElementsDissectorDialog(wx.Dialog):
 		scope_key = SCOPE_TYPES[scope_idx][0]
 
 		if self.active_task:
-			self.active_task.is_running = False
+			self.active_task.cancel()
+			self.active_task = None
 
 		# Translators: Spoken announcement when loading more elements starts
 		ui.message(_("Loading more..."))
@@ -2135,7 +2372,7 @@ class WordElementsDissectorDialog(wx.Dialog):
 		self.active_task.start()
 
 	def _on_load_more_complete(self, result):
-		if not self or not self.list_ctrl:
+		if getattr(self, "_cleaned_up", False) or not self or not getattr(self, "list_ctrl", None):
 			return
 		if not isinstance(result, dict):
 			return
@@ -2143,6 +2380,8 @@ class WordElementsDissectorDialog(wx.Dialog):
 		new_items = result.get("items", [])
 		self.batch_has_more = result.get("has_more", False)
 		self.batch_next_offset = result.get("next_offset", None)
+
+		active_before = self._get_selected_item(allow_detail=True)
 
 		start_row = len(self.items)
 		self.items.extend(new_items)
@@ -2152,6 +2391,10 @@ class WordElementsDissectorDialog(wx.Dialog):
 			row = self.list_ctrl.InsertItem(row_idx, str(row_idx + 1))
 			self.list_ctrl.SetItem(row, 1, item.snippet)
 			self.list_ctrl.SetItem(row, 2, item.get_meta_display())
+
+		if self.view_mode == "tree":
+			self._rebuild_tree_view(target_item=active_before, preserve_expansion=True)
+			self._start_page_hydration_if_needed()
 
 		self.update_action_states()
 
@@ -2165,11 +2408,694 @@ class WordElementsDissectorDialog(wx.Dialog):
 			# Translators: Announced when more elements were loaded and end of document was reached
 			ui.message(_("Loaded {new_n} more {elem_label}. Total {total_n} loaded. End reached.").format(new_n=len(new_items), elem_label=elem_label, total_n=len(self.items)))
 
-	def _get_selected_item(self):
+	def _get_selected_item(self, allow_detail=False):
+		"""
+		Returns the active WordElementItem for either List View or Tree View.
+		When allow_detail is False, group folders and detail child nodes return None so
+		mutating actions (Delete, Modify, Accept/Reject) cannot fire on non-item nodes.
+		"""
+		if getattr(self, "view_mode", "list") == "tree":
+			payload = self._get_selected_tree_payload()
+			if not payload:
+				return None
+			kind = payload.get("kind")
+			if kind == "item":
+				return payload.get("item")
+			if allow_detail and kind == "detail":
+				return payload.get("item")
+			return None
+
 		idx = self.list_ctrl.GetFirstSelected()
 		if 0 <= idx < len(self.items):
 			return self.items[idx]
 		return None
+
+	def _format_tree_item_label(self, item, idx_num):
+		"""Formats an element's single-line Tree View label with metadata and note overflow badges."""
+		meta = item.get_meta_display()
+		if item.elem_type in ("footnote", "endnote") and item._note_page_span is not None:
+			badge = item._note_page_span.get("treeBadge", "")
+			if badge:
+				return f"{item.snippet} [{badge}] ({meta})" if meta else f"{item.snippet} [{badge}]"
+		if meta and meta not in item.snippet:
+			return f"{item.snippet} — {meta}"
+		return item.snippet or f"#{idx_num}"
+
+	def _get_item_group_info(self, elem_type, item):
+		"""Maps an element item to a deterministic (groupKey, groupTitle) bucket for grouped Tree View."""
+		if elem_type == "comment":
+			if item.extra.get("is_done", False):
+				# Translators: Tree folder for resolved Word comments
+				return ("cm_resolved", _("Resolved Comments"))
+			# Translators: Tree folder for active unresolved Word comments
+			return ("cm_active", _("Active Comments"))
+
+		if elem_type == "citation":
+			if item.extra.get("is_resolved", False):
+				# Translators: Tree folder for verified bibliography citations
+				return ("cit_verified", _("Verified in Bibliography"))
+			# Translators: Tree folder for citations missing from bibliography
+			return ("cit_unresolved", _("UNRESOLVED (Missing Source)"))
+
+		if elem_type in ("drawingshape", "inlineshape"):
+			if item.extra.get("is_textbox", False):
+				# Translators: Tree folder for text box shapes
+				return ("sh_textbox", _("Text Boxes"))
+			if item.extra.get("has_alt", False):
+				# Translators: Tree folder for shapes with alternative text
+				return ("sh_alt", _("Has Alt Text"))
+			# Translators: Tree folder for shapes missing alternative text
+			return ("sh_missing", _("Missing Alt Text"))
+
+		if elem_type == "revision":
+			# Translators: Fallback tree folder label for unknown revision type
+			t_name = item.extra.get("type_name") or _("Revision")
+			return (f"rev_{t_name}", t_name)
+
+		if elem_type == "hyperlink":
+			addr = item.extra.get("address", "")
+			sub_addr = item.extra.get("sub_address", "")
+			if addr:
+				# Translators: Tree folder for external web/file hyperlinks
+				return ("lnk_ext", _("External URLs"))
+			if sub_addr:
+				# Translators: Tree folder for internal document bookmark/heading links
+				return ("lnk_int", _("Internal Anchors"))
+			# Translators: Tree folder for hyperlinks with no target destination
+			return ("lnk_empty", _("Empty / Missing Target"))
+
+		if elem_type == "bookmark":
+			# Translators: Fallback tree folder label for bookmark document story
+			story = item.extra.get("story_name") or _("Main Text")
+			return (f"bm_{story}", story)
+
+		if elem_type == "table":
+			if item.extra.get("is_uniform", True):
+				# Translators: Tree folder for uniform rectangular Word tables
+				return ("tbl_uniform", _("Uniform Tables"))
+			# Translators: Tree folder for irregular Word tables with merged or split cells
+			return ("tbl_irregular", _("Irregular Tables (Merged or Split Cells)"))
+
+		if elem_type == "caption":
+			# Translators: Fallback tree folder label for uncategorized captions
+			lbl = item.extra.get("label") or _("Caption")
+			return (f"cap_{lbl}", lbl)
+
+		if elem_type == "field":
+			# Translators: Fallback tree folder label for generic Word fields
+			f_type = item.extra.get("field_type") or _("Field")
+			return (f"fld_{f_type}", f_type)
+
+		if elem_type == "contentcontrol":
+			# Translators: Fallback tree folder label for generic content controls
+			c_type = item.extra.get("type_name") or _("Content Control")
+			return (f"cc_{c_type}", c_type)
+
+		if elem_type == "equation":
+			# Translators: Fallback tree folder label for math equations
+			e_type = item.extra.get("type_name") or _("Equation")
+			return (f"eq_{e_type}", e_type)
+
+		return None
+
+	def _append_item_detail_children(self, item_tid, item):
+		"""Adds cached expandable metadata/reply child nodes under an element tree item."""
+		details = []
+		if item.elem_type == "comment":
+			scope_txt = (item.extra.get("scope_text") or "").strip().replace("\r", " ").replace("\n", " ")
+			if scope_txt:
+				# Translators: Detail child node under a comment showing the commented text
+				details.append(_('Commented text: "{text}"').format(text=scope_txt[:90]))
+			for r_idx, rep in enumerate(item.extra.get("replies", []), start=1):
+				r_auth = rep.get("author", "")
+				r_txt = rep.get("text", "")
+				if r_auth:
+					# Translators: Reply child node under a comment in Elements Dissector tree view
+					details.append(_("Reply {num} by {author}: {text}").format(num=r_idx, author=r_auth, text=r_txt))
+				else:
+					# Translators: Reply child node under a comment without author in tree view
+					details.append(_("Reply {num}: {text}").format(num=r_idx, text=r_txt))
+
+		elif item.elem_type == "table":
+			rows_c = item.extra.get("rows", "?")
+			cols_c = item.extra.get("cols", "?")
+			# Translators: Table dimensions child node in tree view
+			details.append(_("Dimensions: {r} rows x {c} columns").format(r=rows_c, c=cols_c))
+			if item.extra.get("heading_format"):
+				# Translators: Table header row status child node in tree view
+				details.append(_("Header Row: Repeating Row 1"))
+			if item.extra.get("title"):
+				# Translators: Table title child node in tree view
+				details.append(_("Title: {t}").format(t=item.extra["title"]))
+
+		elif item.elem_type == "citation":
+			auth = item.extra.get("author", "")
+			yr = item.extra.get("year", "")
+			title = item.extra.get("title", "")
+			ref_bits = [b for b in (auth, f"({yr})" if yr else "", f'"{title}"' if title else "") if b]
+			if ref_bits:
+				# Translators: Bibliography reference child node under a citation in tree view
+				details.append(_("Source: {ref}").format(ref=" ".join(ref_bits)))
+			if item.extra.get("sentence_text"):
+				# Translators: Sentence context child node under a citation in tree view
+				details.append(_('Sentence: "{sent}"').format(sent=item.extra["sentence_text"][:90]))
+
+		elif item.elem_type == "section":
+			orient = item.extra.get("orientation", "")
+			paper = item.extra.get("paper_size", "")
+			start_t = item.extra.get("start_type", "")
+			if orient or paper:
+				# Translators: Section layout detail child node in tree view
+				details.append(_("Layout: {orient}, {paper}, {brk}").format(orient=orient, paper=paper, brk=start_t))
+
+		elif item.elem_type == "frame":
+			w_cm = item.extra.get("width_cm", 0.0)
+			h_cm = item.extra.get("height_cm", 0.0)
+			if w_cm > 0 and h_cm > 0:
+				# Translators: Frame dimensions child node in tree view
+				details.append(_("Dimensions: {w} cm x {h} cm").format(w=w_cm, h=h_cm))
+
+		elif item.elem_type == "spellingerror" and item.extra.get("suggestions"):
+			# Translators: Cached spelling suggestions child node in tree view
+			details.append(_("Suggestions: {s}").format(s=", ".join(item.extra["suggestions"])))
+
+		for d_text in details:
+			d_tid = self.tree_ctrl.AppendItem(item_tid, d_text)
+			self.tree_ctrl.SetItemData(d_tid, {"kind": "detail", "item": item, "detailText": d_text})
+
+	def _snapshot_expanded_groups(self):
+		"""Captures currently expanded group folder keys from tree_ctrl before rebuilding."""
+		if not getattr(self, "tree_ctrl", None) or not hasattr(self.tree_ctrl, "IsExpanded"):
+			return
+		for g_key, g_tid in list(self._group_tree_ids.items()):
+			try:
+				if self.tree_ctrl.IsExpanded(g_tid):
+					self._expanded_groups.add(g_key)
+				else:
+					self._expanded_groups.discard(g_key)
+			except Exception:
+				pass
+
+	def _rebuild_tree_view(self, target_item=None, preserve_expansion=True):
+		"""Projects self.items cleanly into the active element type's Tree View strategy."""
+		if getattr(self, "_cleaned_up", False) or not getattr(self, "tree_ctrl", None):
+			return
+
+		if preserve_expansion and self._group_tree_ids:
+			self._snapshot_expanded_groups()
+
+		elem_type = self._get_active_elem_type()
+		if target_item is None:
+			target_item = self._get_selected_item(allow_detail=True)
+
+		focused_group_key = None
+		cur_payload = self._get_selected_tree_payload()
+		if cur_payload and cur_payload.get("kind") == "group":
+			focused_group_key = cur_payload.get("groupKey")
+
+		rebuild_state = None
+		is_frozen = False
+		if beginSafeTreeRebuild is not None:
+			rebuild_state = beginSafeTreeRebuild(self.tree_ctrl, getattr(self, "panel", None))
+			tree_had_focus = bool(rebuild_state.get("treeHadFocus"))
+		else:
+			tree_had_focus = False
+			if hasattr(self.tree_ctrl, "Freeze"):
+				try:
+					self.tree_ctrl.Freeze()
+					is_frozen = True
+				except Exception:
+					pass
+			if hasattr(self.tree_ctrl, "UnselectAll"):
+				try:
+					self.tree_ctrl.UnselectAll()
+				except Exception:
+					pass
+
+		self._is_rebuilding_tree = True
+		try:
+			self.tree_ctrl.DeleteAllItems()
+			self._tree_root = self.tree_ctrl.AddRoot("root")
+			self._item_tree_ids.clear()
+			self._group_tree_ids.clear()
+
+			if not self.items:
+				# Translators: Placeholder tree node when zero elements match scope
+				empty_tid = self.tree_ctrl.AppendItem(self._tree_root, _("No elements found"))
+				self.tree_ctrl.SetItemData(empty_tid, {"kind": "empty", "item": None})
+				self.tree_ctrl.SelectItem(empty_tid)
+				return
+
+			if elem_type == "heading":
+				stack = []
+				for idx, it in enumerate(self.items, start=1):
+					lvl = int(it.extra.get("level", 1))
+					while stack and stack[-1][0] >= lvl:
+						stack.pop()
+					parent_tid = stack[-1][1] if stack else self._tree_root
+					tid = self.tree_ctrl.AppendItem(parent_tid, self._format_tree_item_label(it, idx))
+					self.tree_ctrl.SetItemData(tid, {"kind": "item", "item": it, "groupKey": None})
+					self._item_tree_ids[id(it)] = tid
+					stack.append((lvl, tid))
+				if hasattr(self.tree_ctrl, "ExpandAll"):
+					try:
+						self.tree_ctrl.ExpandAll()
+					except Exception:
+						pass
+
+			elif elem_type in ("footnote", "endnote"):
+				buckets = {}
+				titles = {}
+				item_group_map = {}
+				for idx, it in enumerate(self.items):
+					span = it._note_page_span
+					if span is None:
+						g_key = ("loading", 999999)
+					else:
+						p_val = span.get("anchorPage")
+						if isinstance(p_val, int) and not isinstance(p_val, bool) and p_val > 0:
+							g_key = ("page", p_val)
+						else:
+							g_key = ("unknown", 999998)
+					buckets.setdefault(g_key, []).append((idx, it))
+					item_group_map[id(it)] = g_key
+
+				for g_key, grp_items in buckets.items():
+					kind_k, page_val = g_key
+					cnt = len(grp_items)
+					if kind_k == "page":
+						if elem_type == "endnote":
+							if cnt == 1:
+								# Translators: Single endnote anchor page folder in Tree View
+								titles[g_key] = _("Page {page} (1 endnote)").format(page=page_val)
+							else:
+								# Translators: Multiple endnotes anchor page folder in Tree View
+								titles[g_key] = _("Page {page} ({count} endnotes)").format(page=page_val, count=cnt)
+						else:
+							if cnt == 1:
+								# Translators: Single footnote anchor page folder in Tree View
+								titles[g_key] = _("Page {page} (1 footnote)").format(page=page_val)
+							else:
+								# Translators: Multiple footnotes anchor page folder in Tree View
+								titles[g_key] = _("Page {page} ({count} footnotes)").format(page=page_val, count=cnt)
+					elif kind_k == "loading":
+						# Translators: Temporary folder in Tree View while note anchor pages load silently
+						titles[g_key] = _("Loading pages ({count} remaining)...").format(count=cnt)
+					else:
+						if cnt == 1:
+							# Translators: Fallback page folder for 1 note when Word page could not be determined
+							titles[g_key] = _("Page Unknown (1 note)")
+						else:
+							# Translators: Fallback page folder when Word page could not be determined
+							titles[g_key] = _("Page Unknown ({count} notes)").format(count=cnt)
+
+				rank_map = {"page": 0, "unknown": 1, "loading": 2}
+				sorted_keys = sorted(buckets.keys(), key=lambda k: (rank_map.get(k[0], 9), k[1]))
+
+				if not self._has_initialized_tree_expansion:
+					active_it = target_item if target_item in self.items else self.items[0]
+					active_gk = item_group_map.get(id(active_it))
+					if active_gk is not None:
+						self._expanded_groups = {active_gk}
+					self._has_initialized_tree_expansion = True
+
+				for g_key in sorted_keys:
+					grp_list = buckets[g_key]
+					g_tid = self.tree_ctrl.AppendItem(self._tree_root, titles[g_key])
+					self.tree_ctrl.SetItemData(g_tid, {"kind": "group", "item": None, "groupKey": g_key, "title": titles[g_key], "count": len(grp_list)})
+					self._group_tree_ids[g_key] = g_tid
+					for idx0, it in grp_list:
+						it_tid = self.tree_ctrl.AppendItem(g_tid, self._format_tree_item_label(it, idx0 + 1))
+						self.tree_ctrl.SetItemData(it_tid, {"kind": "item", "item": it, "groupKey": g_key})
+						self._item_tree_ids[id(it)] = it_tid
+					if g_key in self._expanded_groups and hasattr(self.tree_ctrl, "Expand"):
+						try:
+							self.tree_ctrl.Expand(g_tid)
+						except Exception:
+							pass
+
+			else:
+				sample_grp = self._get_item_group_info(elem_type, self.items[0])
+				if sample_grp is not None:
+					buckets = {}
+					group_titles = {}
+					order_keys = []
+					for idx, it in enumerate(self.items):
+						g_key, g_title = self._get_item_group_info(elem_type, it)
+						if g_key not in buckets:
+							buckets[g_key] = []
+							group_titles[g_key] = g_title
+							order_keys.append(g_key)
+						buckets[g_key].append((idx, it))
+
+					self._has_initialized_tree_expansion = True
+					for g_key in order_keys:
+						grp_list = buckets[g_key]
+						full_title = f"{group_titles[g_key]} ({len(grp_list)})"
+						g_tid = self.tree_ctrl.AppendItem(self._tree_root, full_title)
+						self.tree_ctrl.SetItemData(g_tid, {"kind": "group", "item": None, "groupKey": g_key, "title": full_title, "count": len(grp_list)})
+						self._group_tree_ids[g_key] = g_tid
+						for idx0, it in grp_list:
+							it_tid = self.tree_ctrl.AppendItem(g_tid, self._format_tree_item_label(it, idx0 + 1))
+							self.tree_ctrl.SetItemData(it_tid, {"kind": "item", "item": it, "groupKey": g_key})
+							self._item_tree_ids[id(it)] = it_tid
+							self._append_item_detail_children(it_tid, it)
+						if g_key in self._expanded_groups and hasattr(self.tree_ctrl, "Expand"):
+							try:
+								self.tree_ctrl.Expand(g_tid)
+							except Exception:
+								pass
+				else:
+					self._has_initialized_tree_expansion = True
+					for idx, it in enumerate(self.items, start=1):
+						it_tid = self.tree_ctrl.AppendItem(self._tree_root, self._format_tree_item_label(it, idx))
+						self.tree_ctrl.SetItemData(it_tid, {"kind": "item", "item": it, "groupKey": None})
+						self._item_tree_ids[id(it)] = it_tid
+						self._append_item_detail_children(it_tid, it)
+
+			# Restore selection cleanly without jumping focus away from Radio/Filter controls
+			chosen_tid = None
+			if focused_group_key in self._group_tree_ids and target_item is None:
+				chosen_tid = self._group_tree_ids[focused_group_key]
+			elif target_item is not None and id(target_item) in self._item_tree_ids:
+				chosen_tid = self._item_tree_ids[id(target_item)]
+				payload_t = self.tree_ctrl.GetItemData(chosen_tid)
+				g_k = payload_t.get("groupKey") if isinstance(payload_t, dict) else None
+				if g_k in self._group_tree_ids and g_k not in self._expanded_groups and hasattr(self.tree_ctrl, "Expand"):
+					try:
+						self.tree_ctrl.Expand(self._group_tree_ids[g_k])
+						self._expanded_groups.add(g_k)
+					except Exception:
+						pass
+			elif self.items:
+				first_it = self.items[0]
+				if id(first_it) in self._item_tree_ids:
+					chosen_tid = self._item_tree_ids[id(first_it)]
+					payload_f = self.tree_ctrl.GetItemData(chosen_tid)
+					g_k = payload_f.get("groupKey") if isinstance(payload_f, dict) else None
+					if g_k in self._group_tree_ids and g_k not in self._expanded_groups and hasattr(self.tree_ctrl, "Expand"):
+						try:
+							self.tree_ctrl.Expand(self._group_tree_ids[g_k])
+							self._expanded_groups.add(g_k)
+						except Exception:
+							pass
+
+			if chosen_tid is not None:
+				self.tree_ctrl.SelectItem(chosen_tid)
+				if tree_had_focus and hasattr(self.tree_ctrl, "EnsureVisible"):
+					try:
+						self.tree_ctrl.EnsureVisible(chosen_tid)
+					except Exception:
+						pass
+		finally:
+			self._is_rebuilding_tree = False
+			if rebuild_state is not None and endSafeTreeRebuild is not None:
+				endSafeTreeRebuild(rebuild_state)
+			elif is_frozen and hasattr(self.tree_ctrl, "Thaw"):
+				try:
+					self.tree_ctrl.Thaw()
+				except Exception:
+					pass
+
+	def _start_page_hydration_if_needed(self):
+		"""Launches silent cooperative AsyncCOMTask to compute note pages for Page X folders."""
+		if getattr(self, "_cleaned_up", False) or self.view_mode != "tree":
+			return
+		if self._get_active_elem_type() not in ("footnote", "endnote"):
+			return
+		pending = [it for it in self.items if it._note_page_span is None]
+		if not pending:
+			return
+		self._cancel_page_task()
+
+		def _page_gen():
+			for it in pending:
+				if getattr(self, "_cleaned_up", False):
+					return
+				it.get_note_page_span()
+				yield it
+
+		self._page_task = AsyncCOMTask(
+			_page_gen(),
+			on_complete=self._on_page_hydration_complete,
+			max_tick_time=0.015,
+			silent=True,
+			cancel_on_escape=False,
+			tick_delay=25,
+			on_chunk=self._on_page_hydration_chunk,
+		)
+		self._page_task.start()
+
+	def _on_page_hydration_chunk(self, resolved_items):
+		"""Coalesces Tree View Page X folder updates smoothly as background page ticks complete."""
+		if getattr(self, "_cleaned_up", False) or self.view_mode != "tree":
+			return
+		self._pending_page_flush += len(resolved_items)
+		if self._pending_page_flush >= 10:
+			self._pending_page_flush = 0
+			self._rebuild_tree_view(preserve_expansion=True)
+
+	def _on_page_hydration_complete(self, _unused_res):
+		"""Flushes final Page X folders cleanly when note page hydration completes."""
+		self._page_task = None
+		if getattr(self, "_cleaned_up", False) or self.view_mode != "tree":
+			return
+		self._pending_page_flush = 0
+		self._rebuild_tree_view(preserve_expansion=True)
+		self.update_action_states()
+
+	def on_view_mode_changed(self, _unused_evt):
+		"""Switches List View and Tree View in memory without re-scanning Word COM."""
+		new_mode = "tree" if self.radio_view.GetSelection() == 1 else "list"
+		if new_mode == self.view_mode:
+			return
+		active_before = self._get_selected_item(allow_detail=True)
+		self.view_mode = new_mode
+		self._save_view_mode(new_mode)
+
+		is_tree = (self.view_mode == "tree")
+		self.list_ctrl.Show(not is_tree)
+
+		if is_tree:
+			self._has_initialized_tree_expansion = False
+			# Rebuild while tree_ctrl is hidden so Win32 SysTreeView32 emits zero WinEvents or focus shifts
+			self._rebuild_tree_view(target_item=active_before, preserve_expansion=False)
+			self.tree_ctrl.Show(True)
+			self._start_page_hydration_if_needed()
+		else:
+			self.tree_ctrl.Show(False)
+			self._cancel_page_task()
+			if active_before is not None and active_before in self.items:
+				row_idx = self.items.index(active_before)
+				self.list_ctrl.SetItemState(row_idx, wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED)
+				self._display_item_preview(active_before)
+
+		self.update_action_states()
+
+	def toggle_criteria_results_pane(self):
+		"""Switches focus directly between Selection Criteria controls and the active Results view."""
+		active_results = self.tree_ctrl if self.view_mode == "tree" else self.list_ctrl
+		view_candidates = []
+		if hasattr(self.radio_view, "listRadio"):
+			view_candidates.extend([self.radio_view.listRadio, self.radio_view.treeRadio, self.radio_view.panel])
+		else:
+			view_candidates.append(self.radio_view)
+
+		if getFocusedWindowSafe is not None:
+			focused = getFocusedWindowSafe(
+				self.list_ctrl,
+				self.tree_ctrl,
+				self.preview_ctrl,
+				self.combo_type,
+				self.combo_scope,
+				*view_candidates,
+			)
+		else:
+			focused = None
+
+		if focused in (self.list_ctrl, self.tree_ctrl):
+			last = getattr(self, "_last_criteria_focus", "type")
+			if last == "radio":
+				self.radio_view.SetFocus()
+			elif last == "scope":
+				self.combo_scope.SetFocus()
+			else:
+				self.combo_type.SetFocus()
+		else:
+			if focused == self.combo_scope:
+				self._last_criteria_focus = "scope"
+			elif (
+				focused in view_candidates
+				or (hasattr(self.radio_view, "ContainsFocus") and self.radio_view.ContainsFocus(focused))
+			):
+				self._last_criteria_focus = "radio"
+			elif focused == self.combo_type:
+				self._last_criteria_focus = "type"
+			active_results.SetFocus()
+
+	def on_char_hook(self, evt):
+		"""Handles dialog-wide Alt+V view focus and Ctrl+Tab / F6 criteria-results toggling."""
+		if handleViewAndPaneNavigationHook is not None:
+			if handleViewAndPaneNavigationHook(evt, self.radio_view, self.toggle_criteria_results_pane):
+				return
+		evt.Skip()
+
+	def on_tree_item_expanded(self, evt):
+		"""Records expanded group folder keys so refreshes preserve tree state."""
+		try:
+			payload = self.tree_ctrl.GetItemData(evt.GetItem())
+			if isinstance(payload, dict) and payload.get("kind") == "group":
+				self._expanded_groups.add(payload.get("groupKey"))
+		except Exception:
+			pass
+
+	def on_tree_item_collapsed(self, evt):
+		"""Records collapsed group folder keys so refreshes preserve tree state."""
+		try:
+			payload = self.tree_ctrl.GetItemData(evt.GetItem())
+			if isinstance(payload, dict) and payload.get("kind") == "group":
+				self._expanded_groups.discard(payload.get("groupKey"))
+		except Exception:
+			pass
+
+	def on_tree_selection_changed(self, evt):
+		"""Updates Element Preview and button enablement for the selected tree node."""
+		if getattr(self, "_is_rebuilding_tree", False) or getattr(self, "_cleaned_up", False):
+			return
+		try:
+			tid = evt.GetItem()
+			if not self._is_valid_tree_item(tid):
+				return
+			payload = self.tree_ctrl.GetItemData(tid)
+		except Exception:
+			payload = None
+		if isinstance(payload, dict):
+			kind = payload.get("kind")
+			if kind == "group":
+				# Translators: Group summary displayed in Preview box when a category/page folder is selected
+				self.preview_ctrl.SetValue(_("{title}\nContains {count} elements. Press Enter or Right Arrow to expand.").format(
+					title=payload.get("title", ""), count=payload.get("count", 0)
+				))
+			elif kind == "detail":
+				parent_item = payload.get("item")
+				detail_text = payload.get("detailText", "")
+				if parent_item is not None:
+					self._display_item_preview(parent_item, detail_header=detail_text)
+				else:
+					self.preview_ctrl.SetValue(detail_text)
+			elif kind == "item":
+				item = payload.get("item")
+				if item is not None:
+					self._display_item_preview(item)
+			else:
+				# Translators: Announcement when zero elements are discovered
+				self.preview_ctrl.SetValue(_("No items found in selected scope."))
+		self.update_action_states()
+
+	def _activate_tree_node(self, tid=None):
+		"""Expands/collapses group folders on Enter or navigates to item/detail targets."""
+		if tid is None and getattr(self, "tree_ctrl", None):
+			tid = self.tree_ctrl.GetSelection()
+		if not tid:
+			return
+		try:
+			payload = self.tree_ctrl.GetItemData(tid)
+		except Exception:
+			payload = None
+		if not isinstance(payload, dict):
+			return
+		kind = payload.get("kind")
+		if kind == "group":
+			g_key = payload.get("groupKey")
+			count = payload.get("count", 0)
+			is_exp = bool(hasattr(self.tree_ctrl, "IsExpanded") and self.tree_ctrl.IsExpanded(tid))
+			if is_exp:
+				if hasattr(self.tree_ctrl, "Collapse"):
+					self.tree_ctrl.Collapse(tid)
+				self._expanded_groups.discard(g_key)
+				# Translators: Speech announcement when collapsing a Dissector tree folder
+				ui.message(_("Collapsed, {count} items").format(count=count))
+			else:
+				if hasattr(self.tree_ctrl, "Expand"):
+					self.tree_ctrl.Expand(tid)
+				self._expanded_groups.add(g_key)
+				# Translators: Speech announcement when expanding a Dissector tree folder
+				ui.message(_("Expanded, {count} items").format(count=count))
+			return
+		if kind in ("item", "detail") and payload.get("item") is not None:
+			self.on_go_to(None)
+
+	def on_tree_item_activated(self, evt):
+		"""Handles double-click activation inside Tree View."""
+		tid = evt.GetItem() if evt is not None and hasattr(evt, "GetItem") else None
+		self._activate_tree_node(tid)
+
+	def on_tree_key_down(self, evt):
+		"""Routes Dissector keyboard shortcuts inside Tree View cleanly without swallowing tree arrows."""
+		key = evt.GetKeyCode()
+		if key == wx.WXK_RETURN:
+			self._activate_tree_node()
+			return
+		elif key == wx.WXK_SPACE:
+			payload = self._get_selected_tree_payload()
+			if not payload:
+				return
+			kind = payload.get("kind")
+			if kind == "group":
+				tid = self.tree_ctrl.GetSelection()
+				is_exp = bool(tid and hasattr(self.tree_ctrl, "IsExpanded") and self.tree_ctrl.IsExpanded(tid))
+				# Translators: Spoken folder expansion state
+				state_lbl = _("expanded") if is_exp else _("collapsed")
+				ui.message(f"{payload.get('title', '')}, {state_lbl}")
+			elif kind == "detail":
+				ui.message(payload.get("detailText", ""))
+			elif kind == "item":
+				item = payload.get("item")
+				if item:
+					if wx.GetKeyState(wx.WXK_CONTROL) and item.elem_type == "comment":
+						replies = item.extra.get("replies", [])
+						if replies:
+							latest_rep = replies[-1]
+							# Translators: Spoken announcement of latest comment reply
+							ui.message(_("Latest reply from {author}: {text}").format(author=latest_rep['author'], text=latest_rep['text']))
+						else:
+							# Translators: Spoken announcement when Ctrl+Space is pressed on a comment with no replies
+							ui.message(_("No replies to this comment."))
+					else:
+						ui.message(item.full_text or item.snippet)
+			else:
+				# Translators: Spoken announcement when spacebar is pressed on an empty elements view
+				ui.message(_("No elements found"))
+			return
+		elif key in (wx.WXK_DELETE, wx.WXK_NUMPAD_DELETE):
+			if self._get_selected_item(allow_detail=False) is not None:
+				self.on_delete(None)
+			return
+		elif key == ord('O') and wx.GetKeyState(wx.WXK_CONTROL):
+			if self._get_selected_item(allow_detail=False) is not None:
+				self.on_open_link(None)
+			return
+		elif key == ord('T') and wx.GetKeyState(wx.WXK_CONTROL):
+			item = self._get_selected_item(allow_detail=False)
+			if item and item.elem_type in ("drawingshape", "inlineshape"):
+				self.on_edit_alt_text(None)
+			return
+		elif key == ord('M') and wx.GetKeyState(wx.WXK_CONTROL):
+			item = self._get_selected_item(allow_detail=False)
+			if item and item.elem_type in ("comment", "footnote", "endnote"):
+				self.on_modify_text(None)
+			return
+		elif key == ord('U') and wx.GetKeyState(wx.WXK_CONTROL):
+			item = self._get_selected_item(allow_detail=False)
+			if item and item.elem_type == "comment":
+				self.on_modify_author(None)
+			return
+		elif key == wx.WXK_F2:
+			item = self._get_selected_item(allow_detail=False)
+			if item and item.elem_type == "bookmark":
+				self.on_rename_bookmark(None)
+			return
+		evt.Skip()
 
 	def on_item_selected(self, evt):
 		idx = evt.GetIndex()
@@ -2182,11 +3108,43 @@ class WordElementsDissectorDialog(wx.Dialog):
 			self.preview_ctrl.Clear()
 		self.update_action_states()
 
-	def _display_item_preview(self, item):
+	def _refresh_item_visuals(self, item, recategorize_tree=False):
+		"""Updates ListCtrl and TreeCtrl representations in place after editing an element."""
+		if item is None:
+			return
+		if item in self.items and getattr(self, "list_ctrl", None):
+			idx = self.items.index(item)
+			self.list_ctrl.SetItem(idx, 1, item.snippet)
+			self.list_ctrl.SetItem(idx, 2, item.get_meta_display())
+		if getattr(self, "view_mode", "list") == "tree" and getattr(self, "tree_ctrl", None):
+			if recategorize_tree:
+				self._rebuild_tree_view(target_item=item, preserve_expansion=True)
+			elif id(item) in self._item_tree_ids:
+				tid = self._item_tree_ids[id(item)]
+				idx_num = (self.items.index(item) + 1) if item in self.items else 1
+				if hasattr(self.tree_ctrl, "SetItemText"):
+					self.tree_ctrl.SetItemText(tid, self._format_tree_item_label(item, idx_num))
+		self._display_item_preview(item)
+		self.update_action_states()
+
+	def _display_item_preview(self, item, detail_header=None):
 		txt_parts = []
+		if detail_header:
+			txt_parts.append(detail_header)
 		# Calculate page and line lazily for this focused item only
 		page, line = item.get_page_line(self.doc)
-		if page or line:
+		if item.elem_type in ("footnote", "endnote"):
+			span = item.get_note_page_span()
+			p_label = span.get("previewLabel", "") if span else ""
+			if p_label and line:
+				# Translators: Note location header in preview showing page flow and anchor line
+				txt_parts.append(_("[{loc}, Line {l}]").format(loc=p_label, l=line))
+			elif p_label:
+				txt_parts.append(f"[{p_label}]")
+			elif page or line:
+				# Translators: Location header in element preview
+				txt_parts.append(_("[Page {p}, Line {l}]").format(p=page or "?", l=line or "?"))
+		elif page or line:
 			# Translators: Location header in element preview
 			txt_parts.append(_("[Page {p}, Line {l}]").format(p=page or "?", l=line or "?"))
 
@@ -2563,7 +3521,7 @@ class WordElementsDissectorDialog(wx.Dialog):
 		evt.Skip()
 
 	def on_go_to(self, evt=None):
-		item = self._get_selected_item()
+		item = self._get_selected_item(allow_detail=True)
 		if not item:
 			return
 		self._nav_target = {
@@ -2628,11 +3586,7 @@ class WordElementsDissectorDialog(wx.Dialog):
 				item.ref_id = new_name
 				item.snippet = new_name
 				item.full_text = new_name
-				idx = self.list_ctrl.GetFirstSelected()
-				if idx >= 0:
-					self.list_ctrl.SetItem(idx, 1, new_name)
-					self.list_ctrl.SetItem(idx, 2, new_name)
-				self._display_item_preview(item)
+				self._refresh_item_visuals(item)
 				# Translators: Spoken when a bookmark is successfully renamed
 				ui.message(_("Bookmark renamed to {name}").format(name=new_name))
 			except Exception as err:
@@ -2666,10 +3620,7 @@ class WordElementsDissectorDialog(wx.Dialog):
 							self.doc.Range(item.start_pos, item.end_pos).Text = chosen
 					item.full_text = chosen
 					item.snippet = f"'{chosen}' (Corrected)"
-					idx = self.list_ctrl.GetFirstSelected()
-					if idx >= 0:
-						self.list_ctrl.SetItem(idx, 1, item.snippet)
-					self._display_item_preview(item)
+					self._refresh_item_visuals(item)
 					# Translators: Spoken when spelling replacement is applied
 					ui.message(_("Replaced with {word}").format(word=chosen))
 				except Exception as err:
@@ -2704,10 +3655,7 @@ class WordElementsDissectorDialog(wx.Dialog):
 				else:
 					# Translators: Prefix for graphic missing alternative text
 					item.snippet = _("[No Alt Text] {name}").format(name=item_name)
-				idx = self.list_ctrl.GetFirstSelected()
-				if idx >= 0:
-					self.list_ctrl.SetItem(idx, 1, item.snippet)
-				self._display_item_preview(item)
+				self._refresh_item_visuals(item, recategorize_tree=True)
 				# Translators: Spoken announcement when alternative text is successfully updated
 				ui.message(_("Alternative text updated."))
 			except Exception as err:
@@ -2753,6 +3701,11 @@ class WordElementsDissectorDialog(wx.Dialog):
 			has_rich = False
 			if note_range:
 				try:
+					if getattr(note_range, "Tables", None) and note_range.Tables.Count > 0:
+						has_rich = True
+				except Exception:
+					pass
+				try:
 					if getattr(note_range, "InlineShapes", None) and note_range.InlineShapes.Count > 0:
 						has_rich = True
 				except Exception:
@@ -2777,7 +3730,7 @@ class WordElementsDissectorDialog(wx.Dialog):
 			if has_rich:
 				# Translators: Warning dialog message when attempting to edit a note containing rich elements
 				warning_msg = _(
-					"This {note_type} contains non-text elements (such as embedded fields, math equations, or images). "
+					"This {note_type} contains non-text elements (such as tables, embedded fields, math equations, or images). "
 					"Editing it in plain text would remove those objects.\n\n"
 					"To protect your document formatting, please use 'Go To' to edit this note directly in Microsoft Word."
 				).format(note_type=note_label)
@@ -2809,10 +3762,7 @@ class WordElementsDissectorDialog(wx.Dialog):
 					if len(snippet) > 60:
 						snippet = snippet[:57] + "..."
 					item.snippet = snippet
-					idx = self.list_ctrl.GetFirstSelected()
-					if idx >= 0:
-						self.list_ctrl.SetItem(idx, 1, snippet)
-					self._display_item_preview(item)
+					self._refresh_item_visuals(item)
 					# Translators: Success announcement when note text is modified
 					ui.message(_("{note_type} text updated.").format(note_type=note_label.capitalize()))
 				except Exception as e:
@@ -2841,10 +3791,7 @@ class WordElementsDissectorDialog(wx.Dialog):
 					clean_txt = new_text.replace("\r", " ").replace("\n", " ")
 					snippet = clean_txt[:57] + "..." if len(clean_txt) > 60 else clean_txt
 					item.snippet = snippet
-					idx = self.list_ctrl.GetFirstSelected()
-					if idx >= 0:
-						self.list_ctrl.SetItem(idx, 1, snippet)
-					self._display_item_preview(item)
+					self._refresh_item_visuals(item)
 					# Translators: Success announcement when comment text is modified
 					ui.message(_("Comment text updated."))
 				except Exception as e:
@@ -2873,10 +3820,7 @@ class WordElementsDissectorDialog(wx.Dialog):
 				c = item.raw_obj
 				c.Author = new_author
 				item.author = new_author
-				idx = self.list_ctrl.GetFirstSelected()
-				if idx >= 0:
-					self.list_ctrl.SetItem(idx, 2, item.get_meta_display())
-				self._display_item_preview(item)
+				self._refresh_item_visuals(item)
 				# Translators: Success announcement when comment author is modified
 				ui.message(_("Comment author updated to {name}").format(name=new_author))
 			except Exception as e:
@@ -2970,8 +3914,19 @@ class WordElementsDissectorDialog(wx.Dialog):
 		lines.append(f"=== {elem_label} ({len(self.items)} items) ===")
 		for idx, itm in enumerate(self.items, start=1):
 			page, line = itm.get_page_line(self.doc)
+			if itm.elem_type in ("footnote", "endnote"):
+				span = itm.get_note_page_span()
+				loc_str = span.get("previewLabel", "") if span else ""
+				if loc_str and line:
+					loc_badge = f"[{loc_str}, Line {line}]"
+				elif loc_str:
+					loc_badge = f"[{loc_str}]"
+				else:
+					loc_badge = f"[Page {page or '?'}, Line {line or '?'}]"
+			else:
+				loc_badge = f"[Page {page or '?'}, Line {line or '?'}]"
 			meta = itm.author or itm.ref_id
-			lines.append(f"{idx}. [Page {page or '?'}, Line {line or '?'}] {itm.snippet} | {meta}")
+			lines.append(f"{idx}. {loc_badge} {itm.snippet} | {meta}")
 		summary_txt = "\n".join(lines)
 		try:
 			import api
@@ -2991,13 +3946,23 @@ class WordElementsDissectorDialog(wx.Dialog):
 		self._cleaned_up = True
 
 		if self.active_task:
-			self.active_task.is_running = False
-			self.active_task.on_complete = None
+			self.active_task.cancel()
 			self.active_task = None
+		self._cancel_page_task()
+
+		if getattr(self, "tree_ctrl", None):
+			try:
+				self.tree_ctrl.DeleteAllItems()
+			except Exception:
+				pass
+		self._item_tree_ids.clear()
+		self._group_tree_ids.clear()
+		self._expanded_groups.clear()
 
 		if hasattr(self, "items") and self.items:
 			for item in self.items:
 				item.raw_obj = None
+				item._note_page_span = None
 				if hasattr(item, "extra") and isinstance(item.extra, dict):
 					item.extra.clear()
 			self.items.clear()

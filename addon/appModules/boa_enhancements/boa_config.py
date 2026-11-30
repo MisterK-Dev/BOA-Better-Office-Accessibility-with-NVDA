@@ -65,7 +65,10 @@ DEFAULT_CONFIG = {
 		"sayall_read_endnotes": True,
 		"sayall_read_comments": False,
 		"sayall_ignore_resolved": True,
-		"on_demand_notes_inspection": True
+		"on_demand_notes_inspection": True,
+		"dissector_view_mode": "list",
+		"note_editor_view_mode": "list",
+		"comment_editor_view_mode": "list"
 	}
 }
 
@@ -217,7 +220,10 @@ def set_feature_state(app, feature, state):
 			"footnote_reading_mode",
 			"endnote_reading_mode",
 			"comment_reading_mode",
-			"sayall_reading_mode"
+			"sayall_reading_mode",
+			"dissector_view_mode",
+			"note_editor_view_mode",
+			"comment_editor_view_mode"
 		]:
 			_current_config[app][feature] = str(state)
 		else:

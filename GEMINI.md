@@ -39,6 +39,7 @@ If you encounter a bug, face an architectural doubt, or are unsure of an NVDA AP
 │   ├── REFS_Sources/
 │   │   ├── NVDA 2026.1.1 Developer Guide.mhtml
 │   │   ├── NVDA 2026.2 Developer Guide.mhtml
+│   │   ├── NVDA 2026.3.1 Changes.html
 │   │   └── post-mortem.md
 │   ├── rules/
 │   │   └── rules.md

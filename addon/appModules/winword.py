@@ -49,6 +49,7 @@ class AppModule(CoreWinwordAppModule):
 		try:
 			self.removeGestureBinding("kb:escape")
 			self.removeGestureBinding("kb:backspace")
+			self.removeGestureBinding("kb:\\")
 			for char in "abcdefghijklmnopqrstuvwxyz0123456789":
 				self.removeGestureBinding(f"kb:{char}")
 			for char in "abcdefghijklmnopqrstuvwxyz":
@@ -64,6 +65,7 @@ class AppModule(CoreWinwordAppModule):
 	def _arm_single_key(self, key):
 		try:
 			self.removeGestureBinding("kb:backspace")
+			self.removeGestureBinding("kb:\\")
 			for char in "abcdefghijklmnopqrstuvwxyz0123456789":
 				if f"kb:{char}" != f"kb:{key}":
 					self.removeGestureBinding(f"kb:{char}")
@@ -81,6 +83,7 @@ class AppModule(CoreWinwordAppModule):
 		
 		self.bindGesture("kb:escape", "cancelCommandPrefix")
 		self.bindGesture("kb:backspace", "handleCommandKey")
+		self.bindGesture("kb:\\", "handleCommandKey")
 		for char in "abcdefghijklmnopqrstuvwxyz0123456789":
 			self.bindGesture(f"kb:{char}", "handleCommandKey")
 		for char in "abcdefghijklmnopqrstuvwxyz":
@@ -213,6 +216,16 @@ class AppModule(CoreWinwordAppModule):
 
 	# Translators: Description for the Read or Edit Comment script in Input Gestures dialog.
 	script_readOrEditComment.__doc__ = _("Reads the comment and author at the cursor. Double-tap opens the comment editor dialog.")
+
+	def script_jumpBackFromNotePane(self, gesture):
+		from appModules.boa_enhancements import boa_config
+		if boa_config.get_feature_state("word", "on_demand_notes_inspection"):
+			obj = api.getFocusObject()
+			from appModules.boa_enhancements.word_enhancements.notes_and_comments import jumpBackFromNotePane
+			jumpBackFromNotePane(obj)
+
+	# Translators: Description for the Jump Back from Note Pane script in Input Gestures dialog.
+	script_jumpBackFromNotePane.__doc__ = _("Returns from editing a footnote or endnote in Word back to the saved main-document cursor position.")
 
 	__gestures = {
 		"kb:NVDA+e": "triggerCommandPrefix"

@@ -35,7 +35,7 @@ Key Features:
     # Minimum NVDA version supported
     "addon_minimumNVDAVersion": "2026.1.0",
     # Last NVDA version supported/tested
-    "addon_lastTestedNVDAVersion": "2026.2.0",
+    "addon_lastTestedNVDAVersion": "2026.3.1",
     # True if the addon requires an update to the manifest format.
     "addon_updateChannel": None,
     # Changelog URL or None

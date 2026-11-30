@@ -71,5 +71,10 @@ def handle_prefix_command(command_key, obj, isDoubleTap=False):
 			from appModules.boa_enhancements.word_enhancements.notes_and_comments import handleCommentInspection
 			handleCommentInspection(obj, isDoubleTap=isDoubleTap)
 		return True
+	elif command_key == "\\":
+		if boa_config.get_feature_state("word", "on_demand_notes_inspection"):
+			from appModules.boa_enhancements.word_enhancements.notes_and_comments import jumpBackFromNotePane
+			jumpBackFromNotePane(obj)
+		return True
 	return False
 
