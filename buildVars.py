@@ -15,7 +15,7 @@ addon_info = {
     # Add-on summary, usually the user visible name of the addon.
     "addon_summary": "BOA: Better Office Accessibility",
     # Add-on description
-    "addon_description": _("""BOA is a powerful suite of accessibility enhancements for Microsoft Office, outcome of AI assisted development; designed to vastly improve the screen reader experience for NVDA users. The Entire code base has been generated using Anti Gravity 2.0. It directly patches inaccessible UI components and introduces rapid navigation tools for Excel and PowerPoint.
+    "addon_description": _("""BOA is a powerful suite of accessibility enhancements for Microsoft Office, outcome of AI assisted development; designed to vastly improve the screen reader experience for NVDA users. The Entire code base has been generated using Anti Gravity 2.0. It directly patches inaccessible UI components and introduces rapid navigation tools for Word, Excel and PowerPoint.
 Key Features:
     - Cell Monitor: Save and continuously track dynamic Excel cells.
     - Sheet Layout Analyzer: Instantly scan worksheets for hidden tabs, protected states, and data blocks.

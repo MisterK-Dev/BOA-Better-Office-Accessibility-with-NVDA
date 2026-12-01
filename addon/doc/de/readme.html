@@ -4,13 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="../style.css" media="screen">
-<title>BOA: Better Office Accessibility 2.0.1</title>
+<title>BOA: Better Office Accessibility 3.0.0</title>
 </head>
 <body>
 <h1>BOA: Better Office Accessibility</h1>
-<p>BOA ist eine leistungsstarke Sammlung von Barrierefreiheits-Erweiterungen für Microsoft Office, die entwickelt wurde, um die Nutzung von Bildschirmleseprogrammen (Screenreadern) für NVDA-Nutzer erheblich zu verbessern. Es korrigiert unzugängliche UI-Komponenten direkt und führt schnelle Navigationswerkzeuge für Excel und PowerPoint ein.</p>
+<p>BOA ist eine leistungsstarke Sammlung von Barrierefreiheitsverbesserungen für Microsoft Office. Das Projekt ist das Ergebnis KI-gestützter Entwicklung und wurde entwickelt, um die Nutzung von Microsoft Office mit dem Screenreader NVDA erheblich zu verbessern. Die gesamte Codebasis wurde mit Anti Gravity 2.0 generiert. BOA behebt direkt Probleme mit nicht barrierefreien UI-Komponenten und bietet schnelle Navigationswerkzeuge für Excel, Word und PowerPoint.</p>
 <hr />
-<h2>⌨️ Hotkey-Referenz</h2>
+<h2>⌨️ Übersicht der Tastenkombinationen</h2>
+<ul>
+<li>Prefix bezeichnet standardmäßig die Tastenkombination NVDA+E. Sie können diese unter Eingabegesten ändern.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -21,14 +24,14 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Befehlsmodus aufrufen</strong></td>
+<td style="text-align: left;"><strong>Befehlsmodus aktivieren</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code> (Standard: <code>NVDA+E</code>)</td>
-<td style="text-align: left;">Aktiviert den Befehls-Präfixmodus (löst einen hohen Signalton aus)</td>
+<td style="text-align: left;">Aktiviert den Command Prefix Mode (ein hoher Signalton ertönt).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Befehlsmodus abbrechen</strong></td>
 <td style="text-align: left;"><code>Escape</code></td>
-<td style="text-align: left;">Verlässt den Befehls-Präfixmodus</td>
+<td style="text-align: left;">Beendet den Command Prefix Mode.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>EXCEL-ERWEITERUNGEN</strong></td>
@@ -36,109 +39,109 @@
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Tabellenlayout analysieren</strong></td>
+<td style="text-align: left;"><strong>Arbeitsblattstruktur analysieren</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>L</code></td>
-<td style="text-align: left;">In Excel ausführen, bevor in Datenblöcken navigiert wird</td>
+<td style="text-align: left;">Muss in Excel ausgeführt werden, bevor Sie durch Datenblöcke navigieren.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Zum nächsten Datenblock springen</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>J</code></td>
-<td style="text-align: left;">Erfordert vorherige Layout-Analyse</td>
+<td style="text-align: left;">Eine vorherige Layoutanalyse ist erforderlich.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Sammel-Tabellenorganisator öffnen</strong></td>
+<td style="text-align: left;"><strong>Bulk Sheet Organizer öffnen</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>X</code></td>
-<td style="text-align: left;">Öffnet den barrierefreien Dialog zum Neuanordnen von Tabellenblättern</td>
+<td style="text-align: left;">Öffnet den barrierefreien Dialog zum Neuanordnen von Arbeitsblättern.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Rohformel-Ansage</strong></td>
+<td style="text-align: left;"><strong>Originalformel vorlesen</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>F2</code></td>
-<td style="text-align: left;">Einmal drücken, um die rohe Formelzeichenkette zu hören</td>
+<td style="text-align: left;">Einmal drücken, um die unveränderte Formelzeichenfolge anzuhören.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Power-Formeleditor</strong></td>
+<td style="text-align: left;"><strong>Power Formula Editor</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann zweimal <code>F2</code></td>
-<td style="text-align: left;">Zweimal drücken, um den barrierefreien mehrzeiligen Formeleditor zu öffnen</td>
+<td style="text-align: left;">Zweimal drücken, um den barrierefreien mehrzeiligen Formeleditor zu öffnen.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Spur zum Vorgänger</strong></td>
+<td style="text-align: left;"><strong>Vorläufer verfolgen (Trace Precedents)</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>Shift+P</code></td>
-<td style="text-align: left;">Die gleiche Funktion „Spur zum Vorgänger“ in barrierefreier Form.</td>
+<td style="text-align: left;">Bietet die Funktion Trace Precedents auf barrierefreie Weise.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Spur zum Nachfolger</strong></td>
+<td style="text-align: left;"><strong>Nachfolger verfolgen (Trace Dependents)</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>Shift+D</code></td>
-<td style="text-align: left;">Die gleiche Funktion „Spur zum Nachfolger“ in barrierefreier Form. Das Drücken von der Eingabetaste (Enter) auf einer Zelle teleportiert Sie dorthin.</td>
+<td style="text-align: left;">Bietet die Funktion Trace Dependents auf barrierefreie Weise. Wenn Sie in einer Zelle <code>Enter</code> drücken, werden Sie direkt zu dieser Zelle weitergeleitet.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Detaillierte bedingte Formatierung</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>F</code></td>
-<td style="text-align: left;">Kündigt die vollständigen Formatierungsdetails der fokussierten Zelle an</td>
+<td style="text-align: left;">Liest alle Formatierungsdetails der fokussierten Zelle vor.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Aktives Blatt nach links verschieben</strong></td>
+<td style="text-align: left;"><strong>Aktives Arbeitsblatt nach links verschieben</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+LeftArrow</code></td>
-<td style="text-align: left;">Verschiebt das aktive Blatt um eine Position nach oben</td>
+<td style="text-align: left;">Verschiebt das aktive Arbeitsblatt um eine Position nach oben.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Aktives Blatt nach rechts verschieben</strong></td>
+<td style="text-align: left;"><strong>Aktives Arbeitsblatt nach rechts verschieben</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+RightArrow</code></td>
-<td style="text-align: left;">Verschiebt das aktive Arbeitsblatt um eine Position nach unten</td>
+<td style="text-align: left;">Verschiebt das aktive Arbeitsblatt um eine Position nach unten.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Blatt zum Anfang/Ende verschieben</strong></td>
+<td style="text-align: left;"><strong>Arbeitsblatt an den Anfang / das Ende verschieben</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+Home</code> / <code>End</code></td>
-<td style="text-align: left;">Sendet das Arbeitsblatt an die absoluten Grenzen</td>
+<td style="text-align: left;">Verschiebt das Arbeitsblatt an den äußersten Anfang beziehungsweise das äußerste Ende.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Zeile ausblenden / einblenden</strong></td>
 <td style="text-align: left;"><code>Ctrl+9</code> / <code>Ctrl+Shift+9</code></td>
-<td style="text-align: left;">Nativer Shortcut; BOA kündigt die Sichtbarkeitsänderung explizit an</td>
+<td style="text-align: left;">Excel-Standardtastenkombination; BOA gibt die Änderung der Sichtbarkeit ausdrücklich bekannt.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Spalte ausblenden / einblenden</strong></td>
 <td style="text-align: left;"><code>Ctrl+0</code> / <code>Ctrl+Shift+0</code></td>
-<td style="text-align: left;">Nativer Shortcut; BOA kündigt die Sichtbarkeitsänderung explizit an</td>
+<td style="text-align: left;">Excel-Standardtastenkombination; BOA gibt die Änderung der Sichtbarkeit ausdrücklich bekannt.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Spalte einblenden (Fallback)</strong></td>
+<td style="text-align: left;"><strong>Spalte einblenden (alternative Methode)</strong></td>
 <td style="text-align: left;"><code>NVDA+Ctrl+Shift+0</code></td>
-<td style="text-align: left;">Umgeht Konflikte bei Windows-Eingabesprachen-Tastenkombinationen</td>
+<td style="text-align: left;">Umgeht Konflikte mit Tastenkombinationen der Windows-Eingabesprache.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Zelle einem Speicherplatz zuweisen</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>Shift+1</code> bis <code>Shift+9</code></td>
-<td style="text-align: left;">Weist die aktuelle Zelle einem Hintergrund-Überwachungsplatz zu</td>
+<td style="text-align: left;">Weist die aktuelle Zelle einem Hintergrundüberwachungsplatz zu.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Überwachten Zellenplatz auslesen</strong></td>
+<td style="text-align: left;"><strong>Überwachten Zellenspeicherplatz vorlesen</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>1</code> bis <code>9</code></td>
-<td style="text-align: left;">Ruft den Wert des zugewiesenen Platzes ab und liest ihn vor</td>
+<td style="text-align: left;">Ruft den Wert des zugewiesenen Speicherplatzes ab und liest ihn vor.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Direkter Platzsprung</strong></td>
+<td style="text-align: left;"><strong>Direkt zu einem Speicherplatz springen</strong></td>
 <td style="text-align: left;"><code>Alt</code> + <code>1</code> bis <code>9</code></td>
-<td style="text-align: left;">Springt mit dem Cursor sofort zu einem überwachten Platz</td>
+<td style="text-align: left;">Verschiebt den Cursor sofort zu einem überwachten Speicherplatz.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Zurück zur vorherigen Zelle springen</strong></td>
+<td style="text-align: left;"><strong>Zur vorherigen Zelle zurückspringen</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>\</code></td>
-<td style="text-align: left;">Teleportiert Sie sofort zurück, nachdem Sie einen Platz überprüft haben</td>
+<td style="text-align: left;">Bringt Sie nach der Überprüfung eines Speicherplatzes sofort zur vorherigen Zelle zurück.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Platz-Manager-Dialog</strong></td>
+<td style="text-align: left;"><strong>Dialogfeld des Slot Managers</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>Alt+M</code></td>
-<td style="text-align: left;">Öffnet einen Dialog zum Anzeigen und Verwalten aller aktiven Überwachungen</td>
+<td style="text-align: left;">Öffnet ein Dialogfeld, in dem alle aktiven Überwachungen angezeigt und verwaltet werden können.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Hintergrundüberwachung umschalten</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>M</code></td>
-<td style="text-align: left;">Schaltet die Verfolgung von Hintergrundberechnungen manuell um</td>
+<td style="text-align: left;">Schaltet die Überwachung der Berechnungen im Hintergrund manuell ein oder aus.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Alle Speicherplätze löschen</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>Backspace</code></td>
-<td style="text-align: left;">Löscht alle gespeicherten Hintergrund-Zellüberwachungen</td>
+<td style="text-align: left;">Löscht alle gespeicherten Hintergrund-Zellenüberwachungen.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>POWERPOINT-ERWEITERUNGEN</strong></td>
@@ -146,19 +149,19 @@
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Folienlayout-Analyse</strong></td>
+<td style="text-align: left;"><strong>Folienlayout-Analysator</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>L</code></td>
-<td style="text-align: left;">Analysiert und kündigt das räumliche Layout der aktuellen Folie an</td>
+<td style="text-align: left;">Analysiert das räumliche Layout der aktuellen Folie und gibt es bekannt.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Dokumenten-Analyse</strong></td>
+<td style="text-align: left;"><strong>Dokumentanalysator</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>D</code></td>
-<td style="text-align: left;">Erstellt ein umfassendes Inhaltsverzeichnis und einen Integritätsbericht</td>
+<td style="text-align: left;">Erstellt ein umfassendes Inhaltsverzeichnis und einen Zustandsbericht.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Sammel-Folienorganisator</strong></td>
+<td style="text-align: left;"><strong>Bulk Slide Organizer</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>X</code></td>
-<td style="text-align: left;">Öffnet den barrierefreien Dialog zum Neuanordnen mehrerer Folien</td>
+<td style="text-align: left;">Öffnet einen barrierefreien Dialog zum Neuanordnen mehrerer Folien.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>WORD-ERWEITERUNGEN</strong></td>
@@ -166,262 +169,376 @@
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Formatierungs-Auditor</strong></td>
+<td style="text-align: left;"><strong>Formatierungsprüfer</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>F</code></td>
-<td style="text-align: left;">Überprüft das aktuelle Dokument auf Formatierungsinkonsistenzen</td>
+<td style="text-align: left;">Überprüft das aktuelle Dokument auf Inkonsistenzen bei der Formatierung.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Dokumenten-Analyse</strong></td>
+<td style="text-align: left;"><strong>Dokumentanalysator</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, dann <code>D</code></td>
-<td style="text-align: left;">Analysiert das Layout und die Struktur des aktuellen Word-Dokuments</td>
+<td style="text-align: left;">Analysiert das Layout und die Struktur des aktuellen Word-Dokuments.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dokumentelement-Analysator</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, dann <code>E</code></td>
+<td style="text-align: left;">Öffnet den Dialog Elements Dissector, um 20 Arten von Word-Dokumentelementen zu untersuchen, zu navigieren und zu bearbeiten.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fußnote an der Cursorposition vorlesen</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, dann <code>N</code></td>
+<td style="text-align: left;">Einmal drücken, um die Fußnote an der Cursorposition einschließlich ihrer Formatierung und eingebetteten Objekte vorzulesen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Footnote Viewer / Editor</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, dann zweimal <code>N</code></td>
+<td style="text-align: left;">Durch schnelles zweimaliges Drücken wird der formatierte Rich Note Browser für komplexe Notizen oder der Note Editor geöffnet.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Endnote an der Cursorposition vorlesen</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, dann <code>Shift+N</code></td>
+<td style="text-align: left;">Einmal drücken, um die Endnote an der Cursorposition einschließlich ihrer Formatierung und eingebetteten Objekte vorzulesen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Endnote Viewer / Editor</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, dann zweimal <code>Shift+N</code></td>
+<td style="text-align: left;">Durch schnelles zweimaliges Drücken wird der formatierte Rich Note Browser für komplexe Notizen oder der Note Editor geöffnet.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Kommentar und Antworten vorlesen</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, dann <code>C</code></td>
+<td style="text-align: left;">Einmal drücken, um den Kommentar an der Cursorposition, den Autor, den Erledigungsstatus, die Anzahl der Antworten und die letzte Antwort vorlesen zu lassen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Comment Editor und Antworten</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, dann zweimal <code>C</code></td>
+<td style="text-align: left;">Durch schnelles zweimaliges Drücken werden der Comment Editor und der Thread Replies Viewer geöffnet.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Aus dem Notizenbereich zurückspringen</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, dann <code>\</code></td>
+<td style="text-align: left;">Stellt nach der Bearbeitung im Fußnoten- oder Endnotenbereich von Word die gespeicherte Cursorposition im Hauptdokument wieder her.</td>
 </tr>
 </tbody>
 </table>
+<p><em>(Alle diese Befehle können auch direkt als eigenständige Tastenkombinationen im Dialog Eingabegesten von NVDA unter <code>BOA (Better Office Accessibility)</code> zugewiesen werden.)</em></p>
 <hr />
 <h2>🚀 Funktionen</h2>
 <h3>Excel-Erweiterungen</h3>
-<h4>1. Tabellenlayout-Analyse &amp; Caching</h4>
-<p>Scannen Sie jedes Excel-Arbeitsblatt sofort, um dessen Struktur, ausgeblendete Elemente und Datenblöcke zu verstehen.
-* <strong>Funktionsweise:</strong> BOA scannt das Blatt schnell und kündigt aktive Datenblöcke an. Es warnt Sie auch vor <strong>ausgeblendeten Arbeitsblatt-Reitern</strong>, aktiven <strong>Filtern</strong>, <strong>geschützten Modi</strong> und <strong>ausgeblendeten äußeren Grenzen</strong> (z. B. wenn Spalten nahe dem rechten Rand des Blattes ausgeblendet sind, damit Sie keine Daten außerhalb des sichtbaren Bereichs verpassen).
-* <strong>Daten-Navigation:</strong> Nach dem Scannen können Sie die Tastenkombinationen zum Springen zwischen Datenblöcken verwenden, um Ihren Cursor sofort zwischen den erkannten Datenblöcken zu bewegen, wodurch Sie mühelos Tausende von leeren Zellen umgehen.</p>
-<h4>2. Sammel-Tabellenorganisator</h4>
-<p>Ordnen und sortieren Sie mehrere Tabellenblätter gleichzeitig mithilfe eines vollständig barrierefreien Dialogs neu.
-* <strong>Funktionsweise:</strong> Öffnet einen Dialog, in dem Sie ein Blatt auswählen und ihm eine neue Position zuweisen können. Geplante Verschiebungen werden in einer Datentabelle aufgelistet (drücken Sie <code>Del</code>, um einen Fehler zu entfernen). Klicken Sie auf <code>OK</code> und Ihre Arbeitsmappe wird sofort neu angeordnet.</p>
-<h4>3. Schneller Blatt-Verschieber</h4>
-<p>Verschieben Sie das aktive Blatt mit Ihren Tastenkombinationen sofort nach links, rechts, ganz an den Anfang oder ganz ans Ende.</p>
-<h4>4. Barrierefreie Tabellenblatt-Umbenennung</h4>
+<h4>1. Arbeitsblattlayout-Analysator und Zwischenspeicherung</h4>
+<p>Scannen Sie jedes beliebige Excel-Arbeitsblatt sofort, um dessen Struktur, ausgeblendete Elemente und Datenblöcke zu erkennen.</p>
 <ul>
-<li>Beim Umbenennen eines Blattes hat NVDA von Natur aus Schwierigkeiten, die eingegebenen Zeichen vorzulesen.</li>
-<li>BOA fügt eine benutzerdefinierte <code>ExcelSheetRenameEdit</code>-Klasse ein, die die <code>SafeRichEdit</code>-Engine verwendet. Das bedeutet, dass Sie beim Umbenennen präzise nach Zeichen, Wort oder Zeile lesen können. Dies dient als Verbesserung des bestehenden Standard-Umbenennungsverhaltens.</li>
+<li><strong>Funktionsweise:</strong> BOA scannt das Arbeitsblatt schnell und gibt die aktiven Datenblöcke bekannt. Außerdem werden Sie auf <strong>ausgeblendete Arbeitsblattregisterkarten</strong>, aktive <strong>Filter</strong>, <strong>geschützte Modi</strong> und <strong>ausgeblendete äußere Begrenzungen</strong> hingewiesen. Ein Beispiel: Wenn Spalten in der Nähe des rechten Randes des Arbeitsblatts ausgeblendet sind, werden Sie darüber informiert. Dadurch können Sie verhindern, dass Ihnen Daten außerhalb des sichtbaren Bereichs entgehen.</li>
+<li><strong>Datennavigation:</strong> Nach dem Scan können Sie mit den Tastenkombinationen zum Springen zwischen Datenblöcken sofort mit dem Cursor zwischen den erkannten Datenblöcken wechseln. Dadurch lassen sich Tausende leerer Zellen mühelos überspringen.</li>
 </ul>
-<h4>5. Verfolgung ausgeblendeter Zeilen/Spalten</h4>
+<h4>2. Bulk Sheet Organizer</h4>
+<p>Ordnen Sie mehrere Arbeitsblätter gleichzeitig neu an und sortieren Sie sie mithilfe eines vollständig barrierefreien Dialogfelds.</p>
 <ul>
-<li>Verfolgt proaktiv Ihre Bewegung im Gitternetz, um zu verhindern, dass Sie ausgeblendete oder gefilterte Daten übersehen.</li>
-<li><strong>Übersprungene fragmentierte Zellen:</strong> Wenn Sie über einen stark fragmentierten oder ausgeblendeten Bereich des Gitters springen (z. B. von Zeile 3 zu Zeile 10, weil die Zeilen 4–9 ausgeblendet sind), kündigt BOA explizit „Zeilen 4 bis 9 ausgeblendet“ an. So wissen Sie immer, wenn Daten in der Struktur übersprungen wurden.</li>
+<li><strong>Funktionsweise:</strong> Es wird ein Dialogfeld geöffnet, in dem Sie ein Arbeitsblatt auswählen und ihm eine neue Position zuweisen können. Geplante Verschiebungen werden in einer Datentabelle aufgelistet. Drücken Sie <code>Del</code>, um einen fehlerhaften Eintrag zu entfernen. Klicken Sie auf <code>OK</code>, und Ihre Arbeitsmappe wird sofort neu angeordnet.</li>
 </ul>
-<h4>6. Ansage bedingter Formatierung</h4>
+<h4>3. Quick Sheet Mover</h4>
+<p>Verschieben Sie das aktive Arbeitsblatt mithilfe von Tastenkombinationen sofort nach links, nach rechts, an den Anfang oder an das Ende.</p>
+<h4>4. Barrierefreie Umbenennung von Arbeitsblättern</h4>
 <ul>
-<li>Liest automatisch die Farbe, den Schriftstil und den Hintergrundschatten von Zellen vor, die durch die Regeln der bedingten Formatierung von Excel dynamisch geändert wurden.</li>
-<li>Gibt Ihnen den tatsächlichen visuellen Zustand der Zelle wieder und nicht nur den rohen zugrunde liegenden Wert. Beim Fokussieren der Zelle wird anfangs „hat bedingte Formatierung und einige andere kleinere Details“ angekündigt. Für umfassende Informationen verwenden Sie die detaillierte Tastenkombination <code>NVDA+E</code> und dann <code>F</code>.</li>
+<li>Beim Umbenennen eines Arbeitsblatts hat NVDA standardmäßig Schwierigkeiten, die eingegebenen Zeichen vorzulesen.</li>
+<li>BOA fügt eine benutzerdefinierte Klasse <code>ExcelSheetRenameEdit</code> ein, die die Engine <code>SafeRichEdit</code> verwendet. Dadurch können Sie während der Umbenennung Zeichen, Wörter oder Zeilen präzise lesen. Diese Funktion erweitert das vorhandene standardmäßige Verhalten beim Umbenennen.</li>
 </ul>
-<h4>7. Verbesserte Auswahlankündigung</h4>
-<p>Liest vor, ob eine Zelle oder ein Bereich ausgewählt oder abgewählt wurde.</p>
-<h4>8. Zellüberwachung:</h4>
+<h4>5. Überwachung ausgeblendeter Zeilen und Spalten</h4>
 <ul>
-<li><strong>Zellüberwachung:</strong> Verwenden Sie Befehlspfade, um bestimmte Zellen Speicherplätzen zuzuweisen. Sie können jederzeit dorthin zurückspringen und sie über den zugewiesenen numerischen Platz auslesen.</li>
-<li><strong>Kontinuierliche Überwachung:</strong> Zugewiesene Zellen werden im Hintergrund automatisch überwacht. Wenn Excel eine Neuberechnung oder Zellbearbeitung auslöst, kündigt BOA sofort den neuen Wert an. Manuell umschalten oder alle über Befehlsplätze löschen.</li>
-<li><strong>Excel: Upgrades für die Zellüberwachung Pro:</strong> </li>
-<li><strong>Platz-Manager-Dialog (<code>NVDA+E</code>, dann <code>Alt+M</code>):</strong> Öffnet einen Dialog, in dem alle aktiv überwachten Zellen aufgelistet sind. Drücken Sie <code>Enter</code>, um sofort zu einer Zelle zu springen.</li>
-<li><strong>Zurückspringen (<code>NVDA+E</code>, dann <code>\</code>):</strong> Teleportiert Sie sofort zurück zu Ihrer vorherigen Arbeitszelle, nachdem Sie einen Platz überprüft haben.</li>
-<li><strong>Direkter Platzsprung (<code>Prefix + Alt</code> + <code>Slot Number</code>):</strong> Umgeht das Präfix vollständig und springt sofort zu einem zugewiesenen Zellplatz.</li>
+<li>Überwacht proaktiv Ihre Bewegungen innerhalb des Tabellenrasters, damit Sie keine ausgeblendeten oder gefilterten Daten übersehen.</li>
+<li><strong>Übersprungene, unterbrochene Zellbereiche:</strong> Wenn Sie einen stark unterbrochenen oder ausgeblendeten Bereich des Rasters überspringen, beispielsweise von Zeile 3 zu Zeile 10 wechseln, weil die Zeilen 4 bis 9 ausgeblendet sind, gibt BOA ausdrücklich die Meldung "Rows 4 through 9 hidden" aus. Dadurch wissen Sie immer, wenn Daten innerhalb der Struktur übersprungen wurden.</li>
 </ul>
-<h4>9. Power-Editor</h4>
+<h4>6. Ansage der bedingten Formatierung</h4>
 <ul>
-<li><strong>Excel: Der Power-Editor (Barrierefreier Formeleditor):</strong> Ein absoluter Meilenstein für das Ändern gewaltiger Formeln.</li>
-<li><strong>Einmaliges Drücken von <code>NVDA+E</code>, dann <code>F2</code>:</strong> Kündigt sofort die rohe Formelzeichenkette der aktiven Zelle an (oder kündigt „Keine Formel“ an).</li>
-<li><strong>Zweimaliges Drücken von <code>NVDA+E</code>, dann <code>F2</code>:</strong> Öffnet einen vollständig barrierefreien, mehrzeiligen Editor, um riesige, verschachtelte Formeln sicher zu bearbeiten. Ein natives <code>Enter</code> fügt Zeilenumbrüche für ein einfaches Lesen ein, und <code>Ctrl+Enter</code> speichert die Formel zurück in Excel.</li>
-<li><em>Sicherheitsprüfungen:</em> Fängt Syntaxfehler sicher ab, bevor sie Ihr Tabellenblatt beschädigen, und erkennt Fehler nach der Berechnung (wie <code>#NAME?</code> oder <code>#DIV/0!</code>), um Sie sofort zu warnen, wenn eine Formel fehlerhaft ist.</li>
+<li>Liest automatisch die Farbe, den Schriftstil und die Hintergrundfarbe von Zellen vor, die durch die Regeln der bedingten Formatierung von Excel dynamisch verändert wurden.</li>
+<li>Die Funktion gibt den tatsächlichen visuellen Zustand der Zelle wieder und nicht nur den zugrunde liegenden Rohwert. Wenn Sie die Zelle zum ersten Mal fokussieren, wird zunächst die Meldung "has conditional formatting, and some other minor details" ausgegeben. Für umfassende Informationen verwenden Sie die detaillierte Tastenkombination NVDA+E und F.</li>
 </ul>
-<h4>10. Formelüberwachung &amp; Verbesserungen bei der Auswertung:</h4>
+<h4>7. Verbesserte Ansage von Auswahlen</h4>
+<p>Gibt bekannt, ob eine einzelne Zelle oder ein Zellbereich ausgewählt oder die Auswahl aufgehoben wurde.</p>
+<h4>8. Zellenüberwachung</h4>
 <ul>
-<li><strong>Excel: Formelüberwachung &amp; Auswertung:</strong> Eigene Tastenkombinationen hinzugefügt (<code>NVDA+E</code>, dann <code>Shift+P</code> und <code>NVDA+E</code>, dann <code>Shift+D</code>), um Spur zum Vorgänger und Spur zum Nachfolger zuverlässig zu verfolgen. Darüber hinaus ist der native Excel-Dialog „Formelauswertung“ nun vollständig barrierefrei; NVDA liest die ausgewerteten Ergebnisse automatisch vor, während Sie die Berechnung schrittweise durchgehen!</li>
+<li><strong>Cell Monitor:</strong> Verwenden Sie die Befehlspfade, um bestimmte Zellen Speicherplätzen zuzuweisen. Mithilfe des zugewiesenen numerischen Speicherplatzes können Sie jederzeit zu diesen Zellen zurückspringen und ihre Werte vorlesen lassen.</li>
+<li><strong>Kontinuierliche Überwachung:</strong> Den Speicherplätzen zugewiesene Zellen werden automatisch im Hintergrund überwacht. Wenn Excel eine Neuberechnung oder eine Zellbearbeitung ausführt, gibt BOA den neuen Wert sofort bekannt. Sie können die Überwachung manuell umschalten oder alle Speicherplätze über die entsprechenden Befehle löschen.</li>
+<li><strong>Excel: Verbesserungen von Cell Monitor Pro:</strong><ul>
+<li><strong>Slot Manager Dialog (<code>NVDA+E</code>, dann <code>Alt+M</code>):</strong> Öffnet ein Dialogfeld mit einer Liste aller aktuell überwachten Zellen. Drücken Sie <code>Enter</code>, um sofort zu einer Zelle zu springen.</li>
+<li><strong>Warp Back (<code>NVDA+E</code>, dann <code>\</code>):</strong> Bringt Sie nach der Überprüfung eines Speicherplatzes sofort zu Ihrer vorherigen Arbeitszelle zurück.</li>
+<li><strong>Direct Slot Jump (<code>Prefix + Alt</code> + <code>Slot Number</code>):</strong> Ermöglicht den direkten Sprung zu einem zugewiesenen Zellenspeicherplatz.</li>
+</ul>
+</li>
+</ul>
+<h4>9. Power Editor</h4>
+<ul>
+<li><strong>Excel: Power Editor (Barrierefreier Formeleditor):</strong> Eine grundlegende Verbesserung für die Bearbeitung sehr umfangreicher Formeln.<ul>
+<li><strong>Einmal drücken: <code>NVDA+E</code>, dann <code>F2</code>:</strong> Gibt sofort die unveränderte Formelzeichenfolge der aktiven Zelle bekannt. Wenn keine Formel vorhanden ist, wird "No formula" ausgegeben.</li>
+<li><strong>Zweimal drücken: <code>NVDA+E</code>, dann <code>F2</code>:</strong> Öffnet einen vollständig barrierefreien mehrzeiligen Editor, mit dem sehr umfangreiche und verschachtelte Formeln sicher bearbeitet werden können. Die native Taste <code>Enter</code> fügt Zeilenumbrüche ein, damit die Formel leichter gelesen werden kann. Mit <code>Ctrl+Enter</code> wird die Formel wieder in Excel gespeichert.</li>
+<li><em>Sicherheitsprüfungen:</em> Erkennt Syntaxfehler sicher, bevor diese Ihr Arbeitsblatt beschädigen können. Außerdem werden Fehler nach der Berechnung erkannt, beispielsweise <code>#NAME?</code> oder <code>#DIV/0!</code>. Wenn eine Formel fehlerhaft ist, werden Sie sofort gewarnt.</li>
+</ul>
+</li>
+</ul>
+<h4>10. Verbesserungen bei der Formelprüfung und Formelauswertung</h4>
+<ul>
+<li><strong>Excel: Formula Auditing &amp; Evaluation:</strong> Es wurden benutzerdefinierte Tastenkombinationen hinzugefügt (<code>NVDA+E</code>, dann <code>Shift+P</code> und <code>NVDA+E</code>, dann <code>Shift+D</code>), um Vorläufer und Nachfolger zuverlässig nachzuverfolgen. Darüber hinaus ist das native Dialogfeld "Evaluate Formula" von Excel jetzt vollständig barrierefrei. NVDA liest die ausgewerteten Ergebnisse automatisch vor, während Sie die einzelnen Berechnungsschritte durchgehen.</li>
 </ul>
 <h3>PowerPoint-Erweiterungen</h3>
-<h4>1. Barrierefreie Farbwähler</h4>
+<h4>1. Barrierefreie Farbauswahl</h4>
 <ul>
-<li>Schaltet den Dialog für benutzerdefinierte Farben in PowerPoint frei.</li>
-<li>Identifiziert und liest die Eingabefelder „Rot“, „Grün“ und „Blau“ korrekt vor (durch Überschreiben von <code>PowerPointRGBEdit</code>).</li>
-<li>Ordnet das zuvor unsichtbare Hex-Eingabefeld so zu, dass NVDA den vollständigen Hex-Farbwert sauber auslesen kann.</li>
+<li>Aktiviert das Dialogfeld Custom Color in PowerPoint.</li>
+<li>Erkennt die Eingabefelder "Red", "Green" und "Blue" korrekt und liest sie ausdrücklich vor. Dies wird durch das Überschreiben von <code>PowerPointRGBEdit</code> ermöglicht.</li>
+<li>Macht das zuvor unsichtbare Hex-Eingabefeld zugänglich, sodass NVDA den vollständigen Hex-Farbwert korrekt vorlesen kann.</li>
 </ul>
-<h4>2. Unterstützung für das Standard-Farbraster</h4>
+<h4>2. Unterstützung des Standard-Farbrasters</h4>
 <ul>
-<li>Das Navigieren im PowerPoint-Standardfarbraster (Sechseck-Raster) wird normalerweise als „Grafik“ oder gar nicht vorgelesen.</li>
-<li>BOA verfolgt Ihre Pfeiltasten über das Sechseck, ruft den ausgeblendeten Farbwert im Hintergrund ab und kündigt ihn in Echtzeit an (z. B. „Farbe #FF0000“).</li>
+<li>Bei der Navigation durch das sechseckige PowerPoint-Farbraster "Standard" wird normalerweise "Graphic" ausgegeben oder es erfolgt keine Sprachausgabe.</li>
+<li>BOA überwacht Ihre Pfeiltastenbewegungen innerhalb des Sechsecks und ruft unhörbar den ausgeblendeten Farbwert ab. Anschließend wird dieser in Echtzeit angesagt, beispielsweise "Color #FF0000".</li>
 </ul>
-<h4>3. Sammel-Folienorganisator:</h4>
+<h4>3. Bulk Slide Organizer</h4>
 <ul>
-<li><strong>PowerPoint: Sammel-Folienorganisator (Experimentell) (<code>NVDA+E</code>, dann <code>X</code>):</strong> Ähnlich wie bei der Excel-Funktion können Sie jetzt mehrere PowerPoint-Folien gleichzeitig über einen vollständig barrierefreien Dialog neu anordnen, verschieben und organisieren.</li>
+<li><strong>PowerPoint: Bulk Slide Organizer (Experimentell) (<code>NVDA+E</code>, dann <code>X</code>):</strong> Ähnlich wie bei der entsprechenden Excel-Funktion können Sie jetzt mithilfe eines vollständig barrierefreien Dialogfelds mehrere PowerPoint-Folien gleichzeitig neu anordnen, verschieben und sortieren.</li>
 </ul>
-<h4>4. Folienlayout-Analyse</h4>
+<h4>4. Folienlayout-Analysator</h4>
 <ul>
-<li><strong>PowerPoint: Folienlayout-Analyse (Experimentell) (<code>NVDA+E</code>, dann <code>L</code>):</strong> Scannt Ihre aktuell aktive Folie sofort, um deren räumliches Layout und Barrierefreiheitsbeschränkungen zu verstehen, was eine völlig reibungslose und reaktionsschnelle Bildschirmausgabe ermöglicht. Das bedeutet, dass Sie hier ähnliche Details über die aktuelle Folie erhalten wie bei der Tabellenlayout-Analyse von Excel.</li>
+<li><strong>PowerPoint: Slide Layout Analyzer (Experimentell) (<code>NVDA+E</code>, dann <code>L</code>):</strong> Analysiert sofort die aktuell aktive Folie, um deren räumliches Layout und Barrierefreiheitsbeschränkungen zu erkennen. Dadurch wird eine vollständig reibungslose und reaktionsschnelle Nutzung mit dem Screenreader ermöglicht. Das bedeutet, dass Sie hier Details zur aktuellen Folie erhalten, ähnlich wie beim Sheet Layout Analyzer in Excel.</li>
 </ul>
-<h4>5. Komplette Dokumenten-Analyse [PPT]</h4>
+<h4>5. Vollständiger Dokumentanalysator [PPT]</h4>
 <ul>
-<li><strong>PowerPoint: Komplette Dokumenten-Analyse (Experimentell) (<code>NVDA+E</code>, dann <code>D</code>):</strong> Ein hochmodernes, im Hintergrund verarbeitetes Barrierefreiheitswerkzeug, das eine gesamte Präsentation abbildet, ohne die Sprachausgabe von NVDA einzufrieren. Es bietet ein tief navigierbares virtuelles Inhaltsverzeichnis, erkennt Abweichungen in der Lesereihenfolge (visuelle Reihenfolge vs. Z-Reihenfolge), kennzeichnet Folien mit zu viel Text („Wall of Text“) und erfasst komplexe Objekte wie SmartArt und Datentabellen.</li>
+<li><strong>PowerPoint: Complete Document Analyzer (Experimentell) (<code>NVDA+E</code>, dann <code>D</code>):</strong> Ein hochentwickeltes, im Hintergrund arbeitendes Barrierefreiheitswerkzeug, das eine vollständige Präsentation strukturell erfasst, ohne die Sprachausgabe von NVDA einzufrieren. Es stellt ein umfassend navigierbares virtuelles Inhaltsverzeichnis bereit, erkennt Abweichungen in der Lesereihenfolge (visuelle Reihenfolge gegenüber Z-Order), kennzeichnet Folien mit "Wall of Text" und erfasst komplexe Objekte wie SmartArt und Datentabellen.</li>
 </ul>
-<h4>6. Verbesserungen der Formbewegung [Anpassung]:</h4>
+<h4>6. Verbesserungen bei der Bewegung und Anpassung von Formen</h4>
 <ul>
-<li><strong>PowerPoint: Audio-Modus für Formbewegung (Experimentell):</strong> Führt räumliche 3D-Audio-Hinweise auf der PowerPoint-Arbeitsfläche ein. Bietet akustische Rückmeldungen, die die Richtung und die Begrenzungslinien eines Objekts anzeigen, während Sie es bewegen, was das räumliche Bewusstsein erheblich verbessert.</li>
+<li><strong>PowerPoint: Shape Movement Audio Mode (Experimentell):</strong> Führt 3D-Raumklangsignale in die PowerPoint-Arbeitsfläche ein. Während Sie ein Objekt verschieben, erhalten Sie akustische Rückmeldungen über dessen Bewegungsrichtung und Begrenzungen. Dadurch wird das räumliche Orientierungsvermögen erheblich verbessert.</li>
 </ul>
-<h3>Word-Erweiterungen:</h3>
-<h4>1. Dokumenten-Analyse (inspiriert und abgeleitet von Pauls „Word Access“-Add-on):</h4>
+<h3>Word-Erweiterungen</h3>
+<h4>1. Dokumentanalysator, inspiriert durch und abgeleitet von Pauls Word Access Add-on</h4>
 <ul>
-<li><strong>Word: Dokumenten-Analyse (<code>NVDA+E</code>, dann <code>D</code>):</strong> Ruft sofort eine strukturelle Übersicht Ihres Word-Dokuments auf. <em>(Ein besonderer Dank geht an Paul: Diese Funktion wurde direkt von seinem brillanten „Word Access“-Add-on inspiriert. Wir sind sehr dankbar für seine bahnbrechende Arbeit in diesem Bereich!)</em></li>
+<li><strong>Word: Document Analyzer (<code>NVDA+E</code>, dann <code>D</code>):</strong> Zeigt sofort eine strukturelle Übersicht Ihres Word-Dokuments an. <em>(Ein besonderer Dank und eine besondere Anerkennung gelten Paul: Diese Funktion wurde direkt von seinem hervorragenden Add-on "Word Access" inspiriert. Wir sind ihm für seine grundlegende Arbeit in diesem Bereich sehr dankbar!)</em></li>
 </ul>
-<h4>2. Formatierungs-Auditor</h4>
+<h4>2. Formatierungsprüfer</h4>
 <ul>
-<li><strong>Word: Formatierungs-Auditor (<code>NVDA+E</code>, dann <code>F</code>):</strong> Scannt Ihr Word-Dokument auf Formatierungsinkonsistenzen, um visuelle Standards zu gewährleisten.</li>
+<li><strong>Word: Formatting Auditor (<code>NVDA+E</code>, dann <code>F</code>):</strong> Durchsucht Ihr Word-Dokument nach Inkonsistenzen bei der Formatierung, um einheitliche visuelle Standards sicherzustellen.</li>
 </ul>
-<h4>3. Fußnoten-Leser:</h4>
+<h4>3. System für Fußnoten, Endnoten und Kommentare</h4>
+<p>Ein einheitliches System zum Lesen, Durchsuchen und Bearbeiten von Word-Anmerkungen sowohl in modernem Microsoft 365 (UIA) als auch in der klassischen Word-Version.</p>
 <ul>
-<li><strong>Word: Automatische Fußnotenansage:</strong> Fußnoten werden nun beim Lesen automatisch im Text angekündigt, abhängig von Ihren benutzerdefinierten BOA-Einstellungen. <em>(Hinweis: Die Unterstützung für Endnoten und Kommentare ist für eine zukünftige Version geplant).</em></li>
+<li><strong>Navigationsmodus für Zeichen und Wörter:</strong> Konfigurieren Sie <strong>Footnotes</strong>, <strong>Endnotes</strong> und <strong>Comments</strong> in den BOA-Einstellungen unabhängig voneinander. Zur Auswahl stehen (<code>Default NVDA behavior</code>, <code>Announce content (speech only)</code> oder <code>Announce content with acoustic earcons (beeps)</code>). Fußnoten werden standardmäßig direkt im Text vorgelesen. Optionale dezente Signaltöne (<strong>600 Hz</strong> beim Öffnen / <strong>400 Hz</strong> beim Schließen) trennen den Inhalt der Anmerkung vom Haupttext. Wenn Sie sich innerhalb einer kommentierten Textpassage bewegen, werden wiederholte Ansagen vermieden.</li>
+<li><strong>Kontinuierliches Lesen und Say-All-Modus:</strong> Fußnoten, Endnoten und Kommentare können während <strong>Say All</strong>, beim zeilenweisen, absatzweisen und abschnittsweisen Lesen optional direkt im Text angesagt werden. Standardmäßig ist die Funktion auf <code>Off</code> eingestellt. Sie können alternativ <code>Speech only</code> oder <code>Speech with acoustic earcons</code> auswählen. Für Fußnoten, Endnoten, aktive Kommentare und das Ignorieren erledigter Kommentare stehen separate Kontrollkästchen zur Verfügung. Rich Notes lesen verschachtelte Listen, Hyperlinks, Tabellen, Bilder, Diagramme, eingebettete Objekte und Gleichungen in der richtigen Reihenfolge flüssig vor.</li>
+<li><strong>Bedarfsgesteuerte Überprüfung und intelligente Navigation (<code>NVDA+E</code>, dann <code>N</code>, <code>Shift+N</code>, <code>C</code>):</strong><ul>
+<li><strong>Einmal drücken:</strong> Liest die Fußnote (<code>N</code>), Endnote (<code>Shift+N</code>) oder den Kommentar (<code>C</code>) an der Cursorposition vor. Bei Kommentaren werden auch der Autor, der Erledigungsstatus, die Anzahl der Antworten und die letzte Antwort angesagt.</li>
+<li><strong>Zweimal drücken (<code>&lt; 0.5 s</code>):</strong><ul>
+<li><strong>Reine Textnotizen:</strong> Öffnet den <strong>Note Editor</strong> mit einer vier Spalten umfassenden Übersicht (<code>Mark / Index</code>, <code>Contents</code>, <code>Page</code>, <code>Preview</code>) oder eine <strong><code>Page X</code>-Ordnerstrukturansicht</strong> (<code>Alt+V</code>). Dadurch können Sie einfachen Text bearbeiten und speichern (<code>Alt+S</code> / <code>Ctrl+S</code>).</li>
+<li><strong>Komplexe Notizen (Rich Note Browser):</strong> Notizen mit Tabellen, Bildern, Diagrammen, Gleichungen, Listen, Links oder Feldern werden in einem navigierbaren <strong>Browse Mode Viewer</strong> geöffnet. Unter NVDA 2026.3 und neueren Versionen steht dieser Viewer zur Verfügung. Bei älteren Versionen wird automatisch auf den Note Editor zurückgegriffen. Anklickbare Links und strukturierte Tabellen bleiben dabei erhalten. Verwenden Sie <strong><code>Alt+W</code></strong> (<em>Edit in Word</em>), <strong><code>Alt+P</code> / <code>Alt+N</code></strong> (<em>Previous / Next Note</em>, wenn mindestens zwei Notizen vorhanden sind), <strong><code>Alt+L</code></strong> (<em>All Notes List</em>), <strong><code>Alt+E</code></strong> (<em>Edit Plain Text</em>, nur für reine Textnotizen), <strong><code>Alt+C</code></strong> (<em>Copy</em>) oder <strong><code>Escape</code></strong> (<em>Close</em>).</li>
+<li><strong>Kommentare:</strong> Öffnet den <strong>Comment Editor &amp; Thread Viewer</strong> mit einer dreispaltigen Liste (<code>Author</code>, <code>Status</code>, <code>Comment Preview</code>) oder eine <strong>Comment &amp; Replies Tree View</strong> (<code>Alt+V</code>). Enthalten sind außerdem ein bearbeitbares Kommentarfeld (<code>Alt+S</code> / <code>Ctrl+S</code>) und ein schreibgeschützter Bereich für Antworten.</li>
 </ul>
-<h3>Infrastruktur &amp; technische Mechanismen</h3>
-<h4>Der Befehls-Präfixmodus</h4>
-<p>Um Konflikte bei Tastenkombinationen mit anderen NVDA-Add-ons zu vermeiden, verwendet BOA einen <strong>Befehls-Präfixmodus</strong>:
-1. Drücken Sie die Aktivierungs-Tastenkombination, um den Befehlsmodus aufzurufen. Sie hören einen hohen Signalton. Standard ist <code>NVDA+E</code> (NVDA plus E).
-2. Drücken Sie eine zweite Taste, um eine bestimmte Funktion auszulösen.
-3. Wenn Sie eine ungültige Taste drücken, hören Sie einen Fehlerton.</p>
-<h4>Anpassungs- &amp; Einstellungsfenster</h4>
-<ul>
-<li>Die Funktionen von BOA sind vollständig modular aufgebaut und können jederzeit aktiviert oder deaktiviert werden. Gehen Sie zu <code>NVDA-Menü -&gt; Einstellungen -&gt; Einstellungen -&gt; BOA Office Enhancements</code>, um einzelne Funktionen ein- oder auszuschalten.</li>
-<li><strong>Intelligente Tastenkombinationen:</strong> Jede einzelne Einstellung verfügt über eine mathematisch eindeutige <code>Alt+Taste</code>-Tastenkombination innerhalb des Fensters. Drücken Sie beispielsweise <code>Alt+E</code>, um sofort zur Excel-Gruppe zu springen, <code>Alt+P</code> für PowerPoint und <code>Alt+W</code> für Word.</li>
-<li>Die Einstellungen werden sicher in einer eigenständigen JSON-Datei (<code>boa_settings.json</code>) gespeichert, sodass Ihre NVDA-Kernkonfiguration niemals beschädigt wird.</li>
-<li>Wenn Microsoft Office in Zukunft einen Barrierefreiheitsfehler offiziell behebt, können Sie die entsprechende Überschreibungsfunktion von BOA sicher deaktivieren, ohne die restliche Funktionalität des Add-ons zu verlieren.</li>
-<li><strong>Anpassung der Tastenbelegung:</strong> Alle Funktionen in allen Office-Anwendungen wurden explizit im nativen NVDA-Dialog für die Tastenbelegung freigegeben, sodass Sie jede Tastenkombination völlig frei anpassen können.</li>
+</li>
 </ul>
-<h4>Sicherheits- &amp; Integrationsgrenzen</h4>
+</li>
+<li><strong>Seiten- und Überlaufberichte sowie Sicherheitsmechanismus:</strong> Zeigt sowohl die Referenzseite des Haupttextes als auch an, ob eine Fußnote auf eine andere Seite überläuft oder wo der Inhalt einer Endnote erscheint. Die Bearbeitung als reiner Text wird bei Rich Notes aus Sicherheitsgründen blockiert. Dadurch wird verhindert, dass eingebettete Tabellen, Bilder, Links oder Gleichungen versehentlich gelöscht werden. Stattdessen werden Sie zur Verwendung von <strong>Edit in Word (<code>Alt+W</code>)</strong> geführt.</li>
+<li><strong>Edit in Word und Rückkehranker (<code>NVDA+E</code>, dann <code>\</code>):</strong> Wenn Sie im Note Browser oder Note Editor <strong>Edit in Word (<code>Alt+W</code>)</strong> auswählen, gelangen Sie direkt zum Fußnoten- beziehungsweise Endnotenbereich von Word. Die betreffende Zeile wird dabei klar vorgelesen. Nach Abschluss der Bearbeitung drücken Sie <strong><code>NVDA+E</code>, dann <code>\</code></strong>, um direkt zu Ihrer exakt gespeicherten Position im Hauptdokument zurückzukehren und die wiederhergestellte Zeile anzuhören.</li>
+<li><strong>Tastenkombinationen für Dialogfelder:</strong> Drücken Sie innerhalb des Note Editors und Comment Editors <strong><code>Alt+V</code></strong>, um zur Presentation View (<code>List view</code> / <code>Tree view</code>) zu wechseln. Mit <strong><code>Ctrl+Tab</code> oder <code>F6</code></strong> wechseln Sie zwischen der Notes-/Comments-Liste beziehungsweise Baumansicht und dem Texteditor. Mit <strong><code>Alt+B</code></strong> öffnen Sie Browse Formatted. Mit <strong><code>Alt+S</code> oder <code>Ctrl+S</code></strong> speichern Sie Ihre Änderungen. Mit <strong><code>Escape</code></strong> brechen Sie den Vorgang ab oder schließen das Dialogfeld.</li>
+<li><strong>Anpassbare Gesten:</strong> Alle bedarfsgesteuerten Skripte können auch direkt im Dialog Eingabegesten von NVDA unter <code>BOA (Better Office Accessibility)</code> zugewiesen werden.</li>
+</ul>
+<h4>4. Document Elements Dissector (<code>NVDA+E</code>, dann <code>E</code>)</h4>
+<p>Eine nicht blockierende Word-Arbeitsumgebung zum Scannen, Erkunden, Navigieren und Ändern von Dokumentelementen, ohne dass NVDA einfriert.</p>
 <ul>
-<li>Zwischenablage-Injektionen überprüfen streng die Prozess-IDs des Vordergrundfensters, um den Abfluss von Daten in andere Anwendungen zu verhindern.</li>
-<li>Einige benutzerdefinierte Tastenkombinationen sind im NVDA-Dialog für die Tastenbelegung unter der Kategorie „Better Office Accessibility“ vollständig freigegeben.</li>
+<li><strong>20 Elementtypen (<code>Alt+E</code>):</strong> Untersuchen Sie <strong>Comments</strong>, <strong>Revisions (Track Changes)</strong>, <strong>Footnotes</strong>, <strong>Endnotes</strong>, <strong>Bookmarks</strong>, <strong>Headings / Titles</strong>, <strong>Tables</strong>, <strong>Hyperlinks</strong>, <strong>Fields</strong>, <strong>Form Fields</strong>, <strong>Content Controls</strong>, <strong>Drawing Shapes (Floating)</strong>, <strong>Inline Shapes (Text Layer)</strong>, <strong>Frames</strong>, <strong>Sections</strong>, <strong>Spelling Errors</strong>, <strong>Grammatical Errors</strong>, <strong>Math Equations</strong>, <strong>Citations &amp; References</strong> und <strong>Captions (Figures &amp; Tables)</strong>.</li>
+<li><strong>5 Suchbereiche (<code>Alt+S</code>) und schrittweises Laden:</strong> Scannen Sie <strong>Selection / Cursor Area</strong> (oder den umgebenden Absatz), <strong>Whole Document</strong>, <strong>Current Page</strong>, <strong>Cursor to End of Document</strong> oder <strong>Start of Document to Cursor</strong>. Große Dokumente werden in reaktionsschnellen Paketen gescannt. Über die Schaltfläche <strong>Load More (<code>Alt+L</code>)</strong> können bei Bedarf weitere Elemente geladen werden.</li>
+<li><strong>Listenansicht und intelligente Baumansicht (<code>Alt+V</code>):</strong> Wechseln Sie sofort zwischen einer einfachen <strong>List view</strong> und einer typbezogenen <strong>Tree view</strong>, ohne Word erneut scannen zu müssen. Dazu gehören verschachtelte Gliederungsebenen H1–H9 für Überschriften, <code>Page X</code>-Ankerordner mit Überlaufkennzeichnungen für Fußnoten und Endnoten, Ordner für aktive und erledigte Kommentare mit erweiterbaren Antworten, der Status Verified beziehungsweise Unresolved für Literaturangaben, Missing Alt Text beziehungsweise Has Alt Text / Text Boxes für Formen, Uniform beziehungsweise Irregular Structure für Tabellen sowie gruppierte Kategorien für Revisions, Hyperlinks, Bookmarks, Captions, Fields, Content Controls und Equations.</li>
+<li><strong>Umfassende Metadatenvorschau (<code>Alt+P</code>):</strong> Lesen Sie auf einen Blick elementbezogene Details. Dazu gehören beispielsweise lineare mathematische Gleichungen und deren Kontext, die Überprüfung von Literaturquellen und der Satzkontext für Zitate, die Überprüfung benachbarter Abbildungen und Tabellen für Beschriftungen, Seiteneinstellungen von Abschnitten (Ränder in cm, Papierformat, Ausrichtung und Umbruchtyp), Status und Hilfetexte von Formularfeldern, Typen und Aktivierungszustände von Inhaltssteuerelementen, Abmessungen von Formen und Rahmen, Rechtschreibvorschläge sowie Hinweise von Microsoft Editor zur Überprüfung von Grammatikfehlern.</li>
+<li><strong>Direkte Aktionen und Tastenkombinationen:</strong><ul>
+<li><strong>Navigation und Lesen:</strong> <strong><code>Enter</code></strong> oder <strong><code>Alt+G</code></strong> (<em>Go To</em>: Zum Element in Word springen oder einen Ordner in der Baumansicht ein- beziehungsweise ausklappen), <strong><code>Ctrl+Tab</code> / <code>F6</code></strong> (zwischen Filtern und Ergebnissen wechseln), <strong><code>Space</code></strong> (vollständigen Text beziehungsweise Ordnerstatus vorlesen), <strong><code>Ctrl+Space</code></strong> (neueste Kommentarantwort ansagen), <strong><code>Alt+C</code></strong> (<em>Copy All</em>-Zusammenfassung), <strong><code>Escape</code></strong> (<em>Close</em>).</li>
+<li><strong>Bearbeitung und Aktionen:</strong> <strong><code>Alt+O</code> / <code>Ctrl+O</code></strong> (<em>Open Link</em>), <strong><code>Alt+N</code> / <code>F2</code></strong> (<em>Rename Bookmark</em>), <strong><code>Alt+A</code></strong> (Rechtschreibkorrektur <em>Apply</em> oder Revision <em>Accept</em>), <strong><code>Alt+J</code></strong> (Revision <em>Reject</em>), <strong><code>Alt+T</code> / <code>Ctrl+T</code></strong> (<em>Edit Alt Text</em> für Formen), <strong><code>Alt+R</code></strong> (<em>Reply</em> auf einen Kommentar), <strong><code>Alt+M</code> / <code>Ctrl+M</code></strong> (<em>Modify Text</em> bei Kommentaren oder einfachen Fußnoten und Endnoten), <strong><code>Alt+U</code> / <code>Ctrl+U</code></strong> (<em>Modify Author</em> bei Kommentaren) und <strong><code>Alt+D</code> / <code>Delete</code></strong> (unterstützte Elemente <em>Delete</em> oder Bestätigung zum Verwerfen von Revisionen).</li>
+</ul>
+</li>
+</ul>
+<h3>Infrastruktur und technische Mechanismen</h3>
+<h4>Command Prefix Mode</h4>
+<p>Um Konflikte zwischen Tastenkombinationen verschiedener NVDA-Plugins zu verhindern, verwendet BOA einen <strong>Command Prefix Mode</strong>:</p>
+<ol>
+<li>Drücken Sie die Aktivierungstaste, um den Befehlsmodus aufzurufen. Sie hören einen hohen Signalton. Die Standardeinstellung ist NVDA+E.</li>
+<li>Drücken Sie eine zweite Taste, um eine bestimmte Funktion auszuführen.</li>
+<li>Wenn Sie eine ungültige Taste drücken, hören Sie einen Fehlerton.</li>
+</ol>
+<h4>Anpassung und Einstellungsbereich</h4>
+<ul>
+<li>Die Funktionen von BOA sind vollständig modular aufgebaut und können jederzeit aktiviert oder deaktiviert werden. Navigieren Sie zu <code>NVDA Menu -&gt; Preferences -&gt; Settings -&gt; BOA Office Enhancements</code>, um einzelne Funktionen ein- oder auszuschalten.</li>
+<li><strong>Intelligente Zugriffstasten:</strong> Jede einzelne Einstellung verfügt innerhalb des Bedienfelds über eine mathematisch eindeutige <code>Alt+Key</code>-Zugriffstastenkombination. Drücken Sie beispielsweise <code>Alt+E</code>, um sofort zur Excel-Gruppe zu springen, <code>Alt+P</code> für PowerPoint und <code>Alt+W</code> für Word.</li>
+<li>Die Einstellungen werden sicher in einer eigenständigen JSON-Datei (<code>boa_settings.json</code>) gespeichert. Dadurch wird sichergestellt, dass Ihre zentrale NVDA-Konfiguration niemals beschädigt wird.</li>
+<li>Falls Microsoft Office in Zukunft einen Barrierefreiheitsfehler offiziell behebt, können Sie den entsprechenden Override-Hook von BOA sicher deaktivieren, ohne die übrigen Funktionen des Add-ons zu verlieren.</li>
+<li><strong>Anpassung der Eingabegesten:</strong> Alle Funktionen sämtlicher Office-Anwendungen wurden ausdrücklich im nativen Dialog Eingabegesten von NVDA verfügbar gemacht. Dadurch können Sie jede Tastenkombination vollständig nach Ihren Wünschen anpassen.</li>
+</ul>
+<h4>Sicherheits- und Integrationsgrenzen</h4>
+<ul>
+<li>Clipboard-Injektionen überprüfen streng die Prozess-IDs des Fensters im Vordergrund, um zu verhindern, dass Daten in andere Anwendungen gelangen.</li>
+<li>Benutzerdefinierte Tastenkombinationen für Excel, Word und PowerPoint werden im Dialog Eingabegesten von NVDA unter der Kategorie <code>"BOA (Better Office Accessibility)"</code> angezeigt.</li>
 </ul>
 <hr />
-<h2>📋 Anforderungen</h2>
+<h2>📋 Systemanforderungen</h2>
 <ul>
-<li><strong>NVDA:</strong> Version 2026.1.0 oder höher.</li>
-<li><strong>Anwendungen:</strong> Microsoft Excel &amp; Microsoft PowerPoint.</li>
+<li><strong>NVDA:</strong> Version 2026.1.0 oder höher (getestet bis Version 2026.3.1).</li>
+<li><strong>Anwendungen:</strong> Microsoft Excel, Microsoft Word und Microsoft PowerPoint.</li>
 </ul>
 <hr />
 <h2>💾 Installation</h2>
 <ol>
-<li>Laden Sie die neueste <code>.nvda-addon</code>-Installationsdatei herunter oder suchen Sie diese im nativen NVDA-Add-on-Store.</li>
-<li>Wenn Sie aus einer Datei installieren, öffnen Sie die Datei oder verwenden Sie den <code>NVDA Add-on-Store -&gt; Aus externer Datei installieren</code>.</li>
+<li>Laden Sie die neueste <code>.nvda-addon</code>-Release-Datei herunter oder suchen Sie sie im nativen NVDA Add-on Store.</li>
+<li>Wenn Sie die Installation über eine Datei durchführen, öffnen Sie die Datei oder verwenden Sie <code>NVDA's Add-on Store -&gt; Install from external file</code>.</li>
 <li>Starten Sie NVDA neu.</li>
 </ol>
 <hr />
 <h2>🛠️ Änderungsprotokoll</h2>
-<h3>Version 2.0.1</h3>
-<h4>UX/UI-Verbesserungen</h4>
+<h3>Version 3.0.0</h3>
+<h4>Neue Funktionen</h4>
 <ul>
-<li><strong>Einstellungen mit Registerkarten:</strong> Das BOA-Einstellungsfenster wurde mithilfe von <code>wx.Notebook</code> in barrierefreie Registerkarten (&amp;Excel, &amp;Word und &amp;PowerPoint) unterteilt, was die Navigation mit Bildschirmlesern erheblich verbessert und lange Bildlauflisten überflüssig macht. Sie können schnell mit <code>Alt+E</code>, <code>Alt+W</code>, <code>Alt+P</code> oder den Standard-Tastenkombinationen <code>Strg+BildAb</code>/<code>Strg+BildAuf</code> zwischen den Registerkarten wechseln.</li>
-<li><strong>NVDA 2026.2-Kompatibilität:</strong> Getestet und zertifiziert für NVDA 2026.2.</li>
+<li><strong>Word: Document Elements Dissector (<code>NVDA+E</code>, dann <code>E</code>):</strong> Eine schnelle und reaktionsfähige Arbeitsumgebung zum Scannen, Durchsuchen und Bearbeiten von <strong>20 Arten von Word-Dokumentelementen</strong>. Dazu gehören Comments, Tracked Revisions, Footnotes, Endnotes, Bookmarks, Headings, Tables, Hyperlinks, Fields, Form Fields, Content Controls, Floating &amp; Inline Shapes, Frames, Sections, Spelling Errors, Grammatical Errors, Math Equations, Citations &amp; References und Captions. Enthalten sind 5 Suchbereiche, das Laden in Paketen (<strong>Load More</strong>, <code>Alt+L</code>), umfangreiche Vorschauen und direkte Aktionen. Dazu gehören das Springen zu Elementen, das Öffnen von Links, das Umbenennen von Lesezeichen, das Anwenden von Rechtschreibkorrekturen, das Bearbeiten von Alt-Text, das Beantworten und Bearbeiten von Kommentaren sowie das Annehmen und Ablehnen von Revisionen.</li>
+<li><strong>Word: Footnotes, Endnotes &amp; Comments Engine (<code>NVDA+E</code>, dann <code>N</code>, <code>Shift+N</code>, <code>C</code>, <code>\</code>):</strong><ul>
+<li><strong>Getrennte Steuerung für zeichenweise und kontinuierliche Wiedergabe:</strong> Wählen Sie aus, ob Fußnoten, Endnoten und Kommentare während der Zeichen- beziehungsweise Wortnavigation, während Say All / Zeilen- / Absatzlesen oder in beiden Situationen vorgelesen werden sollen. Optional stehen dezente Rahmentöne zur Verfügung (<strong>600 Hz</strong> beim Start / <strong>400 Hz</strong> am Ende). Außerdem können erledigte Kommentare ignoriert werden.</li>
+<li><strong>Bedarfsgesteuertes Lesen und intelligente Viewer:</strong> Drücken Sie einmal <code>N</code> (Fußnote), <code>Shift+N</code> (Endnote) oder <code>C</code> (Kommentar), um die vollständigen Details an der Cursorposition anzuhören. Durch zweimaliges Drücken können Sie einfache Notizen bearbeiten, Kommentar-Threads verwalten oder umfangreiche Notizen mit Tabellen, Bildern, Gleichungen, Listen und Links in einem barrierefreien <strong>Browse Mode</strong>-Viewer unter NVDA 2026.3 und neueren Versionen durchsuchen.</li>
+<li><strong>Seitenüberlauf und sichere Bearbeitung:</strong> Zeigt an, wo sich Fußnoten und Endnoten befinden oder ob sie sich über mehrere Seiten erstrecken. Schützt komplexe Notizen vor versehentlichem Überschreiben als reiner Text. Außerdem können Sie direkt zu Word wechseln (<strong>Edit in Word</strong>, <code>Alt+W</code>) und mit <code>NVDA+E</code>, dann <code>\</code>, exakt zu Ihrer vorherigen Leseposition zurückkehren.</li>
+<li><strong>Anpassbare Gesten:</strong> Alle Befehle können im Dialog Eingabegesten von NVDA unter <code>BOA (Better Office Accessibility)</code> mit benutzerdefinierten Tastenkombinationen versehen werden.</li>
+</ul>
+</li>
+<li><strong>Darstellungen als Listenansicht und Baumansicht (<code>Alt+V</code>):</strong> Eine gespeicherte Umschaltfunktion zwischen <strong>List view / Tree view</strong> wurde für den Elements Dissector, den Note Editor (<code>Page X</code>-Ordner) und den Comment Editor (Kommentar-Antwort-Threads) hinzugefügt. Sie ermöglicht den Wechsel zwischen Bereichen mit <code>Ctrl+Tab</code> / <code>F6</code>, ohne dass der Fokus beim Aktualisieren der Ansichten springt.</li>
+</ul>
+<h4>Verbesserungen der Benutzeroberfläche und Kompatibilität</h4>
+<ul>
+<li><strong>Erweiterter Word-Einstellungsbereich:</strong> Das bisherige einzelne Dropdown-Menü für Fußnoten wurde durch separate Einstellungen für Elements Dissector, zeichen- und wortweise Navigation nach Typ, kontinuierliches Lesen mit Say All, Kommentarfilterung und bedarfsgesteuerte Hotkeys ersetzt. Ihre bisherigen BOA-Einstellungen bleiben dabei automatisch erhalten.</li>
+<li><strong>Verbesserte Zuverlässigkeit von Word 365 und Classic Word:</strong> Der Zugriff auf Word-Dokumente im <strong>Document Analyzer</strong> und beim Lesen von Anmerkungen wurde verbessert. Dadurch funktionieren die Funktionen sowohl in modernem Microsoft 365 als auch in Classic Word zuverlässig.</li>
+<li><strong>Unterstützung für NVDA 2026.3.1:</strong> Die Kompatibilität mit NVDA 2026.3.1 wurde getestet und aktualisiert.</li>
+</ul>
+<h3>Version 2.0.1</h3>
+<h4>Verbesserungen der Benutzeroberfläche</h4>
+<ul>
+<li><strong>Registerkarten im Einstellungsdialog: [inspiriert von Vision Assistant Pro]</strong> Der BOA-Einstellungsbereich wurde mithilfe von <code>wx.Notebook</code> in barrierefreie Registerkarten (&amp;Excel, &amp;Word und &amp;PowerPoint) umstrukturiert. Dadurch wurde die Navigation mit dem Screenreader erheblich verbessert und lange scrollbare Listen wurden vermieden.</li>
+<li><strong>Kompatibilität mit NVDA 2026.2:</strong> Die Kompatibilität mit NVDA 2026.2 wurde getestet und sichergestellt.</li>
 </ul>
 <h3>Version 2.0.0</h3>
 <h4>Neue Funktionen</h4>
 <ul>
-<li><strong>PowerPoint: Komplette Dokumenten-Analyse (Experimentell) (<code>NVDA+E</code>, dann <code>D</code>):</strong> Ein hochmodernes, im Hintergrund verarbeitetes Barrierefreiheitswerkzeug, das eine gesamte Präsentation abbildet, ohne die Sprachausgabe von NVDA einzufrieren. Es bietet ein tief navigierbares virtuelles Inhaltsverzeichnis, erkennt Abweichungen in der Lesereihenfolge (visuelle Reihenfolge vs. Z-Reihenfolge), kennzeichnet Folien mit zu viel Text („Wall of Text“) und erfasst komplexe Objekte wie SmartArt und Datentabellen.</li>
-<li><strong>PowerPoint: Folienlayout-Analyse (Experimentell) (<code>NVDA+E</code>, dann <code>L</code>):</strong> Scannt Ihre aktuell aktive Folie sofort, um deren räumliches Layout und Barrierefreiheitsbeschränkungen zu verstehen, was eine völlig reibungslose und reaktionsschnelle Bildschirmausgabe ermöglicht. Das bedeutet, dass Sie hier ähnliche Details über die aktuelle Folie erhalten wie bei der Tabellenlayout-Analyse von Excel.</li>
-<li><strong>PowerPoint: Sammel-Folienorganisator (Experimentell) (<code>NVDA+E</code>, dann <code>X</code>):</strong> Ähnlich wie bei der Excel-Funktion können Sie jetzt mehrere PowerPoint-Folien gleichzeitig über einen vollständig barrierefreien Dialog neu anordnen, verschieben und organisieren.</li>
-<li><strong>PowerPoint: Audio-Modus für Formbewegung (Experimentell):</strong> Führt räumliche 3D-Audio-Hinweise auf der PowerPoint-Arbeitsfläche ein. Bietet akustische Rückmeldungen, die die Richtung und die Begrenzungslinien eines Objekts anzeigen, während Sie es bewegen, was das räumliche Bewusstsein erheblich verbessert. Wie bereits erwähnt, handelt es sich hierbei um eine experimentelle Funktion. Wir freuen uns auf Rückmeldungen, um sie zu verbessern.</li>
-<li><strong>Word: Formatierungs-Auditor (<code>NVDA+E</code>, dann <code>F</code>):</strong> Scannt Ihr Word-Dokument auf Formatierungsinkonsistenzen, um visuelle Standards zu gewährleisten.</li>
-<li><strong>Word: Dokumenten-Analyse (<code>NVDA+E</code>, dann <code>D</code>):</strong> Ruft sofort eine strukturelle Übersicht Ihres Word-Dokuments auf. <em>(Ein besonderer Dank geht an Paul: Diese Funktion wurde direkt von seinem brillanten „Word Access“-Add-on inspiriert. Wir sind sehr dankbar für seine bahnbrechende Arbeit in diesem Bereich!)</em></li>
-<li><strong>Word: Automatische Fußnotenansage:</strong> Fußnoten werden nun beim Lesen automatisch im Text angekündigt, abhängig von Ihren benutzerdefinierten BOA-Einstellungen. <em>(Hinweis: Die Unterstützung für Endnoten und Kommentare ist für eine zukünftige Version geplant).</em></li>
-<li><strong>Excel: Der Power-Editor (Barrierefreier Formeleditor):</strong> Ein absoluter Meilenstein für das Ändern gewaltiger Formeln.</li>
-<li><strong>Einmaliges Drücken von <code>NVDA+E</code>, dann <code>F2</code>:</strong> Kündigt sofort die rohe Formelzeichenkette der aktiven Zelle an (oder kündigt „Keine Formel“ an).</li>
-<li><strong>Zweimaliges Drücken von <code>NVDA+E</code>, dann <code>F2</code>:</strong> Öffnet einen vollständig barrierefreien, mehrzeiligen Editor, um riesige, verschachtelte Formeln sicher zu bearbeiten. Ein natives <code>Enter</code> fügt Zeilenumbrüche für ein einfaches Lesen ein, und <code>Ctrl+Enter</code> speichert die Formel zurück in Excel.</li>
-<li><em>Sicherheitsprüfungen:</em> Fängt Syntaxfehler sicher ab, bevor sie Ihr Tabellenblatt beschädigen, und erkennt Fehler nach der Berechnung (wie <code>#NAME?</code> oder <code>#DIV/0!</code>), um Sie sofort zu warnen, wenn eine Formel fehlerhaft ist.</li>
-<li><strong>Excel: Formelüberwachung &amp; Auswertung:</strong> Eigene Tastenkombinationen hinzugefügt (<code>NVDA+E</code>, dann <code>Shift+P</code> und <code>NVDA+E</code>, dann <code>Shift+D</code>), um Spur zum Vorgänger und Spur zum Nachfolger zuverlässig zu verfolgen. Darüber hinaus ist der native Excel-Dialog „Formelauswertung“ nun vollständig barrierefrei; NVDA liest die ausgewerteten Ergebnisse automatisch vor, während Sie die Berechnung schrittweise durchgehen!</li>
-<li><strong>Excel: Upgrades für die Zellüberwachung Pro:</strong> </li>
-<li><strong>Platz-Manager-Dialog (<code>NVDA+E</code>, dann <code>Alt+M</code>):</strong> Öffnet einen Dialog, in dem alle aktiv überwachten Zellen aufgelistet sind. Drücken Sie <code>Enter</code>, um sofort zu einer Zelle zu springen.</li>
-<li><strong>Zurückspringen (<code>NVDA+E</code>, dann <code>\</code>):</strong> Teleportiert Sie sofort zurück zu Ihrer vorherigen Arbeitszelle, nachdem Sie einen Platz überprüft haben.</li>
-<li><strong>Direkter Platzsprung (<code>Alt</code> + <code>Slot-Nummer</code>):</strong> Umgeht das Präfix vollständig und springt sofort zu einem zugewiesenen Zellplatz.</li>
-<li><strong>Anpassung der Tastenbelegung:</strong> Alle Funktionen in allen Office-Anwendungen wurden explizit im nativen NVDA-Dialog für die Tastenbelegung freigegeben, sodass Sie jede Tastenkombination völlig frei anpassen können.</li>
+<li><strong>PowerPoint: Complete Document Analyzer (Experimentell) (<code>NVDA+E</code>, dann <code>D</code>):</strong> Ein hochentwickeltes, im Hintergrund arbeitendes Barrierefreiheitswerkzeug, das eine vollständige Präsentation strukturell erfasst, ohne die Sprachausgabe von NVDA einzufrieren. Es stellt ein umfassend navigierbares virtuelles Inhaltsverzeichnis bereit, erkennt Abweichungen in der Lesereihenfolge (visuelle Reihenfolge gegenüber Z-Order), kennzeichnet Folien mit "Wall of Text" und erfasst komplexe Objekte wie SmartArt und Datentabellen.</li>
+<li><strong>PowerPoint: Slide Layout Analyzer (Experimentell) (<code>NVDA+E</code>, dann <code>L</code>):</strong> Analysiert sofort die aktuell aktive Folie, um deren räumliches Layout und Barrierefreiheitsbeschränkungen zu erkennen. Dadurch wird eine vollständig reibungslose und reaktionsschnelle Nutzung mit dem Screenreader ermöglicht. Das bedeutet, dass Sie hier Details zur aktuellen Folie erhalten, ähnlich wie beim Sheet Layout Analyzer in Excel.</li>
+<li><strong>PowerPoint: Bulk Slide Organizer (Experimentell) (<code>NVDA+E</code>, dann <code>X</code>):</strong> Ähnlich wie bei der entsprechenden Excel-Funktion können Sie jetzt mithilfe eines vollständig barrierefreien Dialogfelds mehrere PowerPoint-Folien gleichzeitig neu anordnen, verschieben und sortieren.</li>
+<li><strong>PowerPoint: Shape Movement Audio Mode (Experimentell):</strong> Führt 3D-Raumklangsignale in die PowerPoint-Arbeitsfläche ein. Während Sie ein Objekt verschieben, erhalten Sie akustische Rückmeldungen über dessen Bewegungsrichtung und Begrenzungen. Dadurch wird das räumliche Orientierungsvermögen erheblich verbessert. Wie bereits erwähnt, handelt es sich um eine experimentelle Funktion. Es werden Rückmeldungen erwartet, um sie weiter zu verbessern.</li>
+<li><strong>Word: Formatting Auditor (<code>NVDA+E</code>, dann <code>F</code>):</strong> Durchsucht Ihr Word-Dokument nach Inkonsistenzen bei der Formatierung, um einheitliche visuelle Standards sicherzustellen.</li>
+<li><strong>Word: Document Analyzer (<code>NVDA+E</code>, dann <code>D</code>):</strong> Zeigt sofort eine strukturelle Übersicht Ihres Word-Dokuments an. <em>(Ein besonderer Dank und eine besondere Anerkennung gelten Paul: Diese Funktion wurde direkt von seinem hervorragenden Add-on "Word Access" inspiriert. Wir sind ihm für seine grundlegende Arbeit in diesem Bereich sehr dankbar!)</em></li>
+<li><strong>Word: Automatische Fußnotenansage:</strong> Fußnoten werden beim Lesen jetzt automatisch direkt im Text angesagt. Das Verhalten richtet sich nach Ihren benutzerdefinierten BOA-Einstellungen. <em>(Hinweis: Die Unterstützung für Endnoten und Kommentare ist für eine zukünftige Version geplant.)</em></li>
+<li><strong>Excel: Power Editor (Barrierefreier Formeleditor):</strong> Eine grundlegende Verbesserung für die Bearbeitung sehr umfangreicher Formeln.<ul>
+<li><strong>Einmal drücken: <code>NVDA+E</code>, dann <code>F2</code>:</strong> Gibt sofort die unveränderte Formelzeichenfolge der aktiven Zelle bekannt. Wenn keine Formel vorhanden ist, wird "No formula" ausgegeben.</li>
+<li><strong>Zweimal drücken: <code>NVDA+E</code>, dann <code>F2</code>:</strong> Öffnet einen vollständig barrierefreien mehrzeiligen Editor, mit dem sehr umfangreiche und verschachtelte Formeln sicher bearbeitet werden können. Die native Taste <code>Enter</code> fügt Zeilenumbrüche ein, damit die Formel leichter gelesen werden kann. Mit <code>Ctrl+Enter</code> wird die Formel wieder in Excel gespeichert.</li>
+<li><em>Sicherheitsprüfungen:</em> Erkennt Syntaxfehler sicher, bevor diese Ihr Arbeitsblatt beschädigen können. Außerdem werden Fehler nach der Berechnung erkannt, beispielsweise <code>#NAME?</code> oder <code>#DIV/0!</code>. Wenn eine Formel fehlerhaft ist, werden Sie sofort gewarnt.</li>
 </ul>
-<h4>UX/UI-Verbesserungen</h4>
+</li>
+<li><strong>Excel: Formula Auditing &amp; Evaluation:</strong> Es wurden benutzerdefinierte Tastenkombinationen hinzugefügt (<code>NVDA+E</code>, dann <code>Shift+P</code> und <code>NVDA+E</code>, dann <code>Shift+D</code>), um Vorläufer und Nachfolger zuverlässig nachzuverfolgen. Darüber hinaus ist das native Dialogfeld "Evaluate Formula" von Excel jetzt vollständig barrierefrei. NVDA liest die ausgewerteten Ergebnisse automatisch vor, während Sie die einzelnen Berechnungsschritte durchgehen.</li>
+<li><strong>Excel: Verbesserungen von Cell Monitor Pro:</strong><ul>
+<li><strong>Slot Manager Dialog (<code>NVDA+E</code>, dann <code>Alt+M</code>):</strong> Öffnet ein Dialogfeld mit einer Liste aller aktuell überwachten Zellen. Drücken Sie <code>Enter</code>, um sofort zu einer Zelle zu springen.</li>
+<li><strong>Warp Back (<code>NVDA+E</code>, dann <code>\</code>):</strong> Bringt Sie nach der Überprüfung eines Speicherplatzes sofort zu Ihrer vorherigen Arbeitszelle zurück.</li>
+<li><strong>Direct Slot Jump (<code>Alt</code> + <code>Slot Number</code>):</strong> Umgeht den Prefix vollständig und springt sofort zu einem zugewiesenen Zellenspeicherplatz.</li>
+</ul>
+</li>
+<li><strong>Anpassung der Eingabegesten:</strong> Alle Funktionen sämtlicher Office-Anwendungen wurden ausdrücklich im nativen Dialog Eingabegesten von NVDA verfügbar gemacht. Dadurch können Sie jede Tastenkombination vollständig nach Ihren Wünschen anpassen.</li>
+</ul>
+<h4>Verbesserungen der Benutzeroberfläche</h4>
 <ul>
-<li><strong>Einheitliche navigierbare Berichte:</strong> Wir haben ein einheitliches HTML-Berichtssystem für das gesamte Add-on eingeführt. Funktionen wie die Excel-Ansage der bedingten Formatierung, die Layout-Analysatoren und Dokumenten-Analysatoren geben nicht mehr nur riesige Textblöcke über die Sprachausgabe aus; ihre Ergebnisse öffnen sich nun in einem nativen, navigierbaren HTML-Fenster, sodass Sie die Daten in Ihrem eigenen Tempo überprüfen können.</li>
-<li><strong>Excel: Verbesserte Nachfolger-/Vorgänger-Verfolgung:</strong> Die Sprachausgabe für die nativen Excel-Tastenkombinationen zur Formelüberwachung (<code>Ctrl+[</code> für direkte Vorgänger und <code>Ctrl+]</code> für direkte Nachfolger) wurde erheblich verbessert. NVDA kündigt nun explizit an, welche Zellen genau ausgewählt wurden.</li>
-<li><strong>Excel: Unterstützung für verbundene Zellen:</strong> Verbundene Zellen werden nun korrekt erkannt und vom lückenüberspringenden Zell-Tracker explizit angesagt.</li>
+<li><strong>Einheitliche durchsuchbare Berichte:</strong> Im gesamten Add-on wurde ein einheitliches HTML-Berichtssystem eingeführt. Funktionen wie der Excel Conditional Formatting Announcer, die Layout-Analysatoren und die Dokumentanalysatoren geben nicht mehr nur große Textblöcke aus. Ihre Ergebnisse werden jetzt in einem nativen, navigierbaren HTML-Fenster geöffnet. Dadurch können Sie die Daten in Ihrem eigenen Tempo überprüfen.</li>
+<li><strong>Excel: Verbesserte Überwachung von Nachfolgern und Vorläufern:</strong> Die Sprachausgabe der nativen Formelverfolgungs-Tastenkombinationen von Excel wurde erheblich verbessert (<code>Ctrl+[</code> für direkte Vorläufer und <code>Ctrl+]</code> für direkte Nachfolger). NVDA gibt jetzt ausdrücklich bekannt, welche Zellen genau ausgewählt wurden.</li>
+<li><strong>Excel: Unterstützung für verbundene Zellen:</strong> Verbundene Zellen werden jetzt vom Zellen-Tracker zum Überspringen von Lücken korrekt erkannt und ausdrücklich angesagt.</li>
 </ul>
 <h4>Fehlerbehebungen</h4>
 <ul>
-<li><strong>Word: Doppeltes Vorlesen von Listeneinträgen:</strong> Es wurde ein temporärer Patch implementiert, um den Fehler zu beheben, bei dem NVDA in bestimmten Word-Ansichten Listenelemente von Absätzen doppelt vorliest.</li>
-<li><strong>Excel: Lokalisierungsfehler der Zellüberwachung:</strong> Grundlegende Verfolgungsfehler behoben, die durch die jüngsten Übersetzungs-Lokalisierungsupdates verursacht wurden.</li>
+<li><strong>Word: Doppelte Ansage von Listenelementen:</strong> Ein temporärer Patch wurde implementiert, um den Fehler zu beheben, durch den NVDA Listenelemente in Absätzen in bestimmten Word-Ansichten doppelt vorliest.</li>
+<li><strong>Excel: Lokalisierungsfehler bei Cell Monitor:</strong> Zugrunde liegende Tracking-Fehler, die durch die jüngsten Lokalisierungsaktualisierungen der Übersetzungen verursacht wurden, wurden behoben.</li>
 </ul>
-<h3>Was ist neu in v1.6.1</h3>
+<h3>Neuigkeiten in v1.6.1</h3>
 <ul>
-<li><strong>Tiefe Dateilokalisierung</strong>: Fehlende Zeichenkettenübersetzungen tief in den Excel-Erweiterungsmodulen (wie der Tabellenlayout-Analyse und dem schnellen Blatt-Verschieber) wurden behoben, um eine 100%ige Lokalisierungsabdeckung zu gewährleisten.</li>
-<li><strong>Erweiterte Übersetzungsunterstützung</strong>: 7 neue Sprachen zum System hinzugefügt (Türkisch, Polnisch, Koreanisch, Ukrainisch, Tschechisch, Urdu und Punjabi). 
-  <em>(Hinweis: Diese Übersetzungen wurden von einer KI erstellt, daher können einige kleinere Übersetzungsfehler oder Ungenauigkeiten vorliegen).</em></li>
+<li><strong>Umfassende Dateilokalisierung:</strong> Fehlende Zeichenfolgenübersetzungen innerhalb der Excel-Erweiterungsmodule wurden korrigiert. Dazu gehören beispielsweise Sheet Layout Analyzer und Quick Sheet Mover. Dadurch soll eine vollständige Lokalisierungsabdeckung von 100 % erreicht werden.</li>
+<li><strong>Erweiterte Übersetzungsunterstützung:</strong> Dem System wurden 7 neue Sprachen hinzugefügt: Türkisch, Polnisch, Koreanisch, Ukrainisch, Tschechisch, Urdu und Punjabi.
+  <em>(Hinweis: Diese Übersetzungen wurden mithilfe von KI erstellt. Daher können kleinere Übersetzungsfehler oder Ungenauigkeiten vorhanden sein.)</em></li>
 </ul>
 <h3>v1.6.0</h3>
 <ul>
-<li><strong>Umfassende Übersetzungsunterstützung</strong>: Das Add-on ist jetzt vollständig lokalisiert und unterstützt 17 globale Sprachen. 
-  <em>(Hinweis: Diese Übersetzungen wurden von einer KI erstellt, daher können einige kleinere Übersetzungsfehler oder Ungenauigkeiten vorliegen).</em></li>
-<li><strong>Strikte Code-Governance</strong>: GPL-2.0-Urheberrechtshinweise im gesamten Quellcode angewendet."""),</li>
+<li><strong>Umfassende Übersetzungsunterstützung:</strong> Das Add-on ist jetzt vollständig lokalisiert und unterstützt 17 Sprachen weltweit.
+  <em>(Hinweis: Diese Übersetzungen wurden mithilfe von KI erstellt. Daher können kleinere Übersetzungsfehler oder Ungenauigkeiten vorhanden sein.)</em></li>
+<li><strong>Strenge Codeverwaltung:</strong> GPL-2.0-Urheberrechtshinweise wurden auf die gesamte Codebasis angewendet.</li>
 </ul>
 <h3>Version 1.5.0</h3>
 <h4>Neue Funktionen</h4>
-<h5>Datenende-Radar</h5>
-<p>Beim Navigieren in großen Tabellenkalkulationen kann es schwierig sein zu sagen, ob eine leere Zelle bedeutet, dass Sie das Ende einer Liste erreicht haben, oder ob es sich lediglich um eine Lücke in den Daten handelt. Das <strong>Datenende-Radar</strong> fungiert als intelligente Umfeldprüfung, um zu verhindern, dass Sie blind mit den Pfeiltasten durch leere Bereiche navigieren.
-Wann immer Sie in eine leere Zelle navigieren, scannt BOA sofort die verbleibenden Zellen in Ihrer Bewegungsrichtung. Wenn absolut keine Daten mehr vorhanden sind, wird proaktiv Folgendes angesagt:
-* <em>"Keine weiteren Daten unten"</em>
-* <em>"Keine weiteren Daten oben"</em>
-* <em>"Keine weiteren Daten rechts"</em>
-* <em>"Keine weiteren Daten links"</em>
-<strong>Konfigurationsoptionen:</strong>
-Sie können diese Funktion unter <code>NVDA-Einstellungen -&gt; Einstellungen -&gt; BOA Office Enhancements</code> konfigurieren. Da Tabellenblätter versteckte Komplexitäten enthalten können (wie unsichtbare Formeln oder ausgeblendete Zeilen), bietet das Radar drei Betriebsmodi:
-1. <strong>Aus</strong>: Deaktiviert das Radar vollständig.
-2. <strong>Strikte Speicherprüfung (CountA) [Standard]</strong>: Der sicherste und schnellste Ansatz. Er prüft den Rohspeicher des Arbeitsblatts. Wenn er <em>irgendetwas</em> unter Ihnen erkennt (einschließlich ausgeblendeter Zeilen, Text, Zahlen oder unsichtbarer Formeln), bleibt er völlig stumm, um Fehlalarme zu vermeiden. Er kündigt „Keine Daten mehr“ nur dann an, wenn der Rest des Blattes mathematisch zu 100 % leer ist.
-3. <strong>Nur sichtbare Daten (Math Engine)</strong>: Eine hochentwickelte Engine, die für komplexe Blätter konzipiert wurde. Sie filtert ausgeblendete Zeilen und unsichtbare Formeln (z. B. <code>=""</code>) intelligent heraus. Sie bleibt nur dann stumm, wenn sich tatsächlich sichtbare Zahlen oder Texte auf Ihrem Weg befinden.</p>
+<h5>End of Data Radar</h5>
+<p>Bei der Navigation durch große Tabellen kann es schwierig sein zu erkennen, ob eine leere Zelle bedeutet, dass Sie das Ende einer Liste erreicht haben oder ob sich lediglich eine Lücke innerhalb der Daten befindet. <strong>End of Data Radar</strong> fungiert als intelligente Grenzprüfung. Dadurch müssen Sie nicht mehr blind mit den Pfeiltasten durch leere Bereiche navigieren.</p>
+<p>Sobald Sie zu einer leeren Zelle navigieren, scannt BOA sofort die verbleibenden Zellen in Ihrer Bewegungsrichtung. Wenn absolut keine weiteren Daten vorhanden sind, gibt die Funktion proaktiv eine entsprechende Meldung aus:</p>
+<ul>
+<li><em>"No more data below"</em></li>
+<li><em>"No more data above"</em></li>
+<li><em>"No more data to the right"</em></li>
+<li><em>"No more data to the left"</em></li>
+</ul>
+<p><strong>Konfigurationsoptionen:</strong></p>
+<p>Sie können diese Funktion über <code>NVDA Preferences -&gt; Settings -&gt; BOA Office Enhancements</code> konfigurieren. Da Tabellen komplexe, ausgeblendete Strukturen enthalten können, beispielsweise unsichtbare Formeln oder reduzierte Zeilen, bietet der Radar drei Betriebsmodi:</p>
+<ol>
+<li><strong>Off:</strong> Deaktiviert den Radar vollständig.</li>
+<li><strong>Strict Memory Check (CountA) [Standard]:</strong> Die sicherste und schnellste Methode. Sie überprüft den Rohspeicher der Tabelle. Wenn sich unterhalb Ihrer Position irgendetwas befindet, einschließlich ausgeblendeter Zeilen, Text, Zahlen oder unsichtbarer Formeln, bleibt die Funktion vollständig stumm, um Fehlalarme zu vermeiden. Die Meldung "No more data" wird nur ausgegeben, wenn der verbleibende Bereich des Arbeitsblatts mathematisch zu 100 % leer ist.</li>
+<li><strong>Visible Data Only (Math Engine):</strong> Eine hochentwickelte Engine für komplexe Tabellen. Sie filtert intelligent ausgeblendete Zeilen und unsichtbare Formeln heraus, beispielsweise <code>=""</code>. Die Funktion bleibt nur dann stumm, wenn sich tatsächlich sichtbare Zahlen oder Texte in Ihrem weiteren Navigationsweg befinden.</li>
+</ol>
 <h3>Version 1.4 - 2026-06-12</h3>
 <h4>Neue Funktionen</h4>
 <ul>
-<li><strong>Zellüberwachung:</strong> Verwenden Sie Befehlspfade, um bestimmte Zellen Speicherplätzen zuzuweisen. Sie können jederzeit dorthin zurückspringen und sie über den zugewiesenen numerischen Platz auslesen.</li>
-<li><strong>Kontinuierliche Überwachung:</strong> Zugewiesene Zellen werden im Hintergrund automatisch überwacht. Wenn Excel eine Neuberechnung oder Zellbearbeitung auslöst, kündigt BOA sofort den neuen Wert an. Manuell umschalten oder alle über Befehlsplätze löschen.</li>
+<li><strong>Cell Monitor:</strong> Verwenden Sie die Befehlspfade, um bestimmte Zellen Speicherplätzen zuzuweisen. Mithilfe des zugewiesenen numerischen Speicherplatzes können Sie jederzeit zu diesen Zellen zurückspringen und ihre Werte vorlesen lassen.</li>
+<li><strong>Continuous Monitoring:</strong> Den Speicherplätzen zugewiesene Zellen werden automatisch im Hintergrund überwacht. Wenn Excel eine Neuberechnung oder eine Zellbearbeitung ausführt, gibt BOA den neuen Wert sofort bekannt. Sie können die Überwachung manuell umschalten oder alle Speicherplätze über die entsprechenden Befehle löschen.</li>
 </ul>
 <h4>Fehlerbehebungen</h4>
 <h3>Version 1.3.0 — 2026-06-05</h3>
-<p><em>Finale Version.</em></p>
+<p><em>Endgültige Veröffentlichung.</em></p>
 <h4>Neue Funktionen</h4>
 <ul>
-<li><strong>Tabellenlayout-Analyse:</strong> Leistungsstarke Infrastruktur zum Scannen des Layouts hinzugefügt. Erkennt sofort Blattschutz, aktive Spaltenfilter, ausgeblendete Arbeitsblatt-Reiter und ausgeblendete absolute Ränder, während erkannte Datenblöcke im Cache gespeichert werden.</li>
-<li><strong>Geführte Datenblock-Navigation:</strong> Die Navigation nach der Analyse ermöglicht sofortige Cursorsprünge zwischen größeren Datenclustern, wodurch leere Zellen nahtlos umgangen werden.</li>
-<li><strong>Ansage bedingter Formatierung:</strong> Erkennt und liest automatisch die dynamische Farbe, den Schriftstil und den Hintergrundschatten von Zellen, die durch die Regeln für die bedingten Formatierungen in Excel geändert wurden.</li>
-<li><strong>Explizite Tastenkombinationen für Einstellungen:</strong> Die Benutzeroberfläche der BOA-Einstellungen wurde komplett überarbeitet, um den NVDA-Richtlinien strikt zu entsprechen. Jedes Kontrollkästchen für Funktionen besitzt nun eine global eindeutige Tastenkombination aus <code>Alt+Buchstabe</code>, was das Durchwechseln der Tastatur verhindert und Fehler bei der Navigation mit dem Anfangsbuchstaben ausschließt.</li>
+<li><strong>Sheet Layout Analyzer:</strong> Eine leistungsstarke Infrastruktur zur Layoutanalyse wurde hinzugefügt. Sie erkennt sofort den Schutz des Arbeitsblatts, aktive Spaltenfilter, ausgeblendete Arbeitsblattregisterkarten und ausgeblendete absolute Begrenzungen. Erkannte Datenblöcke werden dabei zwischengespeichert.</li>
+<li><strong>Geführte Navigation zwischen Datenblöcken:</strong> Nach der Analyse können Sie den Cursor sofort zwischen größeren Datengruppen verschieben. Leere Zellen werden dabei nahtlos übersprungen.</li>
+<li><strong>Conditional Formatting Announcer:</strong> Erkennt automatisch die dynamische Farbe, den Schriftstil und die Hintergrundfarbe von Zellen, die durch die Regeln der bedingten Formatierung von Excel verändert wurden, und liest diese Informationen vor.</li>
+<li><strong>Explizite Zugriffstasten für Einstellungen:</strong> Die BOA-Einstellungsoberfläche wurde vollständig überarbeitet, um die NVDA-Architektur strikt einzuhalten. Jedes Funktions-Kontrollkästchen verfügt jetzt über eine global eindeutige <code>Alt+Letter</code>-Tastenkombination. Dadurch werden Tastaturkonflikte verhindert und Probleme bei der Navigation über den Anfangsbuchstaben beseitigt.</li>
 </ul>
 <h4>Fehlerbehebungen</h4>
 <ul>
-<li><strong>Absolute Randerkennung:</strong> Ersetzte native COM-<code>UsedRange</code>-Randprüfungen durch absolute mathematische 1D-Grenzprüfungen (<code>Row 1048576</code> und <code>Column 16384</code>), um die Erkennung von ausgeblendeten Zeilen/Spalten zu garantieren, selbst wenn diese weit außerhalb des aktiven Datenblocks liegen.</li>
-<li><strong>Sichere Ausstiege bei verzögerten COM-Eigenschaften:</strong> COM-Eigenschaftsschleifen wurden gehärtet, um das Einfrieren des NVDA-Threads bei der Auswertung von Millionen zusammenhängender ausgeblendeter Strukturen zu verhindern.</li>
+<li><strong>Erkennung absoluter Randbegrenzungen:</strong> Die nativen COM-Prüfungen der <code>UsedRange</code>-Grenzen wurden durch absolute eindimensionale mathematische Grenzprüfungen ersetzt (<code>Row 1048576</code> und <code>Column 16384</code>). Dadurch wird sichergestellt, dass ausgeblendete Zeilen und Spalten auch dann erkannt werden, wenn sie weit außerhalb des aktiven Datenblocks liegen.</li>
+<li><strong>Sichere Abbruchmechanismen für verzögerte COM-Eigenschaften:</strong> COM-Eigenschaftsschleifen wurden verbessert, um das Einfrieren von NVDA-Threads bei der Auswertung von Millionen zusammenhängender ausgeblendeter Strukturen zu verhindern.</li>
 </ul>
 <h3>Version 1.2.0 — 2026-06-03</h3>
-<p><em>Finale Version.</em></p>
+<p><em>Endgültige Veröffentlichung.</em></p>
 <h4>Neue Funktionen</h4>
 <ul>
-<li><strong>Caching beim Anwendungsstart:</strong> Große architektonische Überarbeitung. Kernmodule werden nun verzögert genau dann geladen, wenn Sie Office-Anwendungen fokussieren, was Startverzögerungen eliminiert, den Fokusfehler bei „unbekannten“ Objekten in Umbenennungsdialogen vollständig behebt und die Struktur des mehrteiligen Quellcodes bewahrt.</li>
-<li><strong>Verbesserter Zell-Tracker (1D COM Math):</strong> Die Logik zur Erkennung ausgeblendeter Zelllücken wurde umgeschrieben, um nur noch eindimensionale Querschnitte zu bewerten (<code>current_col</code> oder <code>current_row</code>). Dies reduziert die Rechenlast von COM um über 16 Millionen Zellen und verhindert sofort das Einfrieren der Navigation beim Überspringen ausgeblendeter Bereiche.</li>
-<li><strong>Bereinigung des Prozessspeichers:</strong> Excel Window Handle (<code>Hwnd</code>)-Verfolgung implementiert, um zu erkennen, wenn der Benutzer Excel schließt und wieder öffnet. Dies löscht aktiv veralteten globalen Zustandsspeicher und behebt vollständig die fälschliche Ansage „Blatt ausgeblendet“ beim Öffnen einer neuen „Mappe1“.</li>
+<li><strong>Zwischenspeicherung beim Anwendungsstart:</strong> Eine umfassende architektonische Überarbeitung wurde durchgeführt. Die Kernmodule werden jetzt genau dann verzögert geladen, wenn Sie den Fokus auf Office-Anwendungen setzen. Dadurch werden Startverzögerungen beseitigt, der Fehler mit dem Fokus auf unbekannte Objekte in Umbenennungsdialogen vollständig behoben und die Struktur der Codebasis mit mehreren Dateien beibehalten.</li>
+<li><strong>Verbesserter Zell-Tracker (1D COM Math):</strong> Die Logik zur Erkennung von Lücken zwischen ausgeblendeten Zellen wurde neu geschrieben. Es werden jetzt ausschließlich eindimensionale Querschnitte (<code>current_col</code> oder <code>current_row</code>) ausgewertet. Dadurch wird die COM-Berechnungslast um mehr als 16 Millionen Zellen reduziert. Navigationsblockaden beim Überspringen ausgeblendeter Bereiche werden damit sofort beseitigt.</li>
+<li><strong>Löschen des Prozessspeichers:</strong> Die Überwachung des Excel Window Handle (<code>Hwnd</code>) wurde implementiert, um zu erkennen, wenn der Benutzer Excel schließt und erneut öffnet. Dadurch werden veraltete globale Zustandsdaten aktiv gelöscht. Außerdem wird die fehlerhafte Ansage "Sheet hidden" beim Öffnen einer neuen Arbeitsmappe "Book1" vollständig behoben.</li>
 </ul>
 <h4>Fehlerbehebungen</h4>
 <ul>
-<li><strong>Doppelte Auswahlankündigung:</strong> Wechsel von unzuverlässigem asynchronen <code>winUser.getKeyState</code> zur Implementierung von <code>api.getLastInputGesture()</code>, um doppelte Ansagen bei der Verwendung von Shift+Pfeiltasten perfekt zu unterdrücken.</li>
-<li><strong>Deaktivierung des Grenzendetektors:</strong> Der proaktive Grenzendetektor wurde deaktiviert, um die Stabilität der nativen NVDA-Navigation zu schützen, und fällt vollständig auf den lückenüberspringenden Tracker zurück.</li>
+<li><strong>Doppelte Ansage von Zellenauswahlen:</strong> Die unzuverlässige asynchrone Funktion <code>winUser.getKeyState</code> wurde entfernt und durch <code>api.getLastInputGesture()</code> ersetzt. Dadurch werden doppelte Ansagen bei der Verwendung von Shift+Pfeiltasten zuverlässig unterdrückt.</li>
+<li><strong>Deaktivierung der Grenzerkennung:</strong> Der Proactive Boundary Detector wurde deaktiviert, um die Stabilität der nativen NVDA-Navigation zu schützen. Stattdessen wird vollständig auf den Tracker zum Überspringen von Lücken zurückgegriffen.</li>
 </ul>
 <h3>Version 1.1.0 — 2026-05-30</h3>
-<p><em>Finale Version.</em></p>
+<p><em>Endgültige Veröffentlichung.</em></p>
 <h4>Neue Funktionen</h4>
 <ul>
-<li><strong>Einstellungs-GUI:</strong> Ein natives Einstellungsfenster für „BOA Office Enhancements“ unter <code>NVDA -&gt; Einstellungen -&gt; Einstellungen</code> hinzugefügt, um Funktionen einfach ein- oder auszuschalten.</li>
-<li><strong>SafeRichEdit-Hook:</strong> Verhindert stille NVDA-Abstürze bei der Interaktion mit RichEdit-Steuerelementen in Office 2024.</li>
-<li><strong>Anpassbare Tastenkombinationen:</strong> Alle BOA-Tastenkombinationen sind nun vollständig im NVDA-Dialog für die Tastenbelegung unter der Kategorie „Better Office Accessibility“ verfügbar.</li>
-<li><strong>Excel: Erkennung ausgeblendeter Zeilen/Spalten beim Überspringen:</strong> Kündigt proaktiv an, wenn an ausgeblendeten Zeilen oder Spalten vorbeigesteuert wird, um sicherzustellen, dass Sie gefilterte Daten nie verpassen. Kann in den Einstellungen umgeschaltet werden.</li>
+<li><strong>Settings GUI:</strong> Innerhalb von <code>NVDA -&gt; Preferences -&gt; Settings</code> wurde ein nativer BOA Office Enhancements-Bereich hinzugefügt, in dem Funktionen einfach ein- oder ausgeschaltet werden können.</li>
+<li><strong>SafeRichEdit Hook:</strong> Verhindert unbemerkte Abstürze von NVDA bei der Interaktion mit RichEdit-Steuerelementen in Office 2024.</li>
+<li><strong>Anpassbare Hotkeys:</strong> Alle BOA-Hotkeys sind jetzt vollständig im Dialog Eingabegesten von NVDA unter der Kategorie "Better Office Accessibility" verfügbar.</li>
+<li><strong>Excel: Erkennung beim Überspringen ausgeblendeter Zeilen und Spalten:</strong> Gibt proaktiv bekannt, wenn Sie beim Navigieren ausgeblendete Zeilen oder Spalten überspringen. Dadurch werden keine gefilterten Daten übersehen. Die Funktion kann in den Einstellungen ein- oder ausgeschaltet werden.</li>
 </ul>
 <h4>Fehlerbehebungen</h4>
 <ul>
-<li><strong>Thread-Sicherheit:</strong> Alle blockierenden Verzögerungen (<code>time.sleep</code>) entfernt und durch nicht-blockierende asynchrone NVDA-Rückrufe (Callbacks) ersetzt, um sicherzustellen, dass der Screenreader bei Hintergrundoperationen niemals stottert.</li>
+<li><strong>Thread-Sicherheit:</strong> Alle blockierenden Verzögerungen (<code>time.sleep</code>) wurden entfernt und durch nicht blockierende asynchrone NVDA-Callbacks ersetzt. Dadurch wird sichergestellt, dass der Screenreader bei Hintergrundvorgängen nicht ins Stocken gerät.</li>
 </ul>
 <h3>Version 1.0.0 — 2026-05-24</h3>
-<p><em>Erste öffentliche Version.</em></p>
+<p><em>Erste öffentliche Veröffentlichung.</em></p>
 <h4>Neue Funktionen</h4>
 <ul>
-<li><strong>Excel: Sammel-Tabellenorganisator:</strong> Mehrere Blätter gleichzeitig über einen vollständig barrierefreien Dialog neu anordnen.</li>
-<li><strong>Excel: Schneller Blatt-Verschieber:</strong> Das aktive Blatt per Tastatur nach links, rechts, an den Anfang oder ans Ende verschieben.</li>
-<li><strong>Excel: Barrierefreie Blatt-Umbenennung:</strong> Fängt das unzugängliche native Umbenennungsfeld ab und ersetzt es durch einen zuverlässigen, barrierefreien Dialog.</li>
-<li><strong>Excel: Intelligente Auswahlverfolgung:</strong> Kündigt Auswahlen und Abwahlen von Bereichen mit mehreren Zellen präzise an.</li>
-<li><strong>PowerPoint: Barrierefreie Farbwähler:</strong> Ermöglicht es NVDA, RGB- und Hex-Werte im Dialog für benutzerdefinierte Farben genau vorzulesen.</li>
-<li><strong>PowerPoint: Unterstützung für das Standard-Farbraster:</strong> Fängt die Pfeiltastennavigation ab, um ausgeblendete Hex-Codes aus dem unzugänglichen Farbraster (Sechseck-Raster) vorzulesen.</li>
+<li><strong>Excel: Bulk Sheet Organizer:</strong> Ordnet mehrere Arbeitsblätter mithilfe eines vollständig barrierefreien Dialogfelds sofort neu an.</li>
+<li><strong>Excel: Quick Sheet Mover:</strong> Verschiebt das aktive Arbeitsblatt mithilfe von Tastaturbefehlen nach links, rechts, an den Anfang oder an das Ende.</li>
+<li><strong>Excel: Accessible Sheet Renaming:</strong> Fängt das nicht barrierefreie native Umbenennungsfeld ab und ersetzt es durch ein zuverlässiges barrierefreies Dialogfeld.</li>
+<li><strong>Excel: Smart Selection Tracking:</strong> Gibt die Auswahl und Aufhebung der Auswahl mehrerer zusammenhängender Zellen präzise bekannt.</li>
+<li><strong>PowerPoint: Accessible Color Pickers:</strong> Ermöglicht NVDA, RGB- und Hex-Werte innerhalb des Custom Color-Dialogfelds korrekt vorzulesen.</li>
+<li><strong>PowerPoint: Unterstützung des Standard-Farbrasters:</strong> Fängt die Navigation mit den Pfeiltasten ab, um ausgeblendete Hex-Codes aus dem nicht barrierefreien sechseckigen Farbraster vorzulesen.</li>
+</ul>
+<hr />
+<h2>🙏 Mitwirkende und Danksagungen</h2>
+<ul>
+<li><strong>Paul (<code>paulber19</code>) — <em>Word Access</em> (<code>wordAccessEnhancement</code>, GPL-2.0):</strong> Besonderer Dank für die grundlegenden Konzepte zu Word-Objekteigenschaften und Enumerationen, die den <strong>Word Document Analyzer</strong> und den <strong>Word Document Elements Dissector</strong> von BOA inspiriert haben.</li>
+<li><strong>Vision Assistant Pro:</strong> Anerkennung für die Inspiration zum barrierefreien Registerkarten-Notebook-Layout im BOA-Einstellungsbereich (<code>&amp;Excel</code>, <code>&amp;Word</code>, <code>&amp;PowerPoint</code>).</li>
+<li><strong>Tester und Personen, die Feedback beigetragen haben:</strong> Unser aufrichtiger Dank gilt den NVDA-Benutzern und Community-Testern, deren praktische Rückmeldungen, Fehlerberichte und Vorschläge dazu beitragen, BOA weiterzuentwickeln und zu verbessern.</li>
 </ul>
 </body>
 </html>

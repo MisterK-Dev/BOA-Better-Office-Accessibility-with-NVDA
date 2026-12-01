@@ -4,31 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="../style.css" media="screen">
-<title>BOA: Better Office Accessibility 2.0.1</title>
+<title>BOA: Better Office Accessibility 3.0.0</title>
 </head>
 <body>
 <h1>BOA: Better Office Accessibility</h1>
-<p>BOA हा Microsoft Office साठीच्या ॲक्सेसिबिलिटी सुधारणांचा एक शक्तिशाली संच (suite) आहे, जो NVDA वापरकर्त्यांसाठी स्क्रीन रीडरचा अनुभव मोठ्या प्रमाणावर सुधारण्यासाठी डिझाइन केला आहे. हा ॲक्सेसिबल नसलेल्या UI घटकांना थेट दुरुस्त करतो आणि Excel व PowerPoint साठी जलद नेव्हिगेशन टूल्स उपलब्ध करतो.</p>
+<p>BOA हा Microsoft Office साठी ॲक्सेसिबिलिटी (सुलभता) सुधारणांचा एक शक्तिशाली संच आहे, जो AI-सहाय्यित विकासाचा परिणाम आहे; NVDA वापरकर्त्यांसाठी स्क्रीन रीडर अनुभव मोठ्या प्रमाणात सुधारण्यासाठी याची रचना केली गेली आहे. संपूर्ण कोड बेस Anti Gravity 2.0 वापरून तयार केला गेला आहे. हे थेट ॲक्सेस न करता येणाऱ्या UI घटकांमध्ये सुधारणा (पॅच) करते आणि Excel, Word आणि PowerPoint साठी जलद नेव्हिगेशन टूल्स सादर करते.</p>
 <hr />
-<h2>⌨️ हॉटकी संदर्भ</h2>
+<h2>⌨️ हॉटकी संदर्भ (Hotkey Reference)</h2>
+<ul>
+<li>प्रीफिक्स (Prefix) म्हणजे डीफॉल्टनुसार NVDA अधिक E होय, तुम्ही इनपुट जेश्चर (input gestures) अंतर्गत ते बदलू शकता.</li>
+</ul>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">वैशिष्ट्य</th>
-<th style="text-align: left;">की कॉम्बिनेशन</th>
-<th style="text-align: left;">संदर्भ / नोंदी</th>
+<th style="text-align: left;">की संयोजन</th>
+<th style="text-align: left;">संदर्भ / टिपा</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Enter Command Mode</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code> (डिफॉल्ट: <code>NVDA+E</code>)</td>
-<td style="text-align: left;">कमांड प्रीफिक्स मोड सक्रिय करतो (एक तीव्र आवाजाचा बीप वाजवतो)</td>
+<td style="text-align: left;"><strong>कमांड मोडमध्ये प्रवेश करा</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> (डीफॉल्ट: <code>NVDA+E</code>)</td>
+<td style="text-align: left;">कमांड प्रीफिक्स मोड सक्रिय करते (उच्च-पिच बीप आवाज ट्रिगर करते)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Cancel Command Mode</strong></td>
+<td style="text-align: left;"><strong>कमांड मोड रद्द करा</strong></td>
 <td style="text-align: left;"><code>Escape</code></td>
-<td style="text-align: left;">कमांड प्रीफिक्स मोडमधून बाहेर पडतो</td>
+<td style="text-align: left;">कमांड प्रीफिक्स मोडमधून बाहेर पडते</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>EXCEL सुधारणा</strong></td>
@@ -36,109 +39,109 @@
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Analyze Sheet Layout</strong></td>
+<td style="text-align: left;"><strong>शीट लेआउटचे विश्लेषण करा</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>L</code></td>
-<td style="text-align: left;">डेटा ब्लॉक्समध्ये नेव्हिगेट करण्यापूर्वी Excel मध्ये रन करा</td>
+<td style="text-align: left;">डेटा ब्लॉक्स नेव्हिगेट करण्यापूर्वी Excel मध्ये चालवा</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Jump to Nearest Data Block</strong></td>
+<td style="text-align: left;"><strong>जवळच्या डेटा ब्लॉकवर जा</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>J</code></td>
-<td style="text-align: left;">यासाठी आधी लेआउट विश्लेषण आवश्यक आहे</td>
+<td style="text-align: left;">प्रथम लेआउट विश्लेषण आवश्यक आहे</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Open Bulk Sheet Organizer</strong></td>
+<td style="text-align: left;"><strong>बल्क शीट ऑर्गनायझर उघडा</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>X</code></td>
-<td style="text-align: left;">ॲक्सेसिबल असणारा शीट रीऑर्डरिंग डायलॉग उघडा</td>
+<td style="text-align: left;">ॲक्सेस करण्यायोग्य शीट पुनर्रचना संवाद बॉक्स (डायलॉग) उघडते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Raw Formula Announcer</strong></td>
+<td style="text-align: left;"><strong>रॉ फॉर्म्युला उद्घोषक</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>F2</code></td>
-<td style="text-align: left;">मूळ फॉर्म्युला स्ट्रिंग ऐकण्यासाठी एकदा दाबा</td>
+<td style="text-align: left;">रॉ फॉर्म्युला स्ट्रिंग ऐकण्यासाठी एकदा दाबा</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Power Formula Editor</strong></td>
+<td style="text-align: left;"><strong>पॉवर फॉर्म्युला संपादक</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर दोनदा <code>F2</code></td>
-<td style="text-align: left;">ॲक्सेसिबल मल्टी-लाइन फॉर्म्युला एडिटर उघडण्यासाठी दोनदा दाबा</td>
+<td style="text-align: left;">ॲक्सेस करण्यायोग्य मल्टी-लाइन फॉर्म्युला संपादक उघडण्यासाठी दोनदा दाबा</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Trace Precedents</strong></td>
+<td style="text-align: left;"><strong>पूर्ववर्ती शोधा (Trace Precedents)</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>Shift+P</code></td>
-<td style="text-align: left;">प्रिसिडेंट्स ट्रेस करण्याचे तेच वैशिष्ट्य ॲक्सेसिबल पद्धतीने उपलब्ध.</td>
+<td style="text-align: left;">पूर्ववर्ती (Trace Precedents) शोधण्याचे तेच वैशिष्ट्य ॲक्सेस करण्यायोग्य पद्धतीने प्रदान करते.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Trace Dependents</strong></td>
+<td style="text-align: left;"><strong>अवलंबित शोधा (Trace Dependents)</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>Shift+D</code></td>
-<td style="text-align: left;">डिपेंडेंट्स ट्रेस करण्याचे तेच वैशिष्ट्य ॲक्सेसिबल पद्धतीने उपलब्ध, सेलवर एंटर दाबल्यास तुम्ही थेट तिथे पोहोचू शकाल.</td>
+<td style="text-align: left;">अवलंबित (Trace Dependents) शोधण्याचे तेच वैशिष्ट्य ॲक्सेस करण्यायोग्य पद्धतीने प्रदान करते, सेलवर enter दाबल्यास तुम्ही थेट तिथे पोहोचाल.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Detailed Conditional Formatting</strong></td>
+<td style="text-align: left;"><strong>तपशीलवार कंडिशनल फॉरमॅटिंग</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>F</code></td>
-<td style="text-align: left;">फोकस केलेल्या सेलच्या संपूर्ण फॉरमॅटिंग तपशीलांची घोषणा करते</td>
+<td style="text-align: left;">फोकस केलेल्या सेलचे संपूर्ण फॉरमॅटिंग तपशील जाहीर करते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Move Active Sheet Left</strong></td>
+<td style="text-align: left;"><strong>सक्रिय शीट डावीकडे हलवा</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+LeftArrow</code></td>
-<td style="text-align: left;">सक्रिय शीट एक स्थान वर सरकवतो</td>
+<td style="text-align: left;">सक्रिय शीट एक स्थान वर सरकवते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Move Active Sheet Right</strong></td>
+<td style="text-align: left;"><strong>सक्रिय शीट उजवीकडे हलवा</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+RightArrow</code></td>
-<td style="text-align: left;">सक्रिय वर्कशीट एक स्थान खाली सरकवतो</td>
+<td style="text-align: left;">सक्रिय वर्कशीट एक स्थान खाली सरकवते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Move Sheet to Start/End</strong></td>
+<td style="text-align: left;"><strong>शीट सुरुवातीला/शेवटी हलवा</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+Home</code> / <code>End</code></td>
-<td style="text-align: left;">वर्कशीट थेट शेवटच्या मर्यादेवर पाठवतो</td>
+<td style="text-align: left;">वर्कशीटला अगदी सुरुवातीच्या किंवा शेवटच्या टोकावर पाठवते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Hide / Unhide Row</strong></td>
+<td style="text-align: left;"><strong>ओळ (Row) लपवा / उघड करा</strong></td>
 <td style="text-align: left;"><code>Ctrl+9</code> / <code>Ctrl+Shift+9</code></td>
-<td style="text-align: left;">मूळ शॉर्टकट; BOA स्पष्टपणे दृश्यमानतेतील बदल घोषित करतो</td>
+<td style="text-align: left;">मूळ शॉर्टकट; BOA दृश्यमानतेतील बदल स्पष्टपणे जाहीर करते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Hide / Unhide Column</strong></td>
+<td style="text-align: left;"><strong>स्तंभ (Column) लपवा / उघड करा</strong></td>
 <td style="text-align: left;"><code>Ctrl+0</code> / <code>Ctrl+Shift+0</code></td>
-<td style="text-align: left;">मूळ शॉर्टकट; BOA स्पष्टपणे दृश्यमानतेतील बदल घोषित करतो</td>
+<td style="text-align: left;">मूळ शॉर्टकट; BOA दृश्यमानतेतील बदल स्पष्टपणे जाहीर करते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Unhide Column (Fallback)</strong></td>
+<td style="text-align: left;"><strong>स्तंभ उघड करा (पर्यायी)</strong></td>
 <td style="text-align: left;"><code>NVDA+Ctrl+Shift+0</code></td>
-<td style="text-align: left;">विंडोज इनपुट भाषा हॉटकीमधील अंतर्गत संघर्ष बायपास करतो</td>
+<td style="text-align: left;">Windows इनपुट भाषा हॉटकी संघर्ष टाळते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Map Cell to Memory Slot</strong></td>
+<td style="text-align: left;"><strong>सेल मेमरी स्लॉटवर मॅप करा</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>Shift+1</code> ते <code>Shift+9</code></td>
-<td style="text-align: left;">सध्याचा सेल बॅकग्राउंड मॉनिटर स्लॉटला नियुक्त करतो</td>
+<td style="text-align: left;">वर्तमान सेल पार्श्वभूमी मॉनिटर स्लॉटला नियुक्त करते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Read Monitored Cell Slot</strong></td>
+<td style="text-align: left;"><strong>मॉनिटर केलेला सेल स्लॉट वाचा</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>1</code> ते <code>9</code></td>
-<td style="text-align: left;">नियुक्त केलेल्या स्लॉटचे मूल्य पुन्हा आठवून वाचतो</td>
+<td style="text-align: left;">नियुक्त केलेल्या स्लॉटचे मूल्य पुन्हा मिळवते आणि वाचते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Direct Slot Jump</strong></td>
+<td style="text-align: left;"><strong>थेट स्लॉटवर उडी मारा</strong></td>
 <td style="text-align: left;"><code>Alt</code> + <code>1</code> ते <code>9</code></td>
-<td style="text-align: left;">मॉनिटर केलेल्या स्लॉटवर तुमचा कर्सर त्वरित हलवतो</td>
+<td style="text-align: left;">तुमचा कर्सर मॉनिटर केलेल्या स्लॉटवर त्वरित हलवा</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Warp Back to Previous Cell</strong></td>
+<td style="text-align: left;"><strong>मागील सेलवर परत जा</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>\</code></td>
-<td style="text-align: left;">स्लॉट तपासल्यानंतर तुम्हाला त्वरित मूळ सेलवर परत पाठवतो</td>
+<td style="text-align: left;">स्लॉट तपासल्यानंतर तुम्हाला त्वरित मागे नेते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Slot Manager Dialog</strong></td>
+<td style="text-align: left;"><strong>स्लॉट मॅनेजर संवाद बॉक्स</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>Alt+M</code></td>
-<td style="text-align: left;">सर्व सक्रिय मॉनिटर्स पाहण्यासाठी आणि व्यवस्थापित करण्यासाठी डायलॉग उघडतो</td>
+<td style="text-align: left;">सर्व सक्रिय मॉनिटर्स पाहण्यासाठी आणि व्यवस्थापित करण्यासाठी संवाद बॉक्स उघडते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Toggle Background Monitoring</strong></td>
+<td style="text-align: left;"><strong>पार्श्वभूमी मॉनिटरिंग टॉगल करा</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>M</code></td>
-<td style="text-align: left;">बॅकग्राउंड कॅल्क्युलेशन ट्रॅकिंग मॅन्युअली टॉगल (सुरू/बंद) करतो</td>
+<td style="text-align: left;">पार्श्वभूमी गणना ट्रॅकिंग मॅन्युअली चालू किंवा बंद करते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Clear All Memory Slots</strong></td>
+<td style="text-align: left;"><strong>सर्व मेमरी स्लॉट साफ करा</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>Backspace</code></td>
-<td style="text-align: left;">जतन केलेले सर्व बॅकग्राउंड सेल मॉनिटर्स काढून टाकतो</td>
+<td style="text-align: left;">जतन केलेले सर्व पार्श्वभूमी सेल मॉनिटर्स काढून टाकते</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>POWERPOINT सुधारणा</strong></td>
@@ -146,19 +149,19 @@
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Slide Layout Analyzer</strong></td>
+<td style="text-align: left;"><strong>स्लाइड लेआउट विश्लेषक</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>L</code></td>
-<td style="text-align: left;">सध्याच्या स्लाईडच्या अवकाशीय (spatial) लेआउटचे विश्लेषण आणि घोषणा करतो</td>
+<td style="text-align: left;">वर्तमान स्लाइडच्या स्थानिक लेआउटचे विश्लेषण करते आणि जाहीर करते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Document Analyzer</strong></td>
+<td style="text-align: left;"><strong>दस्तऐवज विश्लेषक</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>D</code></td>
-<td style="text-align: left;">एक सर्वसमावेशक अनुक्रमणिका (Table of Contents) आणि हेल्थ रिपोर्ट तयार करतो</td>
+<td style="text-align: left;">सर्वसमावेशक अनुक्रमणिका आणि आरोग्य अहवाल तयार करते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Bulk Slide Organizer</strong></td>
+<td style="text-align: left;"><strong>बल्क स्लाइड ऑर्गनायझर</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>X</code></td>
-<td style="text-align: left;">एकाधिक स्लाईड्स रीऑर्डर करण्यासाठी ॲक्सेसिबल डायलॉग उघडतो</td>
+<td style="text-align: left;">अनेक स्लाइड्सची पुनर्रचना करण्यासाठी ॲक्सेस करण्यायोग्य संवाद बॉक्स उघडते</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>WORD सुधारणा</strong></td>
@@ -166,262 +169,376 @@
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Formatting Auditor</strong></td>
+<td style="text-align: left;"><strong>फॉरमॅटिंग ऑडिटर</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>F</code></td>
-<td style="text-align: left;">फॉरमॅटिंगमधील विसंगती शोधण्यासाठी सध्याच्या डॉक्युमेंटचे ऑडिट करतो</td>
+<td style="text-align: left;">फॉरमॅटिंग विसंगतींसाठी वर्तमान दस्तऐवजाचे ऑडिट करते</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Document Analyzer</strong></td>
+<td style="text-align: left;"><strong>दस्तऐवज विश्लेषक</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>D</code></td>
-<td style="text-align: left;">सध्याच्या Word डॉक्युमेंटच्या लेआउट आणि संरचनेचे विश्लेषण करतो</td>
+<td style="text-align: left;">वर्तमान Word दस्तऐवजाची मांडणी आणि रचना यांचे विश्लेषण करते</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>दस्तऐवज घटक विच्छेदक (Elements Dissector)</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>E</code></td>
+<td style="text-align: left;">20 Word दस्तऐवज घटक प्रकार तपासण्यासाठी, नेव्हिगेट करण्यासाठी आणि संपादित करण्यासाठी घटक विच्छेदक संवाद बॉक्स उघडते</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>कर्सरवरील तळटीप (Footnote) वाचा</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>N</code></td>
+<td style="text-align: left;">एकदा दाबल्यास कर्सरवरील तळटीप तिच्या फॉरमॅटिंग आणि एम्बेड केलेल्या ऑब्जेक्ट्ससह वाचते</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>तळटीप दर्शक / संपादक</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, नंतर दोनदा <code>N</code></td>
+<td style="text-align: left;">जलद दोनदा दाबल्यास फॉरमॅट केलेला रिच नोट ब्राउझर (जटिल टिपांसाठी) किंवा नोट संपादक उघडतो</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>कर्सरवरील अंत्यटीप (Endnote) वाचा</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>Shift+N</code></td>
+<td style="text-align: left;">एकदा दाबल्यास कर्सरवरील अंत्यटीप तिच्या फॉरमॅटिंग आणि एम्बेड केलेल्या ऑब्जेक्ट्ससह वाचते</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>अंत्यटीप दर्शक / संपादक</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, नंतर दोनदा <code>Shift+N</code></td>
+<td style="text-align: left;">जलद दोनदा दाबल्यास फॉरमॅट केलेला रिच नोट ब्राउझर (जटिल टिपांसाठी) किंवा नोट संपादक उघडतो</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>टिप्पणी (Comment) आणि उत्तरे वाचा</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>C</code></td>
+<td style="text-align: left;">एकदा दाबल्यास कर्सरवरील टिप्पणी, लेखक, निराकरण झालेली स्थिती, उत्तरांची संख्या आणि नवीनतम उत्तर वाचून दाखवते</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>टिप्पणी संपादक आणि उत्तरे</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, नंतर दोनदा <code>C</code></td>
+<td style="text-align: left;">जलद दोनदा दाबल्यास टिप्पणी संपादक आणि थ्रेड उत्तरे दर्शक उघडतो</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>नोट पेनमधून मागे उडी मारा</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, नंतर <code>\</code></td>
+<td style="text-align: left;">Word च्या तळटीप किंवा अंत्यटीप पेनमध्ये संपादन केल्यानंतर तुमचा कर्सर जतन केलेल्या मुख्य-दस्तऐवज स्थानावर पुनर्संचयित करते</td>
 </tr>
 </tbody>
 </table>
+<p><em>(या सर्व कमांड्सना NVDA च्या इनपुट जेश्चर संवाद बॉक्समध्ये <code>BOA (Better Office Accessibility)</code> अंतर्गत थेट स्वतंत्र शॉर्टकट देखील नियुक्त केले जाऊ शकतात.)</em></p>
 <hr />
-<h2>🚀 वैशिष्ट्ये</h2>
-<h3>Excel मधील सुधारणा</h3>
-<h4>1. शीट लेआउट ॲनालायझर आणि कॅशिंग</h4>
-<p>कोणत्याही Excel वर्कशीटची रचना, लपवलेले घटक आणि डेटा ब्लॉक्स समजून घेण्यासाठी तिचे त्वरित स्कॅन करा.
-* <strong>हे कसे कार्य करते:</strong> BOA त्वरित शीट स्कॅन करते आणि सक्रिय डेटा ब्लॉक्सची घोषणा करते. हे तुम्हाला <strong>Hidden Worksheet Tabs</strong> (लपवलेले वर्कशीट टॅब्स), सक्रिय <strong>Filters</strong>, <strong>Protected Modes</strong> (सुरक्षित मोड), आणि <strong>Hidden Outer Boundaries</strong> (लपवलेल्या बाह्य सीमा) (उदा. जर शीटच्या उजव्या बाजूजवळील कॉलम लपवलेले असतील, ज्यामुळे स्क्रीनबाहेरील डेटा सुटणार नाही) याबद्दल चेतावणी देते.
-* <strong>डेटा नेव्हिगेशन:</strong> स्कॅनिंगनंतर, तुम्ही शोधलेल्या डेटा ब्लॉक्स दरम्यान कर्सर त्वरित हलवण्यासाठी डेटा block जंप हॉटकीज वापरू शकता, ज्यामुळे हजारो रिकामे सेल्स सहजपणे वगळले जातात.</p>
-<h4>2. बल्क शीट ऑर्गनायझर</h4>
-<p>पूर्णपणे ॲक्सेसिबल डायलॉग वापरून एकाच वेळी अनेक शीट्सची क्रमवारी लावा आणि त्यांची मांडणी करा.
-* <strong>हे कसे कार्य करते:</strong> एक डायलॉग उघडतो जिथे तुम्ही एखादी शीट निवडू शकता आणि तिची नवीन जागा ठरवू शकता. शेड्यूल केलेल्या मूव्ह्स डेटा टेबलमध्ये सूचीबद्ध केल्या जातात (चूक दुरुस्त करण्यासाठी <code>Del</code> दाबा). <code>OK</code> वर क्लिक करा आणि तुमचे वर्कबुक त्वरित रीअरेंज केले जाईल.</p>
-<h4>3. क्विक शीट मूव्हर</h4>
-<p>तुमच्या कीबोर्ड शॉर्टकट्सचा वापर करून सक्रिय शीट डावीकडे, उजवीकडे, अगदी सुरुवातीला किंवा अगदी शेवटी त्वरित हलवा.</p>
-<h4>4. ॲक्सेसिबल शीट रीनेमिंग</h4>
+<h2>🚀 वैशिष्ट्ये (Features)</h2>
+<h3>Excel सुधारणा</h3>
+<h4>1. शीट लेआउट विश्लेषक आणि कॅशिंग (Sheet Layout Analyzer &amp; Caching)</h4>
+<p>कोणत्याही Excel वर्कशीटची रचना, लपलेले घटक आणि डेटा ब्लॉक्स समजून घेण्यासाठी त्वरित स्कॅन करा.</p>
 <ul>
-<li>शीटचे नाव बदलताना (rename), टाईप केले जाणारे अक्षर वाचण्यात NVDA ला नैसर्गिकरित्या अडचण येते.</li>
-<li>BOA एक सानुकूल <code>ExcelSheetRenameEdit</code> क्लास समाविष्ट करते जो <code>SafeRichEdit</code> इंजिन वापरतो, म्हणजेच तुम्ही नाव बदलताना प्रत्येक अक्षर, शब्द किंवा ओळ तंतोतंत वाचू शकता. हे सध्याच्या डीफॉल्ट नाव बदलण्याच्या पद्धतीमध्ये सुधारणा म्हणून कार्य करते.</li>
+<li><strong>हे कसे कार्य करते:</strong> BOA शीट त्वरित स्कॅन करते आणि सक्रिय डेटा ब्लॉक्स जाहीर करते. हे तुम्हाला <strong>लपवलेले वर्कशीट टॅब</strong>, सक्रिय <strong>फिल्टर्स</strong>, <strong>संरक्षित मोड (Protected Modes)</strong> आणि <strong>लपवलेल्या बाह्य सीमा</strong> (उदा. शीटच्या उजव्या काठाजवळील स्तंभ लपवलेले असल्यास, स्क्रीनबाहेरील डेटा चुकण्यापासून प्रतिबंधित करते) याबद्दल देखील सावध करते.</li>
+<li><strong>डेटा नेव्हिगेशन:</strong> स्कॅन केल्यानंतर, तुम्ही शोधलेल्या डेटा ब्लॉक्समध्ये तुमचा कर्सर त्वरित नेण्यासाठी डेटा ब्लॉक जंप हॉटकी वापरू शकता, ज्यामुळे हजारो रिकाम्या सेल्स सहजपणे वगळल्या जातात.</li>
 </ul>
-<h4>5. हिडन रो/कॉलम ट्रॅकर</h4>
+<h4>2. बल्क शीट ऑर्गनायझर (Bulk Sheet Organizer)</h4>
+<p>संपूर्णपणे ॲक्सेस करण्यायोग्य संवाद बॉक्स वापरून एकाच वेळी अनेक शीट्सची पुनर्रचना आणि मांडणी त्वरित करा.</p>
 <ul>
-<li>लपवलेला किंवा फिल्टर केलेला डेटा सुटू नये म्हणून ग्रिडमधील तुमच्या हालचालींचा आधीच मागोवा घेतो.</li>
-<li><strong>Crossed Fragmented Cells (विभाजित सेल्स ओलांडणे):</strong> जर तुम्ही ग्रिडच्या खूप खंडित किंवा लपवलेल्या भागावरून जंप केली (उदा. रो 4-9 लपवलेले असल्याने रो 3 वरून थेट रो 10 वर जाणे), तर BOA स्पष्टपणे "Rows 4 through 9 hidden" अशी घोषणा करेल. यामुळे रचनेमधील डेटा कधी वगळला गेला आहे, हे तुम्हाला नेहमी समजते.</li>
+<li><strong>हे कसे कार्य करते:</strong> एक संवाद बॉक्स उघडतो जिथे तुम्ही शीट निवडू शकता आणि तिला नवीन स्थानावर मॅप करू शकता. नियोजित हालचाली डेटा टेबलमध्ये सूचीबद्ध केल्या जातात (चूक काढून टाकण्यासाठी <code>Del</code> दाबा). <code>OK</code> वर क्लिक करा आणि तुमचे वर्कबुक त्वरित पुनर्रचित होईल.</li>
 </ul>
-<h4>6. कंडिशनल फॉरमॅटिंग अनाउन्सर</h4>
+<h4>3. क्विक शीट मूव्हर (Quick Sheet Mover)</h4>
+<p>तुमचे कीबोर्ड शॉर्टकट वापरून सक्रिय शीट डावीकडे, उजवीकडे, अगदी सुरुवातीला किंवा अगदी शेवटी त्वरित हलवा.</p>
+<h4>4. ॲक्सेस करण्यायोग्य शीट पुनर्नामकरण (Accessible Sheet Renaming)</h4>
 <ul>
-<li>Excel च्या कंडिशनल फॉरमॅटिंग नियमांमुळे गतिमानपणे (dynamically) बदललेल्या सेल्सचा रंग, फॉन्ट स्टाईल आणि बॅकग्राउंड शेड स्वयंचलितपणे वाचतो.</li>
-<li>तुम्हाला सेलच्या मूळ मूल्याऐवजी त्याची खरी दृश्यमान स्थिती सांगतो. सुरुवातीला, सेलवर फोकस करताना, तो "has conditional formatting, and some other minor details" अशी घोषणा करतो. तपशीलवार माहितीसाठी, <code>NVDA+E</code> आणि नंतर <code>F</code> हे हॉटकी कॉम्बिनेशन वापरा.</li>
+<li>शीटचे नाव बदलताना, तुम्ही टाइप करत असलेली अक्षरे वाचण्यासाठी NVDA ला नैसर्गिकरीत्या अडचण येते.</li>
+<li>BOA एक कस्टम <code>ExcelSheetRenameEdit</code> क्लास इंजेक्ट करते जो <code>SafeRichEdit</code> इंजिन वापरतो, याचा अर्थ नाव बदलताना तुम्ही अक्षर, शब्द किंवा ओळीनुसार अचूकपणे वाचू शकता. हे विद्यमान डीफॉल्ट नाव बदलण्याच्या वर्तनात सुधारणा म्हणून कार्य करते.</li>
 </ul>
-<h4>7. अधिक चांगली सिलेक्शन घोषणा</h4>
-<p>सेल किंवा रेंज सिलेक्ट किंवा अनसिलेक्ट झाली असल्यास ते वाचते.</p>
-<h4>8. सेल मॉनिटर:</h4>
+<h4>5. लपवलेली ओळ/स्तंभ ट्रॅकर (Hidden Row/Column Tracker)</h4>
 <ul>
-<li><strong>सेल मॉनिटर (Cell Monitor):</strong> विशिष्ट सेल्सना मेमरी स्लॉटमध्ये मॅप करण्यासाठी कमांड पाथ वापरा. तुम्ही नियुक्त केलेल्या संख्यात्मक स्लॉटचा वापर करून कधीही तिथे परत जाऊन ते वाचू शकता.</li>
-<li><strong>सतत मॉनिटरिंग (Continuous Monitoring):</strong> स्लॉट केलेले सेल्स बॅकग्राउंडमध्ये स्वयंचलितपणे मॉनिटर केले जातात. जर Excel ने रिकॅल्क्युलेशन किंवा सेल एडिट ट्रिगर केले, तर BOA नवीन मूल्याची त्वरित घोषणा करते. कमांड स्लॉट्सद्वारे मॅन्युअली टॉगल करा किंवा सर्व साफ करा.</li>
-<li><strong>Excel: Cell Monitor Pro सुधारणा:</strong></li>
-<li><strong>स्लॉट मॅनेजर डायलॉग (<code>NVDA+E</code>, नंतर <code>Alt+M</code>):</strong> तुमच्या सर्व सक्रिय मॉनिटर केलेल्या सेल्सची सूची दर्शवणारा डायलॉग उघडतो. त्यापैकी एकावर त्वरित जाण्यासाठी <code>Enter</code> दाबा.</li>
-<li><strong>मागे फिरा / वॉर्म बॅक (<code>NVDA+E</code>, नंतर <code>\</code>):</strong> एखादा स्लॉट तपासल्यानंतर तुम्हाला तुमच्या आधीच्या सेलवर त्वरित परत नेतो.</li>
-<li><strong>थेट स्लॉट जंप (<code>Prefix + Alt</code> + <code>Slot Number</code>):</strong> प्रीफिक्स बायपास करून नियुक्त केलेल्या सेल स्लॉटवर त्वरित जा.</li>
+<li>लपवलेला किंवा फिल्टर केलेला डेटा चुकण्यापासून रोखण्यासाठी ग्रिडवरील तुमच्या हालचालींचा सक्रियपणे मागोवा घेते.</li>
+<li><strong>विभाजित सेल्स ओलांडणे:</strong> जर तुम्ही ग्रिडच्या अत्यंत विभाजित किंवा लपवलेल्या भागावरून उडी मारली (उदा. ओळी 4–9 लपवलेल्या असल्यामुळे ओळ 3 वरून ओळ 10 वर जाणे), तर BOA स्पष्टपणे "Rows 4 through 9 hidden" असे जाहीर करते. रचनेत डेटा केव्हा वगळला गेला आहे हे तुम्हाला नेहमी कळेल याची हे खात्री करते.</li>
 </ul>
-<h4>9. पॉवर एडिटर</h4>
+<h4>6. कंडिशनल फॉरमॅटिंग उद्घोषक (Conditional Formatting Announcer)</h4>
 <ul>
-<li><strong>Excel: द पॉवर एडिटर (ॲक्सेसिबल फॉर्म्युला एडिटर):</strong> मोठे फॉर्म्युला सुधारण्यासाठी अत्यंत महत्त्वपूर्ण साधन (game-changer).</li>
-<li><strong><code>NVDA+E</code> एकदा दाबा, नंतर <code>F2</code>:</strong> सक्रिय सेलची मूळ फॉर्म्युला स्ट्रिंग त्वरित घोषित करतो (किंवा "No formula" असे घोषित करतो).</li>
-<li><strong><code>NVDA+E</code> दोनदा दाबा, नंतर <code>F2</code>:</strong> मोठे, नेस्टेड फॉर्म्युला सुरक्षितपणे सुधारण्यासाठी पूर्णपणे ॲक्सेसिबल, पाहिले जाऊ शकणारे मल्टी-लाइन एडिटर उघडतो. सोप्या वाचनासाठी मूळ <code>Enter</code> की ओळ बदलण्यास मदत करते आणि <code>Ctrl+Enter</code> मुळे ते Excel मध्ये परत जतन होते.</li>
-<li><em>सुरक्षा तपासण्या (Safety Checks):</em> तुमचे शीट खराब होण्यापूर्वी सिंटॅक्स चुका शोधते आणि कॅल्क्युलेशन नंतरच्या चुका (उदा. <code>#NAME?</code> किंवा <code>#DIV/0!</code>) ओळखते जेणेकरून फॉर्म्युला चुकला असल्यास त्वरित चेतावणी देता येईल.</li>
+<li>Excel च्या कंडिशनल फॉरमॅटिंग नियमांद्वारे डायनॅमिकरीत्या बदललेल्या सेल्सचा रंग, फॉन्ट शैली आणि पार्श्वभूमी छटा आपोआप वाचते.</li>
+<li>केवळ मूळ मूल्याऐवजी सेलची खरी दृश्य स्थिती तुम्हाला देते. सुरुवातीला, सेलवर फोकस करताना, ते "has conditional formatting, and some other minor details" असे जाहीर करते. सर्वसमावेशक माहितीसाठी, तपशीलवार हॉटकी कॉन्फिगरेशन वापरा जे NVDA E आणि F आहे.</li>
 </ul>
-<h4>10. फॉर्म्युला ऑडिटिंग आणि मूल्यमापन (evaluation) सुधारणा:</h4>
+<h4>7. उत्तम निवड घोषणा</h4>
+<p>सेल किंवा रेंज निवडली आहे की निवड रद्द केली आहे हे वाचते.</p>
+<h4>8 सेल मॉनिटर:</h4>
 <ul>
-<li><strong>Excel: फॉर्म्युला ऑडिटिंग आणि इव्हॅल्युएशन:</strong> Precedents आणि Dependents चा विश्वसनीय मागोवा (trace) घेण्यासाठी सानुकूल शॉर्टकट्स (<code>NVDA+E</code>, नंतर <code>Shift+P</code> आणि <code>NVDA+E</code>, नंतर <code>Shift+D</code>) जोडले आहेत. याव्यतिरिक्त, Excel चा मूळ "Evaluate Formula" डायलॉग आता पूर्णपणे ॲक्सेसिबल आहे; तुम्ही कॅल्क्युलेशनच्या पायऱ्या तपासत असताना NVDA स्वयंचलितपणे इव्हॅल्युएटेड परिणाम वाचून दाखवतो!</li>
+<li><strong>सेल मॉनिटर:</strong> विशिष्ट सेल्स मेमरी स्लॉटवर मॅप करण्यासाठी कमांड पथ वापरा. नियुक्त केलेला संख्यात्मक स्लॉट वापरून तुम्ही कधीही मागे जाऊन ते वाचू शकता.</li>
+<li><strong>सतत देखरेख (Continuous Monitoring):</strong> स्लॉट केलेल्या सेल्सचे पार्श्वभूमीत आपोआप निरीक्षण केले जाते. जर Excel ने पुनर्गणना किंवा सेल संपादन ट्रिगर केले, तर BOA त्वरित नवीन मूल्य जाहीर करते. कमांड स्लॉटद्वारे मॅन्युअली टॉगल करा किंवा सर्व साफ करा.</li>
+<li><strong>Excel: सेल मॉनिटर प्रो अपग्रेड्स:</strong> <ul>
+<li><strong>स्लॉट मॅनेजर संवाद बॉक्स (<code>NVDA+E</code>, नंतर <code>Alt+M</code>):</strong> तुमच्या सर्व सक्रियपणे मॉनिटर केलेल्या सेल्सची यादी असलेला संवाद बॉक्स उघडते. एखाद्यावर त्वरित उडी मारण्यासाठी <code>Enter</code> दाबा.</li>
+<li><strong>वॉर्प बॅक (<code>NVDA+E</code>, नंतर <code>\</code>):</strong> स्लॉट तपासल्यानंतर तुम्हाला तुमच्या मागील कार्यरत सेलवर त्वरित परत नेते.</li>
+<li><strong>थेट स्लॉटवर उडी मारा (<code>Prefix + Alt</code> + <code>Slot Number</code>):</strong> नियुक्त केलेल्या सेल स्लॉटवर त्वरित उडी मारते.</li>
 </ul>
-<h3>PowerPoint मधील सुधारणा</h3>
-<h4>1. ॲक्सेसिबल कलर पिकर्स</h4>
+</li>
+</ul>
+<h4>9 पॉवर संपादक</h4>
 <ul>
-<li>PowerPoint मधील सानुकूल रंग (Custom Color) डायलॉग अनलॉक करतो.</li>
-<li>(<code>PowerPointRGBEdit</code> ला ओव्हरराइड करून) "Red", "Green" आणि "Blue" एडिट बॉक्स ओळखून ते योग्य प्रकारे वाचतो.</li>
-<li>पूर्वी न दिसणाऱ्या Hex इनपुट फील्डला अशा प्रकारे मॅप करतो जेणेकरून NVDA संपूर्ण Hex रंगाचे मूल्य स्पष्टपणे वाचू शकेल.</li>
+<li><strong>Excel: द पॉवर एडिटर (ॲक्सेस करण्यायोग्य फॉर्म्युला संपादक):</strong> मोठे फॉर्म्युले सुधारण्यासाठी एक क्रांतिकारी साधन.<ul>
+<li><strong>एकदा दाबा <code>NVDA+E</code>, नंतर <code>F2</code>:</strong> सक्रिय सेलची रॉ फॉर्म्युला स्ट्रिंग त्वरित जाहीर करते (किंवा "No formula" जाहीर करते).</li>
+<li><strong>दोनदा दाबा <code>NVDA+E</code>, नंतर <code>F2</code>:</strong> मोठे, नेस्टेड फॉर्म्युले सुरक्षितपणे सुधारण्यासाठी संपूर्णपणे ॲक्सेस करण्यायोग्य, मल्टी-लाइन संपादक उघडते. सुलभ वाचनासाठी मूळ <code>Enter</code> ओळ विराम (line breaks) जोडते, आणि <code>Ctrl+Enter</code> ते पुन्हा Excel मध्ये जतन करते.</li>
+<li><em>सुरक्षा तपासण्या:</em> सिंटॅक्स त्रुटी तुमची शीट खराब करण्यापूर्वी सुरक्षितपणे पकडते, आणि फॉर्म्युला तुटल्यास तुम्हाला त्वरित सावध करण्यासाठी गणना-पश्चात त्रुटी (जसे की <code>#NAME?</code> किंवा <code>#DIV/0!</code>) शोधते.</li>
+</ul>
+</li>
+</ul>
+<h4>10 फॉर्म्युला ऑडिटिंग आणि मूल्यमापन सुधारणा:</h4>
+<ul>
+<li><strong>Excel: फॉर्म्युला ऑडिटिंग आणि मूल्यमापन:</strong> पूर्ववर्ती (Precedents) आणि अवलंबित (Dependents) विश्वासार्हपणे शोधण्यासाठी कस्टम शॉर्टकट (<code>NVDA+E</code>, नंतर <code>Shift+P</code> आणि <code>NVDA+E</code>, नंतर <code>Shift+D</code>) जोडले आहेत. शिवाय, Excel चा मूळ "Evaluate Formula" संवाद बॉक्स आता संपूर्णपणे ॲक्सेस करण्यायोग्य आहे; तुम्ही गणनेच्या प्रत्येक पायरीवर जाताना NVDA आपोआप मूल्यमापन केलेले परिणाम वाचते!</li>
+</ul>
+<h3>PowerPoint सुधारणा</h3>
+<h4>1. ॲक्सेस करण्यायोग्य कलर पिकर्स (Accessible Color Pickers)</h4>
+<ul>
+<li>PowerPoint मधील कस्टम कलर संवाद बॉक्स अनलॉक करते.</li>
+<li>"Red", "Green", आणि "Blue" संपादन बॉक्स अचूकपणे ओळखते आणि स्पष्टपणे वाचून दाखवते (<code>PowerPointRGBEdit</code> ओव्हरराइड करून).</li>
+<li>पूर्वी अदृश्य असलेले Hex इनपुट फील्ड मॅप करते जेणेकरून NVDA पूर्ण Hex रंग मूल्य स्वच्छपणे वाचू शकेल.</li>
 </ul>
 <h4>2. स्टँडर्ड कलर ग्रिड सपोर्ट</h4>
 <ul>
-<li>PowerPoint च्या "Standard" कलर हेक्सागॉन ग्रिडवर नेव्हिगेट करताना सहसा "Graphic" किंवा काहीच आवाज ऐकू येत नाही.</li>
-<li>BOA हेक्सागॉन ग्रिडवर तुमच्या ॲरो कीचा मागोवा घेते आणि बॅकग्राउंडमध्ये लपलेले रंगाचे मूल्य मिळवून रिअल-टाइममध्ये तुम्हाला घोषित करते (उदा. "Color #FF0000").</li>
+<li>PowerPoint "Standard" रंग षटकोनी (hexagon) ग्रिड नेव्हिगेट करताना सामान्यतः "Graphic" असे वाचले जाते किंवा शांतता राहते.</li>
+<li>BOA षटकोनावर तुमच्या बाण क्लींचा मागोवा घेते आणि लपवलेले रंग मूल्य शांतपणे मिळवते, आणि रिअल-टाइममध्ये तुम्हाला जाहीर करते (उदा. "Color #FF0000").</li>
 </ul>
-<h4>3. बल्क स्लाईड ऑर्गनायझर:</h4>
+<h4>3 बल्क स्लाइड ऑर्गनायझर:</h4>
 <ul>
-<li><strong>PowerPoint: बल्क स्लाईड ऑर्गनायझर (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>X</code>):</strong> Excel वैशिष्ट्याप्रमाणेच, तुम्ही आता पूर्णपणे ॲक्सेसिबल डायलॉग वापरून एकाच वेळी अनेक PowerPoint स्लाईड्स त्वरित रीऑर्डर करू शकता, हलवू शकता आणि मांडणी करू शकता.</li>
+<li><strong>PowerPoint: बल्क स्लाइड ऑर्गनायझर (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>X</code>):</strong> Excel वैशिष्ट्याप्रमाणेच, तुम्ही आता संपूर्णपणे ॲक्सेस करण्यायोग्य संवाद बॉक्स वापरून एकाच वेळी अनेक PowerPoint स्लाइड्सची पुनर्रचना, हलवणे आणि मांडणी त्वरित करू शकता.</li>
 </ul>
-<h4>4. स्लाईड लेआउट ॲनालायझर</h4>
+<h4>4 स्लाइड लेआउट विश्लेषक</h4>
 <ul>
-<li><strong>PowerPoint: स्लाईड लेआउट ॲनालायझर (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>L</code>):</strong> कर्सरची हालचाल अधिक सुलभ करण्यासाठी सध्याच्या सक्रिय स्लाईडचे त्वरित स्कॅनिंग करून तिचे अवकाशीय (spatial) लेआउट आणि ॲक्सेसिबिलिटी मर्यादा समजून घेते. म्हणजेच, येथे तुम्हाला Excel च्या शीट लेआउट ॲनालायझरप्रमाणेच सध्याच्या स्लाईडचे तपशील मिळतील.</li>
+<li><strong>PowerPoint: स्लाइड लेआउट विश्लेषक (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>L</code>):</strong> संपूर्णपणे सुरळीत आणि प्रतिसाद देणारा स्क्रीन रीडर अनुभव सुनिश्चित करण्यासाठी, तुमच्या सध्या सक्रिय स्लाइडची स्थानिक मांडणी आणि ॲक्सेसिबिलिटी मर्यादा समजून घेण्यासाठी त्वरित स्कॅन करते. म्हणजेच, येथे तुम्हाला Excel च्या शीट लेआउट विश्लेषकाप्रमाणेच वर्तमान स्लाइडबद्दल तपशील मिळतील.</li>
 </ul>
-<h4>5. संपूर्ण डॉक्युमेंट [PPT] ॲनालायझर</h4>
+<h4>5 संपूर्ण दस्तऐवज [PPT] विश्लेषक</h4>
 <ul>
-<li><strong>PowerPoint: संपूर्ण डॉक्युमेंट ॲनालायझर (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>D</code>):</strong> हे एक प्रगत, बॅकग्राउंडमध्ये चालणारे ॲक्सेसिबिलिटी टूल आहे जे NVDA च्या स्पीच इंजिनला न गोठवता संपूर्ण प्रेझेंटेशन मॅप करते. हे नेव्हिगेट करता येणारी व्हर्च्युअल अनुक्रमणिका (Virtual Table of Contents) प्रदान करते, रीडिंग ऑर्डरमधील विसंगती (Visual Order विरुद्ध Z-Order) शोधते, खूप जास्त मजकूर असलेल्या ("Wall of Text") स्लाईड्स ध्वजांकित करते आणि SmartArt व डेटा टेबल्स यांसारख्या गुंतागुंतीच्या घटकांना मॅप करते.</li>
+<li><strong>PowerPoint: संपूर्ण दस्तऐवज विश्लेषक (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>D</code>):</strong> एक अत्यंत प्रगत, पार्श्वभूमी-प्रक्रिया केलेले ॲक्सेसिबिलिटी साधन जे NVDA चे स्पीच इंजिन गोठवल्याशिवाय संपूर्ण सादरीकरणाचा नकाशा तयार करते. हे सखोल नेव्हिगेट करण्यायोग्य व्हर्च्युअल अनुक्रमणिका प्रदान करते, वाचन क्रम विसंगती (दृश्य क्रम वि. Z-क्रम) शोधते, "मजकुराची भिंत" (Wall of Text) स्लाइड्स चिन्हांकित करते आणि SmartArt आणि डेटा टेबल्ससारखे जटिल ऑब्जेक्ट्स मॅप करते.</li>
 </ul>
-<h4>6. शेप मूव्हमेंट [ॲडजस्टमेंट] सुधारणा:</h4>
+<h4>6 आकार हालचाल [समायोजन] सुधारणा:</h4>
 <ul>
-<li><strong>PowerPoint: शेप मूव्हमेंट ऑडिओ मोड (प्रायोगिक):</strong> PowerPoint कॅनव्हासमध्ये 3D अवकाशीय (Spatial) ऑडिओ संकेतांची ओळख करून देतो. तुम्ही एखादी वस्तू हलवताना त्याची दिशा आणि सीमा मर्यादा दर्शवणारा ऑडिओ फीडबॅक प्रदान करतो, ज्यामुळे जागेचे भान अधिक चांगले राहते.</li>
+<li><strong>PowerPoint: आकार हालचाल ऑडिओ मोड (प्रायोगिक):</strong> PowerPoint कॅनव्हासवर 3D स्थानिक ऑडिओ संकेत सादर करते. तुम्ही ऑब्जेक्ट हलवताना त्याची दिशा आणि सीमा मर्यादा दर्शविणारा श्रवण अभिप्राय प्रदान करते, ज्यामुळे स्थानिक जाणीव मोठ्या प्रमाणात सुधारते.</li>
 </ul>
-<h3>Word मधील सुधारणा:</h3>
-<h4>1. डॉक्युमेंट ॲनालायझर (पॉल यांच्या word access ॲड-ऑनवरून प्रेरित आणि विकसित केलेले):</h4>
+<h3>Word सुधारणा:</h3>
+<h4>1. पॉलच्या word access ॲड-ऑनपासून प्रेरित आणि व्युत्पन्न केलेला दस्तऐवज विश्लेषक:</h4>
 <ul>
-<li><strong>Word: डॉक्युमेंट ॲनालायझर (<code>NVDA+E</code>, नंतर <code>D</code>):</strong> तुमच्या Word डॉक्युमेंटचा संरचनात्मक आढावा त्वरित मिळवा. <em>(पॉल यांचे विशेष श्रेय आणि आभार: हे वैशिष्ट्य थेट त्यांच्या "Word Access" ॲड-ऑनवरून प्रेरित आहे. या क्षेत्रातील त्यांच्या महत्त्वपूर्ण कार्याबद्दल आम्ही त्यांचे मनापासून आभारी आहोत!)</em></li>
+<li><strong>Word: दस्तऐवज विश्लेषक (<code>NVDA+E</code>, नंतर <code>D</code>):</strong> तुमच्या Word दस्तऐवजाचे संरचनात्मक विहंगावलोकन त्वरित मिळवा. <em>(पॉलसाठी श्रेय आणि आभाराची विशेष नोंद: हे वैशिष्ट्य थेट त्यांच्या उत्कृष्ट "Word Access" ॲड-ऑनपासून प्रेरित होते. या क्षेत्रातील त्यांच्या पायाभूत कार्याबद्दल आम्ही अत्यंत कृतज्ञ आहोत!)</em></li>
 </ul>
 <h4>2. फॉरमॅटिंग ऑडिटर</h4>
 <ul>
-<li><strong>Word: फॉरमॅटिंग ऑडिटर (<code>NVDA+E</code>, नंतर <code>F</code>):</strong> व्हिज्युअल मानके राखण्यासाठी तुमच्या Word डॉक्युमेंटमधील फॉरमॅटिंगच्या विसंगती शोधतो.</li>
+<li><strong>Word: फॉरमॅटिंग ऑडिटर (<code>NVDA+E</code>, नंतर <code>F</code>):</strong> दृश्य मानकांची खात्री करण्यासाठी फॉरमॅटिंग विसंगतींसाठी तुमचा Word दस्तऐवज स्कॅन करते.</li>
 </ul>
-<h4>3. फूटनोट रीडर:</h4>
+<h4>3. तळटीपा, अंत्यटीपा आणि टिप्पण्या इंजिन (Footnotes, Endnotes &amp; Comments Engine)</h4>
+<p>आधुनिक Microsoft 365 (UIA) आणि क्लासिक Word दोन्हीमध्ये Word भाष्यांसाठी एक एकत्रित वाचन, ब्राउझिंग आणि संपादन प्रणाली.</p>
 <ul>
-<li><strong>Word: स्वयंचलित फूटनोट अनाउन्सर:</strong> तुमच्या सानुकूल BOA सेटिंग्जनुसार, तुम्ही वाचत असताना फूटनोट्स आता स्वयंचलितपणे मजकुराच्या मध्येच (inline) घोषित केल्या जातील. <em>(टीप: एंडनोट्स आणि कमेंट्सचा सपोर्ट भविष्यातील आवृत्तीत नियोजित आहे).</em></li>
+<li><strong>अक्षर आणि शब्द नेव्हिगेशन मोड:</strong> BOA सेटिंग्जमध्ये <strong>तळटीपा</strong>, <strong>अंत्यटीपा</strong> आणि <strong>टिप्पण्या</strong> स्वतंत्रपणे कॉन्फिगर करा (<code>Default NVDA behavior</code>, <code>Announce content (speech only)</code>, किंवा <code>Announce content with acoustic earcons (beeps)</code>). तळटीपा डीफॉल्टनुसार इनलाइन वाचल्या जातात; पर्यायी सूक्ष्म टोन (<strong>600 Hz</strong> सुरुवात / <strong>400 Hz</strong> समाप्ती) मुख्य मजकुरापासून भाष्य सामग्री वेगळी करतात, आणि टिप्पणी केलेल्या वाक्यांशात फिरताना पुनरावृत्ती होणाऱ्या घोषणा टाळल्या जातात.</li>
+<li><strong>सतत वाचन आणि से ऑल (Say All) मोड:</strong> <strong>Say All</strong>, ओळ, परिच्छेद आणि भाग वाचनादरम्यान पर्यायाने तळटीपा, अंत्यटीपा आणि टिप्पण्या इनलाइन जाहीर करा (डीफॉल्टनुसार <code>Off</code>, किंवा तळटीपा, अंत्यटीपा, सक्रिय टिप्पण्या आणि निराकरण केलेल्या टिप्पण्यांकडे दुर्लक्ष करण्यासाठी स्वतंत्र चेकबॉक्ससह <code>Speech only</code> किंवा <code>Speech with acoustic earcons</code> वर स्विच करा). रिच नोट्स नेस्टेड सूची, हायपरलिंक्स, टेबल्स, प्रतिमा, चार्ट्स, एम्बेड केलेले ऑब्जेक्ट्स आणि समीकरणे क्रमाने सुरळीतपणे वाचतात.</li>
+<li><strong>ऑन-डिमांड तपासणी आणि स्मार्ट राउटिंग (<code>NVDA+E</code>, नंतर <code>N</code>, <code>Shift+N</code>, <code>C</code>):</strong><ul>
+<li><strong>एकदा दाबणे:</strong> तुमच्या कर्सरवरील तळटीप (<code>N</code>), अंत्यटीप (<code>Shift+N</code>), किंवा टिप्पणी (<code>C</code>) वाचून दाखवते—टिप्पण्यांसाठी लेखक, निराकरण स्थिती, उत्तरांची संख्या आणि नवीनतम उत्तरासह.</li>
+<li><strong>दोनदा दाबणे (<code>&lt; 0.5 s</code>):</strong><ul>
+<li><strong>साध्या-मजकुराच्या टिपा:</strong> 4-स्तंभ विहंगावलोकनासह (<code>Mark / Index</code>, <code>Contents</code>, <code>Page</code>, <code>Preview</code>) किंवा <strong><code>Page X</code> फोल्डर ट्री दृश्यासह</strong> (<code>Alt+V</code>) <strong>नोट संपादक</strong> उघडते, जे तुम्हाला साधा मजकूर संपादित करण्यास आणि जतन करण्यास (<code>Alt+S</code> / <code>Ctrl+S</code>) अनुमती देते.</li>
+<li><strong>जटिल टिपा (रिच नोट ब्राउझर):</strong> टेबल्स, प्रतिमा, चार्ट्स, समीकरणे, सूची, लिंक्स किंवा फील्ड्स असलेल्या टिपा क्लिक करण्यायोग्य लिंक्स आणि संरचनात्मक टेबल्स जतन करून नेव्हिगेट करण्यायोग्य <strong>ब्राउझ मोड दर्शकामध्ये</strong> (NVDA 2026.3+ वर, जुन्या आवृत्त्यांवर स्वच्छपणे नोट संपादकाकडे परत येते) उघडतात. <strong><code>Alt+W</code></strong> (<em>Edit in Word</em>), <strong><code>Alt+P</code> / <code>Alt+N</code></strong> (<em>Previous / Next Note</em>, जेव्हा 2+ टिपा अस्तित्वात असतात), <strong><code>Alt+L</code></strong> (<em>All Notes List</em>), <strong><code>Alt+E</code></strong> (<em>Edit Plain Text</em>, केवळ साध्या टिपांसाठी), <strong><code>Alt+C</code></strong> (<em>Copy</em>), किंवा <strong><code>Escape</code></strong> (<em>Close</em>) वापरा.</li>
+<li><strong>टिप्पण्या:</strong> 3-स्तंभ सूची (<code>Author</code>, <code>Status</code>, <code>Comment Preview</code>) किंवा <strong>टिप्पणी आणि उत्तरे ट्री दृश्य</strong> (<code>Alt+V</code>), संपादन करण्यायोग्य टिप्पणी बॉक्स (<code>Alt+S</code> / <code>Ctrl+S</code>), आणि केवळ-वाचनीय उत्तरे पॅनेलसह <strong>टिप्पणी संपादक आणि थ्रेड दर्शक</strong> उघडते.</li>
 </ul>
-<h3>पायाभूत सुविधा आणि तांत्रिक कार्यपद्धती</h3>
-<h4>कमांड प्रीफिक्स मोड</h4>
-<p>इतर NVDA प्लगइन्ससोबत कीबोर्ड शॉर्टकटचे अंतर्गत संघर्ष टाळण्यासाठी, BOA <strong>कमांड प्रीफिक्स मोड</strong> वापरते:
-1. कमांड मोडमध्ये प्रवेश करण्यासाठी ॲक्टिव्हेशन हॉटकी दाबा. तुम्हाला एक तीव्र आवाजाचा बीप ऐकू येईल. डीफॉल्ट हॉटकी <code>NVDA+E</code> आहे.
-2. विशिष्ट वैशिष्ट्य कार्यान्वित करण्यासाठी दुय्यम की दाबा.
-3. तुम्ही चुकीची की दाबल्यास, तुम्हाला त्रुटी दर्शवणारा बीप ऐकू येईल.</p>
+</li>
+</ul>
+</li>
+<li><strong>पृष्ठ आणि ओव्हरफ्लो अहवाल + सुरक्षा रक्षक:</strong> मुख्य-मजकूर संदर्भ पृष्ठ आणि तळटीप दुसऱ्या पृष्ठावर जाते का (ओव्हरफ्लो) किंवा अंत्यटीप मुख्य भाग कोठे दिसतो हे दोन्ही दर्शवते. रिच नोट्सवर साध्या-मजकुराचे संपादन सुरक्षितपणे अवरोधित केले जाते जेणेकरून एम्बेड केलेले टेबल्स, प्रतिमा, लिंक्स किंवा समीकरणे चुकून पुसली जाऊ नयेत—त्याऐवजी तुम्हाला <strong>Edit in Word (<code>Alt+W</code>)</strong> कडे मार्गदर्शन केले जाते.</li>
+<li><strong>Word मध्ये संपादित करा आणि परतीचा अँकर (<code>NVDA+E</code>, नंतर <code>\</code>):</strong> नोट ब्राउझर किंवा नोट संपादकामध्ये <strong>Edit in Word (<code>Alt+W</code>)</strong> निवडल्याने थेट Word च्या तळटीप/अंत्यटीप पेनमध्ये उडी मारली जाते आणि ओळ स्वच्छपणे वाचली जाते. संपादन पूर्ण झाल्यावर, मुख्य दस्तऐवजातील तुमच्या अचूक जतन केलेल्या ठिकाणी थेट परत येण्यासाठी आणि पुनर्संचयित केलेली ओळ ऐकण्यासाठी <strong><code>NVDA+E</code>, नंतर <code>\</code></strong> दाबा.</li>
+<li><strong>संवाद बॉक्स कीबोर्ड शॉर्टकट:</strong> नोट आणि टिप्पणी संपादकांच्या आत, सादरीकरण दृश्यावर (<code>List view</code> / <code>Tree view</code>) जाण्यासाठी <strong><code>Alt+V</code></strong>, नोट्स/टिप्पण्या सूची किंवा ट्री आणि मजकूर संपादक यामध्ये जाण्यासाठी <strong><code>Ctrl+Tab</code> किंवा <code>F6</code></strong>, ब्राउझ फॉरमॅटेड उघडण्यासाठी <strong><code>Alt+B</code></strong>, जतन करण्यासाठी <strong><code>Alt+S</code> किंवा <code>Ctrl+S</code></strong>, आणि रद्द करण्यासाठी/बंद करण्यासाठी <strong><code>Escape</code></strong> दाबा.</li>
+<li><strong>कस्टमाइझ करण्यायोग्य जेश्चर:</strong> सर्व ऑन-डिमांड स्क्रिप्ट्स NVDA च्या इनपुट जेश्चर संवाद बॉक्समध्ये <code>BOA (Better Office Accessibility)</code> अंतर्गत थेट बांधल्या जाऊ शकतात.</li>
+</ul>
+<h4>4. दस्तऐवज घटक विच्छेदक (<code>NVDA+E</code>, नंतर <code>E</code>)</h4>
+<p>NVDA न गोठवता दस्तऐवज घटक स्कॅन करण्यासाठी, एक्सप्लोर करण्यासाठी, नेव्हिगेट करण्यासाठी आणि सुधारण्यासाठी एक नॉन-ब्लॉकिंग Word वर्कस्टेशन.</p>
+<ul>
+<li><strong>20 घटक प्रकार (<code>Alt+E</code>):</strong> <strong>टिप्पण्या</strong>, <strong>पुनरावृत्ती (ट्रॅक बदल)</strong>, <strong>तळटीपा</strong>, <strong>अंत्यटीपा</strong>, <strong>बुकमार्क्स</strong>, <strong>शीर्षके / टायटल्स</strong>, <strong>टेबल्स</strong>, <strong>हायपरलिंक्स</strong>, <strong>फील्ड्स</strong>, <strong>फॉर्म फील्ड्स</strong>, <strong>सामग्री नियंत्रणे (Content Controls)</strong>, <strong>ड्रॉइंग आकार (तरंगते)</strong>, <strong>इनलाइन आकार (मजकूर स्तर)</strong>, <strong>फ्रेम्स</strong>, <strong>विभाग (Sections)</strong>, <strong>स्पेलिंग त्रुटी</strong>, <strong>व्याकरण त्रुटी</strong>, <strong>गणित समीकरणे</strong>, <strong>उद्धरणे आणि संदर्भ</strong>, आणि <strong>कॅप्शन (आकृत्या आणि टेबल्स)</strong> तपासा.</li>
+<li><strong>5 शोध व्याप्ती (<code>Alt+S</code>) आणि वाढीव लोडिंग:</strong> <strong>निवड / कर्सर क्षेत्र</strong> (किंवा सभोवतालचा परिच्छेद), <strong>संपूर्ण दस्तऐवज</strong>, <strong>वर्तमान पृष्ठ</strong>, <strong>कर्सरपासून दस्तऐवजाच्या शेवटपर्यंत</strong>, किंवा <strong>दस्तऐवजाच्या सुरुवातीपासून कर्सरपर्यंत</strong> स्कॅन करा. मोठे दस्तऐवज प्रतिसाद देणाऱ्या बॅचमध्ये स्कॅन केले जातात आणि मागणीनुसार अतिरिक्त आयटम आणण्यासाठी <strong>Load More (<code>Alt+L</code>)</strong> बटण दिले जाते.</li>
+<li><strong>सूची दृश्य आणि स्मार्ट ट्री दृश्य (<code>Alt+V</code>):</strong> Word पुन्हा स्कॅन न करता फ्लॅट <strong>List view</strong> आणि प्रकार-जागरूक <strong>Tree view</strong> मध्ये त्वरित स्विच करा—शीर्षकांसाठी नेस्टेड H1–H9 बाह्यरेषा स्तर, तळटीपा/अंत्यटीपांसाठी ओव्हरफ्लो बॅजसह <code>Page X</code> अँकर फोल्डर्स, टिप्पण्यांसाठी विस्तारण्यायोग्य उत्तरांसह सक्रिय वि. निराकरण केलेले फोल्डर्स, उद्धरणांसाठी सत्यापित वि. निराकरण न झालेली संदर्भसूची स्थिती, आकारांसाठी गहाळ ऑल्ट मजकूर वि. ऑल्ट मजकूर आहे / मजकूर बॉक्स, टेबल्ससाठी एकसमान वि. अनियमित रचना, आणि पुनरावृत्ती, हायपरलिंक्स, बुकमार्क्स, कॅप्शन, फील्ड्स, सामग्री नियंत्रणे आणि समीकरणांसाठी गटबद्ध केलेल्या श्रेणींसह.</li>
+<li><strong>रिच मेटाडेटा पूर्वावलोकन (<code>Alt+P</code>):</strong> एका दृष्टीक्षेपात घटक-विशिष्ट तपशील वाचा—जसे की रेखीय गणित समीकरणे आणि सभोवतालचा संदर्भ, उद्धरणांसाठी संदर्भसूची स्रोत पडताळणी आणि वाक्य संदर्भ, कॅप्शनसाठी समीप आकृती/टेबल तपासण्या, विभाग पृष्ठ सेटअप (सेमीमध्ये समास, कागदाचा आकार, अभिमुखता, ब्रेक प्रकार), फॉर्म फील्ड स्थिती/मदत सूचना, सामग्री नियंत्रण प्रकार आणि तपासलेल्या स्थिती, आकार/फ्रेम परिमाणे, स्पेलिंग सूचना, आणि व्याकरण त्रुटींसाठी Microsoft Editor पुनरावलोकन मार्गदर्शन.</li>
+<li><strong>इन-प्लेस क्रिया आणि शॉर्टकट:</strong><ul>
+<li><strong>नेव्हिगेशन आणि वाचन:</strong> <strong><code>Enter</code></strong> किंवा <strong><code>Alt+G</code></strong> (Word मधील घटकावर <em>Go To</em>, किंवा ट्री दृश्यात फोल्डर टॉगल करा), <strong><code>Ctrl+Tab</code> / <code>F6</code></strong> (फिल्टर्स आणि परिणामांमध्ये स्विच करा), <strong><code>Space</code></strong> (पूर्ण मजकूर/फोल्डर स्थिती वाचून दाखवा), <strong><code>Ctrl+Space</code></strong> (नवीनतम टिप्पणी उत्तर जाहीर करा), <strong><code>Alt+C</code></strong> (<em>Copy All</em> सारांश), <strong><code>Escape</code></strong> (<em>Close</em>).</li>
+<li><strong>संपादन आणि क्रिया:</strong> <strong><code>Alt+O</code> / <code>Ctrl+O</code></strong> (<em>Open Link</em>), <strong><code>Alt+N</code> / <code>F2</code></strong> (<em>Rename Bookmark</em>), <strong><code>Alt+A</code></strong> (स्पेलिंग दुरुस्ती <em>Apply</em> करा किंवा पुनरावृत्ती <em>Accept</em> करा), <strong><code>Alt+J</code></strong> (पुनरावृत्ती <em>Reject</em> करा), <strong><code>Alt+T</code> / <code>Ctrl+T</code></strong> (आकारांवर <em>Edit Alt Text</em>), <strong><code>Alt+R</code></strong> (टिप्पणीला <em>Reply</em> द्या), <strong><code>Alt+M</code> / <code>Ctrl+M</code></strong> (टिप्पण्या किंवा साध्या तळटीपा/अंत्यटीपांवर <em>Modify Text</em>), <strong><code>Alt+U</code> / <code>Ctrl+U</code></strong> (टिप्पण्यांवर <em>Modify Author</em>), आणि <strong><code>Alt+D</code> / <code>Delete</code></strong> (समर्थित आयटम <em>Delete</em> करा, किंवा पुनरावृत्तीसाठी नाकारण्याची पुष्टी करा).</li>
+</ul>
+</li>
+</ul>
+<h3>पायाभूत सुविधा आणि तांत्रिक यंत्रणा</h3>
+<h4>कमांड प्रीफिक्स मोड (The Command Prefix Mode)</h4>
+<p>इतर NVDA प्लगइनसह कीस्ट्रोक संघर्ष टाळण्यासाठी, BOA <strong>कमांड प्रीफिक्स मोड</strong> वापरते:</p>
+<ol>
+<li>कमांड मोडमध्ये प्रवेश करण्यासाठी सक्रियकरण हॉटकी दाबा. तुम्हाला उच्च-पिच बीप आवाज ऐकू येईल. डीफॉल्ट NVDA अधिक E आहे.</li>
+<li>विशिष्ट वैशिष्ट्य ट्रिगर करण्यासाठी दुय्यम की दाबा.</li>
+<li>जर तुम्ही अवैध की दाबली, तर तुम्हाला त्रुटी बीप आवाज ऐकू येईल.</li>
+</ol>
 <h4>कस्टमायझेशन आणि सेटिंग्ज पॅनेल</h4>
 <ul>
-<li>BOA वैशिष्ट्ये पूर्णपणे मॉड्युलर आहेत आणि कधीही सुरू किंवा बंद केली जाऊ शकतात. वैयक्तिक वैशिष्ट्ये सुरू किंवा बंद करण्यासाठी <code>NVDA Menu -&gt; Preferences -&gt; Settings -&gt; BOA Office Enhancements</code> वर जा.</li>
-<li><strong>इंटेलिजेंट ॲक्सिलेटर कीज:</strong> पॅनेलमधील प्रत्येक सेटिंगमध्ये गणिताच्या दृष्टीने अद्वितीय <code>Alt+Key</code> ॲक्सिलेटर शॉर्टकट आहे. उदाहरणार्थ, Excel ग्रुपवर त्वरित जाण्यासाठी <code>Alt+E</code>, PowerPoint साठी <code>Alt+P</code>, आणि Word साठी <code>Alt+W</code> दाबा.</li>
-<li>सेटिंग्ज एका स्वतंत्र JSON फाइलमध्ये (<code>boa_settings.json</code>) सुरक्षितपणे जतन केल्या जातात, ज्यामुळे warme मुख्य NVDA कॉन्फिगरेशन कधीही खराब होणार नाही याची खात्री मिळते.</li>
-<li>भविष्यात Microsoft Office ने एखादा ॲक्सेसिबिलिटीचा दोष अधिकृतपणे दुरुस्त केल्यास, तुम्ही ॲड-ऑनची इतर कार्यक्षमता न गमावता BOA चा विशिष्ट ओव्हरराइड हुक सुरक्षितपणे बंद करू शकता.</li>
-<li><strong>इनपुट जेस्चर्स कस्टमायझेशन:</strong> सर्व ऑफिस ॲप्समधील सर्व वैशिष्ट्ये अधिकृतपणे NVDA च्या इनपुट जेस्चर्स डायलॉगमध्ये समाविष्ट केली आहेत, ज्यामुळे तुम्हाला प्रत्येक कीबोर्ड शॉर्टकट कस्टमाईज करण्याचे पूर्ण स्वातंत्र्य मिळते.</li>
+<li>BOA वैशिष्ट्ये संपूर्णपणे मॉड्यूलर आहेत आणि कधीही सक्षम किंवा अक्षम केली जाऊ शकतात. वैयक्तिक वैशिष्ट्ये चालू किंवा बंद करण्यासाठी <code>NVDA Menu -&gt; Preferences -&gt; Settings -&gt; BOA Office Enhancements</code> वर जा.</li>
+<li><strong>बुद्धिमान प्रवेगक की (Accelerator Keys):</strong> पॅनेलमधील प्रत्येक सेटिंगमध्ये गणितीयदृष्ट्या अद्वितीय <code>Alt+Key</code> प्रवेगक शॉर्टकट असतो. उदाहरणार्थ, Excel गटावर त्वरित जाण्यासाठी <code>Alt+E</code>, PowerPoint साठी <code>Alt+P</code>, आणि Word साठी <code>Alt+W</code> दाबा.</li>
+<li>सेटिंग्ज एका स्वतंत्र JSON फाइलमध्ये (<code>boa_settings.json</code>) सुरक्षितपणे जतन केल्या जातात, ज्यामुळे तुमचे मूळ NVDA कॉन्फिगरेशन कधीही खराब होत नाही याची खात्री होते.</li>
+<li>जर Microsoft Office ने भविष्यात अधिकृतपणे ॲक्सेसिबिलिटी बग दुरुस्त केला, तर तुम्ही ॲड-ऑनची उर्वरित कार्यक्षमता न गमावता BOA चा विशिष्ट ओव्हरराइड हुक सुरक्षितपणे अक्षम करू शकता.</li>
+<li><strong>इनपुट जेश्चर कस्टमायझेशन:</strong> सर्व Office ॲप्समधील सर्व वैशिष्ट्ये मूळ NVDA इनपुट जेश्चर संवाद बॉक्समध्ये स्पष्टपणे दर्शविली गेली आहेत, ज्यामुळे तुम्हाला प्रत्येक कीबोर्ड शॉर्टकट कस्टमाइझ करण्याचे संपूर्ण स्वातंत्र्य मिळते.</li>
 </ul>
-<h4>सुरक्षा आणि एकत्रीकरण (Integration) मर्यादा</h4>
+<h4>सुरक्षा आणि एकत्रीकरण सीमा</h4>
 <ul>
-<li>इतर ॲप्लिकेशन्समध्ये डेटा लीक होण्यापासून रोखण्यासाठी क्लिपबोर्ड इंजेक्शन्स विंडो फोरग्राउंड प्रोसेस आयडीची काटेकोरपणे पडताळणी करतात.</li>
-<li>काही सानुकूल हॉटकीज NVDA च्या इनपुट जेस्चर्स डायलॉगमध्ये "Better Office Accessibility" श्रेणीअंतर्गत पूर्णपणे समाविष्ट आहेत.</li>
+<li>इतर ॲप्लिकेशन्समध्ये डेटा गळती रोखण्यासाठी क्लिपबोर्ड इंजेक्शन्स विंडो फोरग्राउंड प्रक्रिया आयडीची काटेकोरपणे पडताळणी करतात.</li>
+<li>Excel, Word, आणि PowerPoint मधील कस्टम हॉटकी NVDA च्या इनपुट जेश्चर संवाद बॉक्समध्ये <code>"BOA (Better Office Accessibility)"</code> श्रेणी अंतर्गत दर्शविल्या जातात.</li>
 </ul>
 <hr />
-<h2>📋 आवश्यकता</h2>
+<h2>📋 आवश्यकता (Requirements)</h2>
 <ul>
-<li><strong>NVDA:</strong> Version 2026.1.0 किंवा नंतरची.</li>
-<li><strong>ॲप्लिकेशन्स:</strong> Microsoft Excel आणि Microsoft PowerPoint.</li>
+<li><strong>NVDA:</strong> आवृत्ती 2026.1.0 किंवा त्यानंतरची (2026.3.1 पर्यंत तपासलेली).</li>
+<li><strong>ॲप्लिकेशन्स:</strong> Microsoft Excel, Microsoft Word, आणि Microsoft PowerPoint.</li>
 </ul>
 <hr />
-<h2>💾 इन्स्टॉलेशन</h2>
+<h2>💾 स्थापना (Installation)</h2>
 <ol>
-<li>नवीन <code>.nvda-addon</code> रिलीज फाइल डाउनलोड करा, किंवा ती मूळ NVDA ॲड-ऑन स्टोअरमध्ये शोधा.</li>
-<li>फाईलमधून इन्स्टॉल करत असल्यास, फाईल उघडा किंवा <code>NVDA's Add-on Store -&gt; Install from external file</code> वापरा.</li>
-<li>NVDA रीस्टार्ट करा.</li>
+<li>नवीनतम <code>.nvda-addon</code> रिलीझ फाइल डाउनलोड करा, किंवा मूळ NVDA ॲड-ऑन स्टोअरमध्ये ती शोधा.</li>
+<li>फाइलमधून स्थापित करत असल्यास, फाइल उघडा किंवा <code>NVDA's Add-on Store -&gt; Install from external file</code> वापरा.</li>
+<li>NVDA पुन्हा सुरू करा.</li>
 </ol>
 <hr />
-<h2>🛠️ बदल सूची (Changelog)</h2>
-<h3>Version 2.0.1</h3>
-<h4>UX/UI सुधारणा</h4>
-<ul>
-<li><strong>टॅब केलेला सेटिंग्ज डायलॉग:</strong> <code>wx.Notebook</code> वापरून BOA सेटिंग्ज पॅनेल प्रवेशयोग्य टॅबमध्ये (&amp;Excel, &amp;Word, आणि &amp;PowerPoint) पुनर्रचित केले गेले आहे, ज्यामुळे स्क्रीन रीडर नेव्हिगेशनमध्ये मोठ्या प्रमाणात सुधारणा झाली आहे. तुम्ही <code>Alt+E</code>, <code>Alt+W</code>, <code>Alt+P</code> किंवा मानक शॉर्टकट <code>Ctrl+PageDown</code>/<code>Ctrl+PageUp</code> वापरून टॅब दरम्यान द्रुतपणे स्विच करू शकता.</li>
-<li><strong>NVDA 2026.2 सुसंगतता:</strong> NVDA 2026.2 साठी चाचणी केली आणि प्रमाणित केली गेली.</li>
-</ul>
-<h3>Version 2.0.0</h3>
+<h2>🛠️ बदल नोंद (Changelog)</h2>
+<h3>आवृत्ती 3.0.0</h3>
 <h4>नवीन वैशिष्ट्ये</h4>
 <ul>
-<li><strong>PowerPoint: संपूर्ण डॉक्युमेंट ॲनालायझर (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>D</code>):</strong> हे एक प्रगत, बॅकग्राउंडमध्ये चालणारे ॲक्सेसिबिलिटी टूल आहे जे NVDA च्या स्पीच इंजिनला न गोठवता संपूर्ण प्रेझेंटेशन मॅप करते. हे नेव्हिगेट करता येणारी व्हर्च्युअल अनुक्रमणिका (Virtual Table of Contents) प्रदान करते, रीडिंग ऑर्डरमधील विसंगती (Visual Order विरुद्ध Z-Order) शोधते, खूप जास्त मजकूर असलेल्या ("Wall of Text") स्लाईड्स ध्वजांकित करते आणि SmartArt व डेटा टेबल्स यांसारख्या गुंतागुंतीच्या घटकांना मॅप करते.</li>
-<li><strong>PowerPoint: स्लाईड लेआउट ॲनालायझर (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>L</code>):</strong> कर्सरची हालचाल अधिक सुलभ करण्यासाठी सध्याच्या सक्रिय स्लाईडचे त्वरित स्कॅनिंग करून तिचे अवकाशीय (spatial) लेआउट आणि ॲक्सेसिबिलिटी मर्यादा समजून घेते. म्हणजेच, येथे तुम्हाला Excel च्या शीट लेआउट ॲनालायझरप्रमाणेच सध्याच्या स्लाईडचे तपशील मिळतील.</li>
-<li><strong>PowerPoint: बल्क स्लाईड ऑर्गनायझर (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>X</code>):</strong> Excel वैशिष्ट्याप्रमाणेच, तुम्ही आता पूर्णपणे ॲक्सेसिबल डायलॉग वापरून एकाच वेळी अनेक PowerPoint स्लाईड्स त्वरित रीऑर्डर करू शकता, हलवू शकता आणि मांडणी करू शकता.</li>
-<li><strong>PowerPoint: शेप मूव्हमेंट ऑडिओ मोड (प्रायोगिक):</strong> PowerPoint कॅनव्हासमध्ये 3D अवकाशीय (Spatial) ऑडिओ संकेतांची ओळख करून देतो. तुम्ही एखादी वस्तू हलवताना त्याची दिशा आणि सीमा मर्यादा दर्शवणारा ऑडिओ फीडबॅक प्रदान करतो, ज्यामुळे जागेचे भान अधिक चांगले राहते. जसे की नमूद केले आहे हे प्रायोगिक आहे, यात सुधारणा करण्यासाठी अभिप्रायाची (feedback) प्रतीक्षा आहे.</li>
-<li><strong>Word: फॉरमॅटिंग ऑडिटर (<code>NVDA+E</code>, नंतर <code>F</code>):</strong> व्हिज्युअल मानके राखण्यासाठी तुमच्या Word डॉक्युमेंटमधील फॉरमॅटिंगच्या विसंगती शोधतो.</li>
-<li><strong>Word: डॉक्युमेंट ॲनालायझर (<code>NVDA+E</code>, नंतर <code>D</code>):</strong> तुमच्या Word डॉक्युमेंटचा संरचनात्मक आढावा त्वरित मिळवा. <em>(पॉल यांचे विशेष श्रेय आणि आभार: हे वैशिष्ट्य थेट त्यांच्या "Word Access" ॲड-ऑनवरून प्रेरित आहे. या क्षेत्रातील त्यांच्या महत्त्वपूर्ण कार्याबद्दल आम्ही त्यांचे मनापासून आभारी आहोत!)</em></li>
-<li><strong>Word: स्वयंचलित फूटनोट अनाउन्सर:</strong> तुमच्या सानुकूल BOA सेटिंग्जनुसार, तुम्ही वाचत असताना फूटनोट्स आता स्वयंचलितपणे मजकुराच्या मध्येच (inline) घोषित केल्या जातील. <em>(टीप: एंडनोट्स आणि कमेंट्सचा सपोर्ट भविष्यातील आवृत्तीत नियोजित आहे).</em></li>
-<li><strong>Excel: द पॉवर एडिटर (ॲक्सेसिबल फॉर्म्युला एडिटर):</strong> मोठे फॉर्म्युला सुधारण्यासाठी अत्यंत महत्त्वपूर्ण साधन (game-changer).</li>
-<li><strong><code>NVDA+E</code> एकदा दाबा, नंतर <code>F2</code>:</strong> सक्रिय सेलची मूळ फॉर्म्युला स्ट्रिंग त्वरित घोषित करतो (किंवा "No formula" असे घोषित करतो).</li>
-<li><strong><code>NVDA+E</code> दोनदा दाबा, नंतर <code>F2</code>:</strong> मोठे, नेस्टेड फॉर्म्युला सुरक्षितपणे सुधारण्यासाठी पूर्णपणे ॲक्सेसिबल, मल्टी-लाइन एडिटर उघडतो. सोप्या वाचनासाठी मूळ <code>Enter</code> की ओळ बदलण्यास मदत करते आणि <code>Ctrl+Enter</code> मुळे ते Excel मध्ये परत जतन होते.</li>
-<li><em>सुरक्षा तपासण्या (Safety Checks):</em> तुमचे शीट खराब होण्यापूर्वी सिंटॅक्स चुका शोधते आणि कॅल्क्युलेशन नंतरच्या चुका (उदा. <code>#NAME?</code> किंवा <code>#DIV/0!</code>) ओळखते जेणेकरून फॉर्म्युला चुकला असल्यास त्वरित चेतावनी देता येईल.</li>
-<li><strong>Excel: फॉर्म्युला ऑडिटिंग आणि इव्हॅल्युएशन:</strong> Precedents आणि Dependents चा विश्वसनीय मागोवा (trace) घेण्यासाठी सानुकूल शॉर्टकट्स (<code>NVDA+E</code>, नंतर <code>Shift+P</code> आणि <code>NVDA+E</code>, नंतर <code>Shift+D</code>) जोडले आहेत. याव्यतिरिक्त, Excel चा मूळ "Evaluate Formula" डायलॉग आता पूर्णपणे ॲक्सेसिबल आहे; तुम्ही कॅल्क्युलेशनच्या पायऱ्या तपासत असताना NVDA स्वयंचलितपणे इव्हॅल्युएटेड परिणाम वाचून दाखवतो!</li>
-<li><strong>Excel: Cell Monitor Pro सुधारणा:</strong></li>
-<li><strong>स्लॉट मॅनेजर डायलॉग (<code>NVDA+E</code>, नंतर <code>Alt+M</code>):</strong> तुमच्या सर्व सक्रिय मॉनिटर केलेल्या सेल्सची सूची दर्शवणारा डायलॉग उघडतो. त्यापैकी एकावर त्वरित जाण्यासाठी <code>Enter</code> दाबा.</li>
-<li><strong>मागे फिरा / वॉर्म बॅक (<code>NVDA+E</code>, नंतर <code>\</code>):</strong> एखादा स्लॉट तपासल्यानंतर तुम्हाला तुमच्या आधीच्या सेलवर त्वरित परत नेतो.</li>
-<li><strong>थेट स्लॉट जंप (<code>Alt</code> + <code>Slot Number</code>):</strong> प्रीफिक्स पूर्णपणे बायपास करून नियुक्त केलेल्या सेल स्लॉटवर त्वरित जा.</li>
-<li><strong>इनपुट जेस्चर्स कस्टमायझेशन:</strong> सर्व ऑफिस ॲप्समधील सर्व वैशिष्ट्ये अधिकृतपणे NVDA च्या इनपुट जेस्चर्स डायलॉगमध्ये समाविष्ट केली आहेत, ज्यामुळे तुम्हाला प्रत्येक कीबोर्ड शॉर्टकट कस्टमाईज करण्याचे पूर्ण स्वातंत्र्य मिळते.</li>
+<li><strong>Word: दस्तऐवज घटक विच्छेदक (<code>NVDA+E</code>, नंतर <code>E</code>):</strong> टिप्पण्या, ट्रॅक केलेल्या पुनरावृत्ती, तळटीपा, अंत्यटीपा, बुकमार्क्स, शीर्षके, टेबल्स, हायपरलिंक्स, फील्ड्स, फॉर्म फील्ड्स, सामग्री नियंत्रणे, तरंगते आणि इनलाइन आकार, फ्रेम्स, विभाग, स्पेलिंग त्रुटी, व्याकरण त्रुटी, गणित समीकरणे, उद्धरणे आणि संदर्भ, आणि कॅप्शनसह <strong>20 Word दस्तऐवज घटक प्रकार</strong> स्कॅन करण्यासाठी, ब्राउझ करण्यासाठी आणि संपादित करण्यासाठी एक जलद, प्रतिसाद देणारे वर्कस्टेशन. यात 5 शोध व्याप्ती, बॅच लोडिंग (<strong>Load More</strong>, <code>Alt+L</code>), रिच पूर्वावलोकने, आणि इन-प्लेस क्रिया (घटकावर जाणे, लिंक्स उघडणे, बुकमार्क्सचे नाव बदलणे, स्पेलिंग सुधारणा लागू करणे, ऑल्ट मजकूर संपादित करणे, टिप्पण्यांना उत्तर देणे/संपादित करणे, आणि पुनरावृत्ती स्वीकारणे/नाकारणे) समाविष्ट आहेत.</li>
+<li><strong>Word: तळटीपा, अंत्यटीपा आणि टिप्पण्या इंजिन (<code>NVDA+E</code>, नंतर <code>N</code>, <code>Shift+N</code>, <code>C</code>, <code>\</code>):</strong><ul>
+<li><strong>वेगळे अक्षर वि. सतत वाचन:</strong> अक्षर/शब्द नेव्हिगेशन दरम्यान, Say All / ओळ / परिच्छेद वाचनादरम्यान, किंवा दोन्हीमध्ये तळटीपा, अंत्यटीपा आणि टिप्पण्या वाचायच्या का ते निवडा—पर्यायी सौम्य फ्रेमिंग टोन (<strong>600 Hz</strong> सुरुवात / <strong>400 Hz</strong> समाप्ती) आणि निराकरण केलेल्या टिप्पण्यांकडे दुर्लक्ष करण्याच्या नियंत्रणांसह.</li>
+<li><strong>ऑन-डिमांड वाचन आणि स्मार्ट दर्शक:</strong> तुमच्या कर्सरवर संपूर्ण तपशील ऐकण्यासाठी <code>N</code> (तळटीप), <code>Shift+N</code> (अंत्यटीप), किंवा <code>C</code> (टिप्पणी) एकदा दाबा; साध्या टिपा संपादित करण्यासाठी, टिप्पणी थ्रेड्स व्यवस्थापित करण्यासाठी, किंवा NVDA 2026.3+ वर ॲक्सेस करण्यायोग्य <strong>Browse Mode</strong> दर्शकामध्ये रिच नोट्स (टेबल्स, प्रतिमा, समीकरणे, सूची आणि लिंक्ससह) ब्राउझ करण्यासाठी दोनदा दाबा.</li>
+<li><strong>पृष्ठ ओव्हरफ्लो आणि सुरक्षित संपादन:</strong> पृष्ठांवर तळटीपा आणि अंत्यटीपा कोठे बसतात किंवा ओव्हरफ्लो होतात हे दर्शवते, अपघाती साध्या-मजकुराच्या ओव्हरराईट्सपासून जटिल टिपांचे संरक्षण करते, आणि तुम्हाला Word मध्ये उडी मारण्याची (<strong>Edit in Word</strong>, <code>Alt+W</code>) आणि <code>NVDA+E</code>, नंतर <code>\</code> सह तुमच्या अचूक वाचन स्थानावर परत येण्याची परवानगी देते.</li>
+<li><strong>कस्टमाइझ करण्यायोग्य जेश्चर:</strong> सर्व कमांड्सना NVDA च्या इनपुट जेश्चर संवाद बॉक्समध्ये <code>BOA (Better Office Accessibility)</code> अंतर्गत कस्टम शॉर्टकट नियुक्त केले जाऊ शकतात.</li>
+</ul>
+</li>
+<li><strong>सूची दृश्य आणि ट्री दृश्य सादरीकरणे (<code>Alt+V</code>):</strong> घटक विच्छेदक, नोट संपादक (<code>Page X</code> फोल्डर्स), आणि टिप्पणी संपादक (टिप्पणी उत्तर थ्रेड्स) मध्ये लक्षात ठेवलेला <strong>List view / Tree view</strong> टॉगल जोडला आहे, ज्यामध्ये <code>Ctrl+Tab</code> / <code>F6</code> पेन स्विचिंग आणि दृश्ये अद्यतनित होताना शून्य फोकस जंपिंग आहे.</li>
+</ul>
+<h4>UX/UI आणि सुसंगतता सुधारणा</h4>
+<ul>
+<li><strong>विस्तारित Word सेटिंग्ज टॅब:</strong> जुन्या सिंगल तळटीप ड्रॉपडाउनच्या जागी घटक विच्छेदक, प्रति-प्रकार अक्षर/शब्द नेव्हिगेशन, Say All सतत वाचन, टिप्पणी फिल्टरिंग आणि ऑन-डिमांड हॉटकीसाठी स्वतंत्र सेटिंग्ज आणल्या आहेत—तुमच्या मागील BOA सेटिंग्ज आपोआप जतन ठेवल्या जातात.</li>
+<li><strong>सुधारित Word 365 आणि क्लासिक Word विश्वासार्हता:</strong> आधुनिक Microsoft 365 आणि क्लासिक Word दोन्हीमध्ये वैशिष्ट्ये सातत्याने कार्य करतील यासाठी <strong>दस्तऐवज विश्लेषक</strong> आणि भाष्य वाचनामध्ये Word दस्तऐवज ॲक्सेस मजबूत केला आहे.</li>
+<li><strong>NVDA 2026.3.1 सपोर्ट:</strong> NVDA 2026.3.1 साठी सुसंगतता तपासली आणि अद्यतनित केली आहे.</li>
+</ul>
+<h3>आवृत्ती 2.0.1</h3>
+<h4>UX/UI सुधारणा</h4>
+<ul>
+<li><strong>टॅब केलेला सेटिंग्ज संवाद बॉक्स: [Vision Assistant Pro पासून प्रेरित]</strong> <code>wx.Notebook</code> वापरून BOA सेटिंग्ज पॅनेलची पुनर्रचना ॲक्सेस करण्यायोग्य टॅबमध्ये (&amp;Excel, &amp;Word, आणि &amp;PowerPoint) केली आहे, ज्यामुळे स्क्रीन रीडर नेव्हिगेशन मोठ्या प्रमाणात सुधारले आहे आणि लांब स्क्रोलिंग सूची काढून टाकल्या आहेत.</li>
+<li><strong>NVDA 2026.2 सुसंगतता:</strong> NVDA 2026.2 साठी सुसंगतता तपासली आणि सुनिश्चित केली आहे.</li>
+</ul>
+<h3>आवृत्ती 2.0.0</h3>
+<h4>नवीन वैशिष्ट्ये</h4>
+<ul>
+<li><strong>PowerPoint: संपूर्ण दस्तऐवज विश्लेषक (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>D</code>):</strong> एक अत्यंत प्रगत, पार्श्वभूमी-प्रक्रिया केलेले ॲक्सेसिबिलिटी साधन जे NVDA चे स्पीच इंजिन गोठवल्याशिवाय संपूर्ण सादरीकरणाचा नकाशा तयार करते. हे सखोल नेव्हिगेट करण्यायोग्य व्हर्च्युअल अनुक्रमणिका प्रदान करते, वाचन क्रम विसंगती (दृश्य क्रम वि. Z-क्रम) शोधते, "मजकुराची भिंत" (Wall of Text) स्लाइड्स चिन्हांकित करते आणि SmartArt आणि डेटा टेबल्ससारखे जटिल ऑब्जेक्ट्स मॅप करते.</li>
+<li><strong>PowerPoint: स्लाइड लेआउट विश्लेषक (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>L</code>):</strong> संपूर्णपणे सुरळीत आणि प्रतिसाद देणारा स्क्रीन रीडर अनुभव सुनिश्चित करण्यासाठी, तुमच्या सध्या सक्रिय स्लाइडची स्थानिक मांडणी आणि ॲक्सेसिबिलिटी मर्यादा समजून घेण्यासाठी त्वरित स्कॅन करते. म्हणजेच, येथे तुम्हाला Excel च्या शीट लेआउट विश्लेषकाप्रमाणेच वर्तमान स्लाइडबद्दल तपशील मिळतील.</li>
+<li><strong>PowerPoint: बल्क स्लाइड ऑर्गनायझर (प्रायोगिक) (<code>NVDA+E</code>, नंतर <code>X</code>):</strong> Excel वैशिष्ट्याप्रमाणेच, तुम्ही आता संपूर्णपणे ॲक्सेस करण्यायोग्य संवाद बॉक्स वापरून एकाच वेळी अनेक PowerPoint स्लाइड्सची पुनर्रचना, हलवणे आणि मांडणी त्वरित करू शकता.</li>
+<li><strong>PowerPoint: आकार हालचाल ऑडिओ मोड (प्रायोगिक):</strong> PowerPoint कॅनव्हासवर 3D स्थानिक ऑडिओ संकेत सादर करते. तुम्ही ऑब्जेक्ट हलवताना त्याची दिशा आणि सीमा मर्यादा दर्शविणारा श्रवण अभिप्राय प्रदान करते, ज्यामुळे स्थानिक जाणीव मोठ्या प्रमाणात सुधारते. नमूद केल्याप्रमाणे हे प्रायोगिक आहे, ते सुधारण्यासाठी अभिप्रायाची प्रतीक्षा आहे.</li>
+<li><strong>Word: फॉरमॅटिंग ऑडिटर (<code>NVDA+E</code>, नंतर <code>F</code>):</strong> दृश्य मानकांची खात्री करण्यासाठी फॉरमॅटिंग विसंगतींसाठी तुमचा Word दस्तऐवज स्कॅन करते.</li>
+<li><strong>Word: दस्तऐवज विश्लेषक (<code>NVDA+E</code>, नंतर <code>D</code>):</strong> तुमच्या Word दस्तऐवजाचे संरचनात्मक विहंगावलोकन त्वरित मिळवा. <em>(पॉलसाठी श्रेय आणि आभाराची विशेष नोंद: हे वैशिष्ट्य थेट त्यांच्या उत्कृष्ट "Word Access" ॲड-ऑनपासून प्रेरित होते. या क्षेत्रातील त्यांच्या पायाभूत कार्याबद्दल आम्ही अत्यंत कृतज्ञ आहोत!)</em></li>
+<li><strong>Word: स्वयंचलित तळटीप उद्घोषक:</strong> तुमच्या कस्टम BOA सेटिंग्जनुसार, तुम्ही वाचत असताना तळटीपा आता आपोआप इनलाइन जाहीर केल्या जातील. <em>(टीप: अंत्यटीपा आणि टिप्पण्यांसाठी सपोर्ट भविष्यातील रिलीझसाठी नियोजित आहे).</em></li>
+<li><strong>Excel: द पॉवर एडिटर (ॲक्सेस करण्यायोग्य फॉर्म्युला संपादक):</strong> मोठे फॉर्म्युले सुधारण्यासाठी एक क्रांतिकारी साधन.<ul>
+<li><strong>एकदा दाबा <code>NVDA+E</code>, नंतर <code>F2</code>:</strong> सक्रिय सेलची रॉ फॉर्म्युला स्ट्रिंग त्वरित जाहीर करते (किंवा "No formula" जाहीर करते).</li>
+<li><strong>दोनदा दाबा <code>NVDA+E</code>, नंतर <code>F2</code>:</strong> मोठे, नेस्टेड फॉर्म्युले सुरक्षितपणे सुधारण्यासाठी संपूर्णपणे ॲक्सेस करण्यायोग्य, मल्टी-लाइन संपादक उघडते. सुलभ वाचनासाठी मूळ <code>Enter</code> ओळ विराम (line breaks) जोडते, आणि <code>Ctrl+Enter</code> ते पुन्हा Excel मध्ये जतन करते.</li>
+<li><em>सुरक्षा तपासण्या:</em> सिंटॅक्स त्रुटी तुमची शीट खराब करण्यापूर्वी सुरक्षितपणे पकडते, आणि फॉर्म्युला तुटल्यास तुम्हाला त्वरित सावध करण्यासाठी गणना-पश्चात त्रुटी (जसे की <code>#NAME?</code> किंवा <code>#DIV/0!</code>) शोधते.</li>
+</ul>
+</li>
+<li><strong>Excel: फॉर्म्युला ऑडिटिंग आणि मूल्यमापन:</strong> पूर्ववर्ती (Precedents) आणि अवलंबित (Dependents) विश्वासार्हपणे शोधण्यासाठी कस्टम शॉर्टकट (<code>NVDA+E</code>, नंतर <code>Shift+P</code> आणि <code>NVDA+E</code>, नंतर <code>Shift+D</code>) जोडले आहेत. शिवाय, Excel चा मूळ "Evaluate Formula" संवाद बॉक्स आता संपूर्णपणे ॲक्सेस करण्यायोग्य आहे; तुम्ही गणनेच्या प्रत्येक पायरीवर जाताना NVDA आपोआप मूल्यमापन केलेले परिणाम वाचते!</li>
+<li><strong>Excel: सेल मॉनिटर प्रो अपग्रेड्स:</strong> <ul>
+<li><strong>स्लॉट मॅनेजर संवाद बॉक्स (<code>NVDA+E</code>, नंतर <code>Alt+M</code>):</strong> तुमच्या सर्व सक्रियपणे मॉनिटर केलेल्या सेल्सची यादी असलेला संवाद बॉक्स उघडते. एखाद्यावर त्वरित उडी मारण्यासाठी <code>Enter</code> दाबा.</li>
+<li><strong>वॉर्प बॅक (<code>NVDA+E</code>, नंतर <code>\</code>):</strong> स्लॉट तपासल्यानंतर तुम्हाला तुमच्या मागील कार्यरत सेलवर त्वरित परत नेते.</li>
+<li><strong>थेट स्लॉटवर उडी मारा (<code>Alt</code> + <code>Slot Number</code>):</strong> प्रीफिक्स पूर्णपणे बायपास करा आणि नियुक्त केलेल्या सेल स्लॉटवर त्वरित उडी मारा.</li>
+</ul>
+</li>
+<li><strong>इनपुट जेश्चर कस्टमायझेशन:</strong> सर्व Office ॲप्समधील सर्व वैशिष्ट्ये मूळ NVDA इनपुट जेश्चर संवाद बॉक्समध्ये स्पष्टपणे दर्शविली गेली आहेत, ज्यामुळे तुम्हाला प्रत्येक कीबोर्ड शॉर्टकट कस्टमाइझ करण्याचे संपूर्ण स्वातंत्र्य मिळते.</li>
 </ul>
 <h4>UX/UI सुधारणा</h4>
 <ul>
-<li><strong>एकत्रित ब्राउझ करण्यायोग्य अहवाल (Unified Browseable Reports):</strong> आम्ही संपूर्ण ॲड-ऑनमध्ये एकत्रित HTML रिपोर्टिंग प्रणाली स्वीकारली आहे. Excel कंडिशनल फॉरमॅटिंग अनाउन्सर, लेआउट ॲनालायझर्स आणि डॉक्युमेंट ॲनालायझर्स यांसारखी वैशिष्ट्ये आता केवळ मजकुराचे मोठे ब्लॉक्स वाचून दाखवणार नाहीत; त्यांचे परिणाम आता एका मूळ, नेव्हिगेट करता येण्याजोग्या HTML विंडोमध्ये उघडतील, ज्यामुळे तुम्ही तुमच्या सोयीनुसार डेटाचा आढावा घेऊ शकता.</li>
-<li><strong>Excel: वर्धित डिपेंडेंट्स/प्रिसिडेंट्स ट्रॅकिंग:</strong> Excel च्या मूळ फॉर्म्युला ट्रेसिंग शॉर्टकट्ससाठी (<code>Direct Precedents</code> साठी <code>Ctrl+[</code> आणि <code>Direct Dependents</code> साठी <code>Ctrl+]</code>) स्पीच आउटपुट मोठ्या प्रमाणात सुधारले आहे. NVDA आता कोणते सेल्स सिलेक्ट केले गेले आहेत हे स्पष्टपणे घोषित करेल.</li>
-<li><strong>Excel: मर्ज सेल सपोर्ट:</strong> एकत्र केलेले सेल्स (Merged cells) आता योग्यरित्या शोधले जातात आणि गॅप-स्किपिंग सेल ट्रॅकरद्वारे स्पष्टपणे घोषित केले जातात.</li>
+<li><strong>युनिफाइड ब्राउझ करण्यायोग्य अहवाल:</strong> आम्ही संपूर्ण ॲड-ऑनमध्ये युनिफाइड HTML अहवाल प्रणाली स्वीकारली आहे. Excel कंडिशनल फॉरमॅटिंग उद्घोषक, लेआउट विश्लेषक आणि दस्तऐवज विश्लेषक यांसारखी वैशिष्ट्ये आता केवळ मजकुराचे मोठे ब्लॉक्स वाचून दाखवत नाहीत; त्यांचे परिणाम आता मूळ, नेव्हिगेट करण्यायोग्य HTML विंडोमध्ये उघडतात, ज्यामुळे तुम्हाला तुमच्या गतीने डेटाचे पुनरावलोकन करता येते.</li>
+<li><strong>Excel: सुधारित अवलंबित/पूर्ववर्ती ट्रॅकिंग:</strong> Excel च्या मूळ फॉर्म्युला ट्रेसिंग शॉर्टकटसाठी (थेट पूर्ववर्तींसाठी <code>Ctrl+[</code>, आणि थेट अवलंबितांसाठी <code>Ctrl+]</code>) स्पीच आउटपुट मोठ्या प्रमाणात सुधारले आहे. NVDA आता नेमके कोणते सेल्स निवडले गेले आहेत हे स्पष्टपणे जाहीर करेल.</li>
+<li><strong>Excel: मर्ज सेल सपोर्ट:</strong> मर्ज केलेले सेल्स आता अचूकपणे ओळखले जातात आणि गॅप-स्किपिंग सेल ट्रॅकरद्वारे स्पष्टपणे जाहीर केले जातात.</li>
 </ul>
-<h4>दोष निवारण (Bug Fixes)</h4>
+<h4>बग दुरुस्ती</h4>
 <ul>
-<li><strong>Word: लिस्ट आयटमचे दोनदा वाचन:</strong> काही विशिष्ट Word व्ह्यूमध्ये NVDA परिच्छेदातील लिस्ट आयटम्स दोनदा वाचत असल्याचा दोष दूर करण्यासाठी एक तात्पुरती दुरुस्ती (patch) लागू केली आहे.</li>
-<li><strong>Excel: सेल मॉनिटर लोकलायझेशन दोष:</strong> अलीकडील ट्रान्सलेशन लोकलायझेशन अपडेट्समुळे उद्भवलेले अंतर्गत ट्रॅकिंग दोष सोडवले गेले आहेत.</li>
+<li><strong>Word: सूची आयटम दुहेरी वाचन:</strong> विशिष्ट Word दृश्यांमध्ये NVDA परिच्छेद सूची आयटम दोनदा वाचत असल्याचा बग दुरुस्त करण्यासाठी तात्पुरता पॅच लागू केला आहे.</li>
+<li><strong>Excel: सेल मॉनिटर स्थानिकीकरण बग:</strong> अलीकडील भाषांतर स्थानिकीकरण अद्यतनांमुळे उद्भवलेले मूळ ट्रॅकिंग बग सोडवले आहेत.</li>
 </ul>
-<h3>What's New in v1.6.1</h3>
+<h3>v1.6.1 मध्ये नवीन काय आहे</h3>
 <ul>
-<li><strong>डीप फाईल लोकलायझेशन (Deep File Localization)</strong>: १००% लोकलायझेशन कव्हरेज सुनिश्चित करण्यासाठी Excel सुधारणा मॉड्यूल्समधील (जसे की शीट लेआउट ॲनालायझर आणि क्विक शीट मूव्हर) गहाळ झालेल्या ट्रान्सलेशन स्ट्रिंग्स दुरुस्त केल्या आहेत.</li>
-<li><strong>विस्तारित भाषांतर सपोर्ट</strong>: सिस्टीममध्ये ७ नवीन भाषा जोडल्या आहेत (तुर्की, पोलिश, कोरियन, युक्रेनियन, झेक, उर्दू आणि पंजाबी).
-  <em>(टीप: ही भाषांतरे AI द्वारे तयार केली गेली आहेत, त्यामुळे काही किरकोळ चुका किंवा विसंगती असू शकतात.)</em></li>
+<li><strong>सखोल फाइल स्थानिकीकरण</strong>: 100% स्थानिकीकरण कव्हरेज सुनिश्चित करण्यासाठी Excel सुधारणा मॉड्यूल्सच्या आत (जसे की शीट लेआउट विश्लेषक आणि क्विक शीट मूव्हर) गहाळ झालेली स्ट्रिंग भाषांतरे दुरुस्त केली आहेत.</li>
+<li><strong>विस्तारित भाषांतर सपोर्ट</strong>: सिस्टममध्ये 7 नवीन भाषा जोडल्या आहेत (तुर्की, पोलिश, कोरियन, युक्रेनियन, झेक, उर्दू आणि पंजाबी). 
+  <em>(टीप: ही भाषांतरे AI द्वारे तयार केली गेली आहेत, त्यामुळे काही किरकोळ भाषांतर त्रुटी किंवा अशुद्धता असू शकतात.)</em></li>
 </ul>
 <h3>v1.6.0</h3>
 <ul>
-<li><strong>सर्वसमावेशक भाषांतर सपोर्ट</strong>: ॲड-ऑन आता १७ जागतिक भाषांच्या समर्थनासह पूर्णपणे लोकलाईझ केले गेले आहे.
-  <em>(टीप: ही भाषांतरे AI द्वारे तयार केली गेली आहेत, त्यामुळे काही किरकोळ चुका किंवा विसंगती असू शकतात.)</em></li>
-<li><strong>कडक कोड गव्हर्नन्स</strong>: संपूर्ण कोडबेसमध्ये GPL-2.0 कॉपीराइट हेडर्स लागू केले आहेत.""",</li>
+<li><strong>सर्वसमावेशक भाषांतर सपोर्ट</strong>: ॲड-ऑन आता 17 जागतिक भाषांच्या सपोर्टसह संपूर्णपणे स्थानिकीकृत केले आहे. 
+  <em>(टीप: ही भाषांतरे AI द्वारे तयार केली गेली आहेत, त्यामुळे काही किरकोळ भाषांतर त्रुटी किंवा अशुद्धता असू शकतात.)</em></li>
+<li><strong>कठोर कोड प्रशासन</strong>: संपूर्ण कोडबेसवर GPL-2.0 कॉपीराइट हेडर्स लागू केले आहेत.</li>
 </ul>
-<h3>Version 1.5.0</h3>
+<h3>आवृत्ती 1.5.0</h3>
 <h4>नवीन वैशिष्ट्ये</h4>
 <h5>एंड ऑफ डेटा रडार (End of Data Radar)</h5>
-<p>मोठ्या स्प्रेडशीट्समधून नेव्हिगेट करताना, एखादा सेल रिकामा असण्याचा अर्थ तुम्ही यादीच्या शेवटी पोहोचला आहात की डेटा मध्ये केवळ अंतर (gap) आहे, हे ओळखणे कठीण जाऊ शकते. रिकाम्या जागेत अंदाज न लावता नेव्हिगेट करणे सुलभ करण्यासाठी <strong>End of Data Radar</strong> एका स्मार्ट सुरक्षा परिमिती तपासणीप्रमाणे (perimeter check) काम करते.
-जेव्हा जेव्हा तुम्ही एखाद्या रिकाम्या सेलमध्ये जाता, तेव्हा BOA तुमच्या प्रवासाच्या दिशेने उरलेले सेल्स त्वरित स्कॅन करते. जर पुढे अजिबात डेटा उरला नसेल, तर तो स्वतःहून घोषणा करेल:
-* <em>"खाली अधिक डेटा नाही"</em>
-* <em>"वर अधिक डेटा नाही"</em>
-* <em>"उजवीकडे अधिक डेटा नाही"</em>
-* <em>"डावीकडे अधिक डेटा नाही"</em>
-<strong>कॉन्फिगरेशन पर्याय:</strong>
-तुम्ही या वैशिष्ट्याचे कॉन्फिगरेशन <code>NVDA Preferences -&gt; Settings -&gt; BOA Office Enhancements</code> द्वारे करू शकता. स्प्रेडशीट्समध्ये काही लपलेल्या गुंतागुंत असू शकतात (जसे की न दिसणारे फॉर्म्युला किंवा लपवलेले रोज् (rows)), त्यामुळे हे रडार तीन ऑपरेटिंग मोड प्रदान करते:
-1. <strong>Off (बंद)</strong>: रडार पूर्णपणे बंद करतो.
-2. <strong>Strict Memory Check (CountA) [Default]</strong>: सर्वात सुरक्षित आणि जलद मार्ग. हा स्प्रेडशीटची मूळ मेमरी तपासतो. जर तुमच्या खाली <em>काहीही</em> आढळले (लपवलेले रोज्, मजकूर, संख्या किंवा अदृश्य फॉर्म्युला यासह), तर चुकीचा इशारा टाळण्यासाठी तो पूर्णपणे शांत राहतो. जेव्हा उर्वरित शीट गणितीयदृष्ट्या १००% कोरी असते, तेव्हाच तो "No more data" अशी घोषणा करतो.
-3. <strong>Visible Data Only (Math Engine)</strong>: जटिल शीट्ससाठी डिझाइन केलेले एक अत्यंत प्रगत इंजिन. हे लपवलेले रोज् आणि न दिसणारे फॉर्म्युले (उदा. <code>=""</code>) हुशारीने फिल्टर करते. तुमच्या मार्गात केवळ प्रत्यक्ष, दिसणारे आकडे किंवा मजकूर उरल्यास ते शांत राहील.</p>
-<h3>Version 1.4 - 2026-06-12</h3>
+<p>मोठ्या स्प्रेडशीटमधून नेव्हिगेट करताना, रिकामा सेल म्हणजे तुम्ही सूचीच्या शेवटी पोहोचला आहात की डेटामध्ये फक्त अंतर आहे हे सांगणे कठीण होऊ शकते. रिकाम्या जागेतून आंधळेपणाने बाण की दाबण्यापासून वाचवण्यासाठी <strong>एंड ऑफ डेटा रडार</strong> एक स्मार्ट परिमिती तपासणी म्हणून कार्य करते.
+जेव्हा तुम्ही रिकाम्या सेलमध्ये नेव्हिगेट करता, तेव्हा BOA तुमच्या प्रवासाच्या दिशेने उरलेल्या सेल्स त्वरित स्कॅन करते. जर कोणताही डेटा शिल्लक नसेल, तर ते सक्रियपणे जाहीर करेल:</p>
+<ul>
+<li><em>"No more data below"</em></li>
+<li><em>"No more data above"</em></li>
+<li><em>"No more data to the right"</em></li>
+<li><em>"No more data to the left"</em></li>
+</ul>
+<p><strong>कॉन्फिगरेशन पर्याय:</strong>
+तुम्ही हे वैशिष्ट्य <code>NVDA Preferences -&gt; Settings -&gt; BOA Office Enhancements</code> द्वारे कॉन्फिगर करू शकता. स्प्रेडशीटमध्ये लपलेल्या गुंतागुंती असू शकतात (जसे की अदृश्य फॉर्म्युले किंवा संकुचित ओळी), म्हणून रडार तीन ऑपरेटिंग मोड प्रदान करते:</p>
+<ol>
+<li><strong>Off</strong>: रडार संपूर्णपणे अक्षम करते.</li>
+<li><strong>Strict Memory Check (CountA) [Default]</strong>: सर्वात सुरक्षित आणि जलद दृष्टिकोन. हे स्प्रेडशीटची रॉ मेमरी तपासते. जर त्याला तुमच्या खाली <em>काहीही</em> आढळले (लपवलेल्या ओळी, मजकूर, संख्या किंवा अदृश्य फॉर्म्युल्यांसह), तर खोटे अलार्म टाळण्यासाठी ते संपूर्णपणे शांत राहते. जेव्हा शीटचा उर्वरित भाग गणितीयदृष्ट्या 100% रिकामा असतो तेव्हाच ते "No more data" असे जाहीर करते.</li>
+<li><strong>Visible Data Only (Math Engine)</strong>: जटिल शीट्ससाठी डिझाइन केलेले एक अत्यंत प्रगत इंजिन. हे लपवलेल्या ओळी आणि अदृश्य फॉर्म्युले (उदा., <code>=""</code>) बुद्धिमानपणे फिल्टर करते. तुमच्या मार्गात वास्तविक, दृश्यमान संख्या किंवा मजकूर शिल्लक असेल तरच ते शांत राहील.</li>
+</ol>
+<h3>आवृत्ती 1.4 - 2026-06-12</h3>
 <h4>नवीन वैशिष्ट्ये</h4>
 <ul>
-<li><strong>सेल मॉनिटर (Cell Monitor):</strong> विशिष्ट सेल्सना मेमरी स्लॉटमध्ये मॅप करण्यासाठी कमांड पाथ वापरा. तुम्ही नियुक्त केलेल्या संख्यात्मक स्लॉटचा वापर करून कधीही तिथे परत जाऊन ते वाचू शकता.</li>
-<li><strong>सतत मॉनिटरिंग (Continuous Monitoring):</strong> स्लॉट केलेले सेल्स बॅकग्राउंडमध्ये स्वयंचलितपणे मॉनिटर केले जातात. जर Excel ने रिकॅल्क्युलेशन किंवा cell एडिट ट्रिगर केले, तर BOA नवीन मूल्याची त्वरित घोषणा करते. कमांड स्लॉट्सद्वारे मॅन्युअली टॉगल करा किंवा सर्व साफ करा.</li>
+<li><strong>सेल मॉनिटर:</strong> विशिष्ट सेल्स मेमरी स्लॉटवर मॅप करण्यासाठी कमांड पथ वापरा. नियुक्त केलेला संख्यात्मक स्लॉट वापरून तुम्ही कधीही मागे जाऊन ते वाचू शकता.</li>
+<li><strong>सतत देखरेख (Continuous Monitoring):</strong> स्लॉट केलेल्या सेल्सचे पार्श्वभूमीत आपोआप निरीक्षण केले जाते. जर Excel ने पुनर्गणना किंवा सेल संपादन ट्रिगर केले, तर BOA त्वरित नवीन मूल्य जाहीर करते. कमांड स्लॉटद्वारे मॅन्युअली टॉगल करा किंवा सर्व साफ करा.</li>
 </ul>
-<h4>दोष निवारण (Bug Fixes)</h4>
-<h3>Version 1.3.0 — 2026-06-05</h3>
-<p><em>अंतिम प्रकाशन (Final release).</em></p>
+<h4>बग दुरुस्ती</h4>
+<h3>आवृत्ती 1.3.0 — 2026-06-05</h3>
+<p><em>अंतिम रिलीझ.</em></p>
 <h4>नवीन वैशिष्ट्ये</h4>
 <ul>
-<li><strong>शीट लेआउट ॲनालायझर:</strong> शक्तिशाली लेआउट स्कॅनिंग सिस्टीम जोडली आहे. शोधलेले डेटा ब्लॉक्स कॅश करताना वर्कशीट संरक्षण (Worksheet Protection), सक्रिय कॉलम फिल्टर्स, लपवलेले वर्कशीट टॅब्स आणि लपवलेल्या अचूक सीमा त्वरित ओळखते.</li>
-<li><strong>गाईडेड डेटा ब्लॉक नेव्हिगेशन:</strong> विश्लेषणा नंतरचे नेव्हिगेशन डेटाच्या मुख्य क्लस्टर्समध्ये कर्सरला त्वरित हलविण्यास अनुमती देते, ज्यामुळे रिकामे सेल्स सहजपणे वगळले जातात.</li>
-<li><strong>कंडिशनल फॉरमॅटिंग अनाउन्सर:</strong> Excel च्या कंडिशनल फॉरमॅटिंग नियमांमुळे बदललेल्या सेल्सचा गतिमान रंग, फॉन्ट स्टाईल आणि बॅकग्राउंड शेड स्वयंचलितपणे शोधून वाचतो.</li>
-<li><strong>स्पष्ट सेटिंग्ज ॲक्सिलेटर:</strong> NVDA आर्किटेक्चरचे काटेकोरपणे पालन करण्यासाठी BOA सेटिंग्ज GUI ची पूर्णपणे पुनर्रचना केली आहे. प्रत्येक वैशिष्ट्याच्या चेकबॉक्समध्ये आता जागतिक स्तरावर अद्वितीय <code>Alt+Letter</code> शॉर्टकट आहे, ज्यामुळे कीबोर्ड सायकलिंग टाळले जाते आणि पहिल्या अक्षराच्या नेव्हिगेशनमधील अडचणी दूर होतात.</li>
+<li><strong>शीट लेआउट विश्लेषक:</strong> शक्तिशाली लेआउट स्कॅनिंग पायाभूत सुविधा जोडली. शोधलेले डेटा ब्लॉक्स कॅश करताना वर्कशीट संरक्षण, सक्रिय स्तंभ फिल्टर्स, लपवलेले वर्कशीट टॅब आणि लपवलेल्या निरपेक्ष सीमा त्वरित शोधते.</li>
+<li><strong>मार्गदर्शित डेटा ब्लॉक नेव्हिगेशन:</strong> विश्लेषणानंतरचे नेव्हिगेशन रिकाम्या सेल्स अखंडपणे वगळून डेटाच्या प्रमुख समूहांमध्ये त्वरित कर्सर हलविण्याची परवानगी देते.</li>
+<li><strong>कंडिशनल फॉरमॅटिंग उद्घोषक:</strong> Excel च्या कंडिशनल फॉरमॅटिंग नियमांद्वारे बदललेल्या सेल्सचा डायनॅमिक रंग, फॉन्ट शैली आणि पार्श्वभूमी छटा आपोआप शोधते आणि वाचते.</li>
+<li><strong>स्पष्ट सेटिंग्ज प्रवेगक:</strong> NVDA आर्किटेक्चरचे काटेकोरपणे पालन करण्यासाठी BOA सेटिंग्ज GUI मध्ये संपूर्णपणे सुधारणा केली आहे. प्रत्येक वैशिष्ट्य चेकबॉक्समध्ये आता जागतिक स्तरावर अद्वितीय <code>Alt+Letter</code> शॉर्टकट आहे, ज्यामुळे कीबोर्ड सायकलिंग प्रतिबंधित होते आणि पहिल्या अक्षराच्या नेव्हिगेशनमधील अपयश दूर होते.</li>
 </ul>
-<h4>दोष निवारण (Bug Fixes)</h4>
+<h4>बग दुरुस्ती</h4>
 <ul>
-<li><strong>अचूक सीमा मर्यादा शोध (Absolute Edge Boundary Detection):</strong> सक्रिय डेटा ब्लॉकच्या खूप बाहेर असले तरीही लपवलेले रोज्/कॉलम्स शोधण्याची हमी देण्यासाठी मूळ COM <code>UsedRange</code> सीमा तपासणी ऐवजी अचूक 1D गणितीय सीमा तपासणी (<code>Row 1048576</code> आणि <code>Column 16384</code>) समाविष्ट केली आहे.</li>
-<li><strong>Lazy COM Property Safe Bailouts:</strong> लाखो सलग लपवलेल्या संरचनेचे मूल्यमापन करताना NVDA थ्रेड गोठवण्यापासून रोखण्यासाठी COM प्रॉपर्टी लूप अधिक मजबूत केले आहेत.</li>
+<li><strong>निरपेक्ष काठ सीमा शोध (Absolute Edge Boundary Detection):</strong> सक्रिय डेटा ब्लॉकच्या खूप बाहेर असल्या तरीही लपवलेल्या ओळी/स्तंभांचा शोध सुनिश्चित करण्यासाठी मूळ COM <code>UsedRange</code> काठ तपासण्यांच्या जागी निरपेक्ष 1D गणितीय सीमा तपासण्या (<code>Row 1048576</code> आणि <code>Column 16384</code>) दिल्या आहेत.</li>
+<li><strong>लेझी COM प्रॉपर्टी सेफ बेलआउट्स:</strong> लाखो सलग लपवलेल्या रचनांचे मूल्यमापन करताना NVDA थ्रेड गोठणे टाळण्यासाठी COM प्रॉपर्टी लूप मजबूत केले आहेत.</li>
 </ul>
-<h3>Version 1.2.0 — 2026-06-03</h3>
-<p><em>अंतिम प्रकाशन (Final release).</em></p>
+<h3>आवृत्ती 1.2.0 — 2026-06-03</h3>
+<p><em>अंतिम रिलीझ.</em></p>
 <h4>नवीन वैशिष्ट्ये</h4>
 <ul>
-<li><strong>ॲप-लाँच कॅशिंग (App-Launch Caching):</strong> मोठी आर्किटेक्चरल पुनर्रचना. जेव्हा तुम्ही ऑफिस ॲप्लिकेशन्सवर फोकस करता तेव्हाच मुख्य मॉड्यूल्स लोड केले जातात, ज्यामुळे बूट होण्याची वेळ वाचते, नाव बदलण्याच्या डायलॉगवर येथे येणारा 'अज्ञात' (unknown) ऑब्जेक्ट फोकसचा दोष पूर्णपणे दूर होतो आणि मल्टि-फाइल कोडबेस रचना राखली जाते.</li>
-<li><strong>वर्धित सेल ट्रॅकर (1D COM Math):</strong> केवळ एक-आयामी (one-dimensional) विभागांचे (<code>current_col</code> या किंवा <code>current_row</code>) मूल्यमापन करण्यासाठी लपवलेला सेल गॅप शोधण्याचे लॉजिक पुन्हा लिहिले आहे. हे COM कॅल्क्युलेशनचा भार १६ दशलक्षांहून अधिक सेल्सनी कमी करते, ज्यामुळे लपवलेल्या श्रेणी ओलांडताना नेव्हिगेशन गोठण्याचा (freezes) प्रकार त्वरित दूर होतो.</li>
-<li><strong>प्रोसेस मेमरी वायपिंग (Process Memory Wiping):</strong> वापरकर्त्याने Excel कधी बंद केले आणि पुन्हा उघडले हे शोधण्यासाठी Excel विंडो हँडल (<code>Hwnd</code>) ट्रॅकिंग लागू केले आहे. हे जुनी ग्लोबल स्टेट मेमरी पूर्णपणे साफ करते आणि नवीन "Book1" उघडताना चुकीची "Sheet hidden" अशी होणारी घोषणा पूर्णपणे थांबवते.</li>
+<li><strong>ॲप-लॉन्च कॅशिंग:</strong> मोठी वास्तुकला सुधारणा. जेव्हा तुम्ही Office ॲप्लिकेशन्सवर फोकस करता तेव्हाच मुख्य मॉड्यूल्स आता लेझी-लोड केले जातात, ज्यामुळे बूट विलंब दूर होतो, नाव बदलण्याच्या संवाद बॉक्सवरील 'unknown' ऑब्जेक्ट फोकस त्रुटी पूर्णपणे सुटते, आणि मल्टी-फाइल कोडबेस रचना जतन राहते.</li>
+<li><strong>सुधारित सेल ट्रॅकर (1D COM गणित):</strong> केवळ एक-मितीय क्रॉस-सेक्शन (<code>current_col</code> किंवा <code>current_row</code>) चे मूल्यमापन करण्यासाठी लपवलेले सेल अंतर शोध तर्क पुन्हा लिहिले आहे. हे COM गणना पेलोड 16 दशलक्षाहून अधिक सेल्सने कमी करते, ज्यामुळे लपवलेल्या रेंजवरून उडी मारताना नेव्हिगेशन गोठणे त्वरित दूर होते.</li>
+<li><strong>प्रक्रिया मेमरी पुसणे:</strong> वापरकर्ता Excel बंद करून पुन्हा उघडतो तेव्हा शोधण्यासाठी Excel विंडो हँडल (<code>Hwnd</code>) ट्रॅकिंग लागू केले आहे. हे जुनी जागतिक स्थिती मेमरी सक्रियपणे पुसून टाकते आणि नवीन "Book1" उघडताना खोटी "Sheet hidden" घोषणा पूर्णपणे सोडवते.</li>
 </ul>
-<h4>दोष निवारण (Bug Fixes)</h4>
+<h4>बग दुरुस्ती</h4>
 <ul>
-<li><strong>दुहेरी सिलेक्शन घोषणा (Double Selection Announcement):</strong> अविश्वसनीय असिंक्रोनस <code>winUser.getKeyState</code> वापरणे थांबवले आणि Shift+Arrow की वापरताना दुहेरी घोषणा पूर्णपणे रोखण्यासाठी <code>api.getLastInputGesture()</code> लागू केले.</li>
-<li><strong>बाउंड्री डिटेक्टर निष्क्रियता (Boundary Detector Deactivation):</strong> NVDA च्या मूळ नेव्हिगेशन स्थिरतेचे संरक्षण करण्यासाठी प्रोॲक्टिव्ह बाउंड्री डिटेक्टर निष्क्रिय केला गेला आहे, आणि आता तो पूर्णपणे गॅप-स्किपिंग ट्रॅकरवर अवलंबून आहे.</li>
+<li><strong>दुहेरी निवड घोषणा:</strong> अविश्वसनीय असिंक्रोनस <code>winUser.getKeyState</code> पासून दूर जाऊन Shift+Arrow की वापरताना दुहेरी घोषणा पूर्णपणे दाबण्यासाठी <code>api.getLastInputGesture()</code> लागू केले आहे.</li>
+<li><strong>सीमा शोधक निष्क्रियीकरण:</strong> NVDA मूळ नेव्हिगेशन स्थिरतेचे संरक्षण करण्यासाठी प्रोॲक्टिव्ह बाउंड्री डिटेक्टर निष्क्रिय केला गेला आहे, आणि संपूर्णपणे गॅप-स्किपिंग ट्रॅकरवर अवलंबून राहिला आहे.</li>
 </ul>
-<h3>Version 1.1.0 — 2026-05-30</h3>
-<p><em>अंतिम प्रकाशन (Final release).</em></p>
+<h3>आवृत्ती 1.1.0 — 2026-05-30</h3>
+<p><em>अंतिम रिलीझ.</em></p>
 <h4>नवीन वैशिष्ट्ये</h4>
 <ul>
-<li><strong>सेटिंग्ज GUI:</strong> वैशिष्ट्ये सहजपणे सुरू किंवा बंद करण्यासाठी <code>NVDA -&gt; Preferences -&gt; Settings</code> मध्ये एक मूळ BOA Office Enhancements पॅनेल जोडले आहे.</li>
-<li><strong>SafeRichEdit Hook:</strong> Office 2024 मधील RichEdit कंट्रोल्सशी संवाद साधताना NVDA अचानक क्रॅश होणे टाळतो.</li>
-<li><strong>सानुकूल करण्यायोग्य हॉटकीज:</strong> सर्व BOA हॉटकीज आता NVDA च्या इनपुट जेस्चर्स डायलॉगमध्ये "Better Office Accessibility" श्रेणीअंतर्गत पूर्णपणे उपलब्ध आहेत.</li>
-<li><strong>Excel: हिडन रो/कॉलम स्किप शोध:</strong> तुम्ही लपवलेले रोज् किंवा कॉलम्स ओलांडून नेव्हिगेट करता तेव्हा आधीच घोषणा करते, ज्यामुळे तुमचा फिल्टर केलेला डेटा सुटणार नाही याची खात्री होते. हे सेटिंग्जमध्ये टॉगल केले जाऊ शकते.</li>
+<li><strong>सेटिंग्ज GUI:</strong> वैशिष्ट्ये सहजपणे चालू किंवा बंद करण्यासाठी <code>NVDA -&gt; Preferences -&gt; Settings</code> च्या आत मूळ BOA Office Enhancements पॅनेल जोडले आहे.</li>
+<li><strong>SafeRichEdit हुक:</strong> Office 2024 मधील RichEdit नियंत्रणांशी संवाद साधताना शांत NVDA क्रॅश प्रतिबंधित करते.</li>
+<li><strong>कस्टमाइझ करण्यायोग्य हॉटकी:</strong> सर्व BOA हॉटकी आता "Better Office Accessibility" श्रेणी अंतर्गत NVDA च्या इनपुट जेश्चर संवाद बॉक्समध्ये संपूर्णपणे दर्शविल्या गेल्या आहेत.</li>
+<li><strong>Excel: लपवलेली ओळ/स्तंभ वगळणे शोध:</strong> लपवलेल्या ओळी किंवा स्तंभांच्या पलीकडे नेव्हिगेट करताना सक्रियपणे जाहीर करते, तुम्ही फिल्टर केलेला डेटा कधीही चुकवणार नाही याची खात्री करते. सेटिंग्जमध्ये टॉगल केले जाऊ शकते.</li>
 </ul>
-<h4>दोष निवारण (Bug Fixes)</h4>
+<h4>बग दुरुस्ती</h4>
 <ul>
-<li><strong>थ्रेड सुरक्षा (Thread Safety):</strong> सर्व अडथळा आणणारे विलंब (<code>time.sleep</code>) काढून टाकले आणि बॅकग्राउंड ऑपरेशन्स दरम्यान स्क्रीन रीडर कधीही अडखळणार नाही याची खात्री करण्यासाठी त्यांच्या जागी नॉन-ब्लॉकिंग NVDA असिंक्रोनस कॉलबॅक जोडले.</li>
+<li><strong>थ्रेड सुरक्षा:</strong> पार्श्वभूमी ऑपरेशन्स दरम्यान स्क्रीन रीडर कधीही अडखळणार नाही याची खात्री करण्यासाठी सर्व ब्लॉकिंग विलंब (<code>time.sleep</code>) काढून टाकले आणि त्यांच्या जागी नॉन-ब्लॉकिंग NVDA असिंक्रोनस कॉलबॅक वापरले.</li>
 </ul>
-<h3>Version 1.0.0 — 2026-05-24</h3>
-<p><em>पहिले सार्वजनिक प्रकाशन (Initial public release).</em></p>
+<h3>आवृत्ती 1.0.0 — 2026-05-24</h3>
+<p><em>प्रारंभिक सार्वजनिक रिलीझ.</em></p>
 <h4>नवीन वैशिष्ट्ये</h4>
 <ul>
-<li><strong>Excel: बल्क शीट ऑर्गनायझर:</strong> पूर्णपणे ॲक्सेसिबल डायलॉग वापरून एकाच वेळी अनेक शीट्सची क्रमवारी लावा.</li>
-<li><strong>Excel: क्विक शीट मूव्हर:</strong> कीबोर्ड कमांड्सद्वारे सक्रिय शीट डावीकडे, उजवीकडे, सुरुवातीला किंवा शेवटी हलवा.</li>
-<li><strong>Excel: ॲक्सेसिबल शीट रीनेमिंग:</strong> मूळ ॲक्सेसिबल नसलेल्या रीनेम फील्डला रोखते आणि त्याऐवजी विश्वासार्ह ॲक्सेसिबल डायलॉग प्रदान करते.</li>
-<li><strong>Excel: स्मार्ट सिलेक्शन ट्रॅकिंग:</strong> एकाधिक-सेल रेंजचे सिलेक्शन आणि डीसिलेक्शन अचूकपणे घोषित करते.</li>
-<li><strong>PowerPoint: ॲक्सेसिबल कलर पिकर्स:</strong> सानुकूल रंग (Custom Color) डायलॉग मधील RGB आणि Hex मूल्ये अचूकपणे वाचण्यासाठी NVDA ला सक्षम करते.</li>
-<li><strong>PowerPoint: स्टँडर्ड कलर ग्रिड सपोर्ट:</strong> ॲक्सेसिबल नसलेल्या हेक्सागॉन कलर ग्रिडमधून लपलेले Hex कोड्स वाचण्यासाठी ॲरो की नेव्हिगेशन नियंत्रित करते.</li>
+<li><strong>Excel: बल्क शीट ऑर्गनायझर:</strong> संपूर्णपणे ॲक्सेस करण्यायोग्य संवाद बॉक्स वापरून एकाच वेळी अनेक शीट्सची पुनर्रचना त्वरित करा.</li>
+<li><strong>Excel: क्विक शीट मूव्हर:</strong> कीबोर्ड कमांडद्वारे सक्रिय शीट डावीकडे, उजवीकडे, सुरुवातीला किंवा शेवटी हलवा.</li>
+<li><strong>Excel: ॲक्सेस करण्यायोग्य शीट पुनर्नामकरण:</strong> ॲक्सेस न करता येणारे मूळ नाव बदलण्याचे फील्ड अडवते आणि त्याऐवजी विश्वासार्ह ॲक्सेस करण्यायोग्य संवाद बॉक्स देते.</li>
+<li><strong>Excel: स्मार्ट निवड ट्रॅकिंग:</strong> मल्टी-सेल रेंज निवडी आणि निवड रद्द करणे अचूकपणे जाहीर करते.</li>
+<li><strong>PowerPoint: ॲक्सेस करण्यायोग्य कलर पिकर्स:</strong> कस्टम कलर संवाद बॉक्सच्या आत RGB आणि Hex मूल्ये अचूकपणे वाचण्यास NVDA ला सक्षम करते.</li>
+<li><strong>PowerPoint: स्टँडर्ड कलर ग्रिड सपोर्ट:</strong> ॲक्सेस न करता येणाऱ्या रंग षटकोनी ग्रिडमधून लपवलेले Hex कोड वाचण्यासाठी बाण की नेव्हिगेशन अडवते.</li>
+</ul>
+<hr />
+<h2>🙏 श्रेय आणि आभार (Credits &amp; Acknowledgments)</h2>
+<ul>
+<li><strong>पॉल (<code>paulber19</code>) — <em>Word Access</em> (<code>wordAccessEnhancement</code>, GPL-2.0):</strong> BOA च्या <strong>Word दस्तऐवज विश्लेषक</strong> आणि <strong>Word दस्तऐवज घटक विच्छेदक</strong> यांना प्रेरणा देणाऱ्या पायाभूत Word ऑब्जेक्ट प्रॉपर्टी आणि गणन संकल्पनांसाठी विशेष आभार.</li>
+<li><strong>Vision Assistant Pro:</strong> BOA च्या सेटिंग्ज पॅनेलमधील (<code>&amp;Excel</code>, <code>&amp;Word</code>, <code>&amp;PowerPoint</code>) ॲक्सेस करण्यायोग्य टॅब केलेल्या नोटबुक लेआउटला प्रेरणा दिल्याबद्दल आभार.</li>
+<li><strong>परीक्षक आणि अभिप्राय योगदानकर्ते:</strong> ज्यांच्या वास्तविक जगातील अभिप्राय, बग अहवाल आणि सूचना BOA ला आकार देण्यास आणि परिष्कृत करण्यास मदत करतात त्या NVDA वापरकर्त्यांचे आणि समुदाय परीक्षकांचे मनःपूर्वक आभार.</li>
 </ul>
 </body>
 </html>

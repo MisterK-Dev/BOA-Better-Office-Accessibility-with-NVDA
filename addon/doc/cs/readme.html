@@ -4,18 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="../style.css" media="screen">
-<title>BOA: Better Office Accessibility 2.0.1</title>
+<title>BOA: Better Office Accessibility 3.0.0</title>
 </head>
 <body>
 <h1>BOA: Better Office Accessibility</h1>
-<p>BOA je výkonná sada vylepšení přístupnosti pro Microsoft Office, která je navržena tak, aby výrazně zlepšila práci s odečítačem obrazovky pro uživatele NVDA. Přímo opravuje nepřístupné součásti uživatelského rozhraní a přináší nástroje pro rychlou navigaci v aplikacích Excel a PowerPoint.</p>
+<p>BOA je výkonná sada vylepšení přístupnosti pro Microsoft Office, která vznikla jako výsledek vývoje podporovaného umělou inteligencí a je navržena tak, aby výrazně zlepšila práci uživatelů odečítače obrazovky NVDA. Celý zdrojový kód byl vygenerován pomocí nástroje Anti Gravity 2.0. Přímo opravuje nepřístupné prvky uživatelského rozhraní a zavádí rychlé navigační nástroje pro Excel, Word a PowerPoint.</p>
 <hr />
 <h2>⌨️ Přehled klávesových zkratek</h2>
+<ul>
+<li>Prefix označuje kombinaci NVDA plus E (výchozí nastavení, lze změnit v dialogu Klávesové zkratky).</li>
+</ul>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Funkce</th>
-<th style="text-align: left;">Klávesová zkratka</th>
+<th style="text-align: left;">Kombinace kláves</th>
 <th style="text-align: left;">Kontext / Poznámky</th>
 </tr>
 </thead>
@@ -23,405 +26,519 @@
 <tr>
 <td style="text-align: left;"><strong>Vstup do příkazového režimu</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code> (Výchozí: <code>NVDA+E</code>)</td>
-<td style="text-align: left;">Aktivuje režim předpony příkazů (spustí vysoké pípnutí)</td>
+<td style="text-align: left;">Aktivuje příkazový režim s prefixem (spustí vysoké pípnutí)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Zrušit příkazový režim</strong></td>
+<td style="text-align: left;"><strong>Zrušení příkazového režimu</strong></td>
 <td style="text-align: left;"><code>Escape</code></td>
-<td style="text-align: left;">Ukončí režim předpony příkazů</td>
+<td style="text-align: left;">Ukončí příkazový režim s prefixem</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>VYLEPŠENÍ EXCELU</strong></td>
+<td style="text-align: left;"><strong>VYLEPŠENÍ PRO EXCEL</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Analyzovat rozložení listu</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>L</code></td>
-<td style="text-align: left;">Spustit v Excelu před procházením datových bloků</td>
+<td style="text-align: left;"><strong>Analýza rozvržení listu</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>L</code></td>
+<td style="text-align: left;">Spusťte v Excelu před procházením datových bloků</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Přejít na nejbližší datový blok</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>J</code></td>
-<td style="text-align: left;">Vyžaduje nejprve provedení analýzy rozložení</td>
+<td style="text-align: left;"><strong>Skok na nejbližší datový blok</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>J</code></td>
+<td style="text-align: left;">Vyžaduje nejprve spuštění analýzy rozvržení</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Otevřít hromadný organizér listů</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>X</code></td>
+<td style="text-align: left;"><strong>Otevření hromadného organizátoru listů</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>X</code></td>
 <td style="text-align: left;">Otevře přístupný dialog pro změnu pořadí listů</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Oznámení čistého vzorce</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>F2</code></td>
-<td style="text-align: left;">Jedním stisknutím si poslechnete čistý řetězec vzorce</td>
+<td style="text-align: left;"><strong>Oznamovač nezpracovaných vzorců</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>F2</code></td>
+<td style="text-align: left;">Jedno stisknutí přečte řetězec nezpracovaného vzorce</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Pokročilý editor vzorců</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak dvakrát <code>F2</code></td>
-<td style="text-align: left;">Dvojitým stisknutím otevřete přístupný víceřádkový editor vzorců</td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté dvakrát <code>F2</code></td>
+<td style="text-align: left;">Dvojité stisknutí otevře přístupný víceřádkový editor vzorců</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Sledování předchůdců</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>Shift+P</code></td>
-<td style="text-align: left;">Funkce sledování předchůdců v přístupné podobě.</td>
+<td style="text-align: left;"><strong>Předchůdci (Trace Precedents)</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>Shift+P</code></td>
+<td style="text-align: left;">Funkce Předchůdci v přístupné podobě.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Sledování závislostí</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>Shift+D</code></td>
-<td style="text-align: left;">Funkce sledování závislostí v přístupné podobě; stisknutím Enter na buňce se tam přemístíte.</td>
+<td style="text-align: left;"><strong>Závislosti (Trace Dependents)</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>Shift+D</code></td>
+<td style="text-align: left;">Funkce Závislosti v přístupné podobě; stisknutím Enter na buňce se na ni okamžitě přesunete.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Podrobné podmíněné formátování</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>F</code></td>
-<td style="text-align: left;">Oznámí kompletní podrobnosti o formátování zaměřené buňky</td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>F</code></td>
+<td style="text-align: left;">Oznámí úplné podrobnosti formátování zaměřené buňky</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Přesunout aktivní list vlevo</strong></td>
+<td style="text-align: left;"><strong>Přesunout aktivní list doleva</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+LeftArrow</code></td>
 <td style="text-align: left;">Posune aktivní list o jednu pozici nahoru</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Přesunout aktivní list vpravo</strong></td>
+<td style="text-align: left;"><strong>Přesunout aktivní list doprava</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+RightArrow</code></td>
 <td style="text-align: left;">Posune aktivní list o jednu pozici dolů</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Přesunout list na začátek/konec</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+Home</code> / <code>End</code></td>
-<td style="text-align: left;">Odešle list na absolutní hranice</td>
+<td style="text-align: left;">Přesune list na samý okraj sešitu</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Skrýt / Zobrazit řádek</strong></td>
 <td style="text-align: left;"><code>Ctrl+9</code> / <code>Ctrl+Shift+9</code></td>
-<td style="text-align: left;">Výchozí zkratka; BOA explicitně oznamuje změnu viditelnosti</td>
+<td style="text-align: left;">Nativní klávesová zkratka; BOA explicitně oznámí změnu viditelnosti</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Skrýt / Zobrazit sloupec</strong></td>
 <td style="text-align: left;"><code>Ctrl+0</code> / <code>Ctrl+Shift+0</code></td>
-<td style="text-align: left;">Výchozí zkratka; BOA explicitně oznamuje změnu viditelnosti</td>
+<td style="text-align: left;">Nativní klávesová zkratka; BOA explicitně oznámí změnu viditelnosti</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Zobrazit sloupec (náhradní)</strong></td>
+<td style="text-align: left;"><strong>Zobrazit sloupec (záložní zkratka)</strong></td>
 <td style="text-align: left;"><code>NVDA+Ctrl+Shift+0</code></td>
-<td style="text-align: left;">Obchází konflikty klávesových zkratek s jazykem vstupu ve Windows</td>
+<td style="text-align: left;">Obchází konflikty klávesových zkratek vstupního jazyka systému Windows</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Přiřadit buňku do paměťového slotu</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>Shift+1</code> až <code>Shift+9</code></td>
-<td style="text-align: left;">Přiřadí aktuální buňku do slotu pro sledování na pozadí</td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>Shift+1</code> až <code>Shift+9</code></td>
+<td style="text-align: left;">Přiřadí aktuální buňku do slotu sledování na pozadí</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Přečíst sledovaný paměťový slot</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>1</code> až <code>9</code></td>
+<td style="text-align: left;"><strong>Přečíst sledovaný slot buňky</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>1</code> až <code>9</code></td>
 <td style="text-align: left;">Vyvolá a přečte hodnotu přiřazeného slotu</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Přímý skok na slot</strong></td>
 <td style="text-align: left;"><code>Alt</code> + <code>1</code> až <code>9</code></td>
-<td style="text-align: left;">Okamžitě přemístí kurzor na sledovaný slot</td>
+<td style="text-align: left;">Okamžitě přesune kurzor na sledovaný slot</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Návrat na předchozí buňku</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>\</code></td>
-<td style="text-align: left;">Okamžitě vás přenese zpět po kontrole slotu</td>
+<td style="text-align: left;"><strong>Skok zpět na předchozí buňku</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>\</code></td>
+<td style="text-align: left;">Po kontrole slotu vás okamžitě přenese zpět</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Dialog Správce slotů</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>Alt+M</code></td>
+<td style="text-align: left;"><strong>Dialog správce slotů</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>Alt+M</code></td>
 <td style="text-align: left;">Otevře dialog pro zobrazení a správu všech aktivních sledování</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Přepnout sledování na pozadí</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>M</code></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>M</code></td>
 <td style="text-align: left;">Ručně přepíná sledování výpočtů na pozadí</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Vymazat všechny paměťové sloty</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>Backspace</code></td>
-<td style="text-align: left;">Vymaže všechny uložené sledované buňky na pozadí</td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>Backspace</code></td>
+<td style="text-align: left;">Vymaže všechna uložená sledování buněk na pozadí</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>VYLEPŠENÍ POWERPOINTU</strong></td>
+<td style="text-align: left;"><strong>VYLEPŠENÍ PRO POWERPOINT</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Analyzátor rozložení snímku</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>L</code></td>
-<td style="text-align: left;">Analyzuje a oznámí prostorové rozložení aktuálního snímku</td>
+<td style="text-align: left;"><strong>Analyzátor rozvržení snímku</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>L</code></td>
+<td style="text-align: left;">Analyzuje a oznámí prostorové rozvržení aktuálního snímku</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Analyzátor dokumentu</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>D</code></td>
-<td style="text-align: left;">Generuje komplexní obsah a zprávu o stavu</td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>D</code></td>
+<td style="text-align: left;">Vygeneruje podrobný obsah a zprávu o stavu prezentace</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Hromadný organizér snímků</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>X</code></td>
+<td style="text-align: left;"><strong>Hromadný organizátor snímků</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>X</code></td>
 <td style="text-align: left;">Otevře přístupný dialog pro změnu pořadí více snímků</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>VYLEPŠENÍ WORDU</strong></td>
+<td style="text-align: left;"><strong>VYLEPŠENÍ PRO WORD</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Auditor formátování</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>F</code></td>
-<td style="text-align: left;">Prověří aktuální dokument na nesrovnalosti ve formátování</td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>F</code></td>
+<td style="text-align: left;">Zkontroluje aktuální dokument z hlediska nekonzistentního formátování</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Analyzátor dokumentu</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, pak <code>D</code></td>
-<td style="text-align: left;">Analyzuje strukturu a rozložení aktuálního dokumentu Word</td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>D</code></td>
+<td style="text-align: left;">Analyzuje rozvržení a strukturu aktuálního dokumentu Word</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Analyzátor prvků dokumentu</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>E</code></td>
+<td style="text-align: left;">Otevře dialog Analyzátoru prvků pro kontrolu, navigaci a úpravu 20 typů prvků dokumentu Word</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Přečíst poznámku pod čarou na kurzoru</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>N</code></td>
+<td style="text-align: left;">Jedno stisknutí přečte poznámku pod čarou na kurzoru včetně formátování a vložených objektů</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Prohlížeč / Editor poznámek pod čarou</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté dvakrát <code>N</code></td>
+<td style="text-align: left;">Rychlé dvojité stisknutí otevře formátovaný prohlížeč bohatých poznámek (pro složité poznámky) nebo editor poznámek</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Přečíst vysvětlivku na kurzoru</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>Shift+N</code></td>
+<td style="text-align: left;">Jedno stisknutí přečte vysvětlivku na kurzoru včetně formátování a vložených objektů</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Prohlížeč / Editor vysvětlivek</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté dvakrát <code>Shift+N</code></td>
+<td style="text-align: left;">Rychlé dvojité stisknutí otevře formátovaný prohlížeč bohatých poznámek (pro složité poznámky) nebo editor poznámek</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Přečíst komentář a odpovědi</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>C</code></td>
+<td style="text-align: left;">Jedno stisknutí přečte komentář na kurzoru, autora, stav vyřešení, počet odpovědí a poslední odpověď</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Editor komentářů a odpovědí</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté dvakrát <code>C</code></td>
+<td style="text-align: left;">Rychlé dvojité stisknutí otevře editor komentářů a prohlížeč vláken odpovědí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Skok zpět z podokna poznámek</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, poté <code>\</code></td>
+<td style="text-align: left;">Obnoví kurzor na uloženou pozici v hlavním dokumentu po úpravách v podokně poznámek pod čarou nebo vysvětlivek ve Wordu</td>
 </tr>
 </tbody>
 </table>
+<p><em>(Všem těmto příkazům lze také přiřadit přímé samostatné klávesové zkratky v dialogu Klávesové zkratky NVDA v kategorii <code>BOA (Better Office Accessibility)</code>.)</em></p>
 <hr />
 <h2>🚀 Funkce</h2>
-<h3>Vylepšení Excelu</h3>
-<h4>1. Analyzátor rozložení listu a mezipaměť</h4>
-<p>Okamžitě naskenuje jakýkoli list v Excelu, abyste porozuměli jeho struktuře, skrytým prvkům a datovým blokům.
-* <strong>Jak to funguje:</strong> BOA rychle naskenuje list a oznámí aktivní datové bloky. Upozorní vás také na <strong>Skryté záložky listů</strong>, aktivní <strong>Filtry</strong>, <strong>Chráněné režimy</strong> a <strong>Skryté vnější hranice</strong> (např. pokud jsou skryté sloupce poblíž pravého okraje listu, což vám zabrání v přehlédnutí dat mimo obrazovku).
-* <strong>Navigace v datech:</strong> Po naskenování můžete použít klávesové zkratky pro skok na datový blok a okamžitě přemístit kurzor mezi nalezenými datovými bloky, čímž bez námahy přeskočíte tisíce prázdných buněk.</p>
-<h4>2. Hromadný organizér listů</h4>
-<p>Okamžitě změní pořadí a uspořádá více listů najednou pomocí plně přístupného dialogu.
-* <strong>Jak to funguje:</strong> Otevře dialog, kde můžete vybrat list a přiřadit mu novou pozici. Naplánované přesuny jsou vypsány v datové tabulce (stisknutím <code>Del</code> odstraníte chybu). Klikněte na <code>OK</code> a váš sešit se okamžitě přeorganizuje.</p>
-<h4>3. Rychlé přesunutí listu</h4>
-<p>Přesuňte aktivní list vlevo, vpravo, na úplný začátek nebo na úplný konec okamžitě pomocí klávesových zkratek.</p>
+<h3>Vylepšení pro Excel</h3>
+<h4>1. Analyzátor rozvržení listu a ukládání do mezipaměti</h4>
+<p>Okamžitě prohledá libovolný list v Excelu, abyste porozuměli jeho struktuře, skrytým prvkům a datovým blokům.</p>
+<ul>
+<li><strong>Jak to funguje:</strong> BOA rychle prohledá list a oznámí aktivní datové bloky. Upozorní vás také na <strong>skryté karty listů</strong>, aktivní <strong>filtry</strong>, <strong>režimy uzamčení</strong> a <strong>skryté vnější okraje</strong> (například pokud jsou skryty sloupce u pravého okraje listu, což vám zabrání přehlédnout data mimo obrazovku).</li>
+<li><strong>Navigace v datech:</strong> Po prohledání můžete pomocí klávesových zkratek pro skok na datové bloky okamžitě přesouvat kurzor mezi nalezenými datovými bloky a snadno tak přeskočit tisíce prázdných buněk.</li>
+</ul>
+<h4>2. Hromadný organizátor listů</h4>
+<p>Okamžitě změňte pořadí a uspořádejte více listů najednou pomocí plně přístupného dialogu.</p>
+<ul>
+<li><strong>Jak to funguje:</strong> Otevře dialog, ve kterém můžete vybrat list a přiřadit mu novou pozici. Naplánované přesuny jsou uvedeny v datové tabulce (stisknutím <code>Del</code> odstraníte chybný záznam). Klikněte na <code>OK</code> a váš sešit se okamžitě přeuspořádá.</li>
+</ul>
+<h4>3. Rychlý přesun listů</h4>
+<p>Přesuňte aktivní list doleva, doprava, na samý začátek nebo na samý konec okamžitě pomocí klávesových zkratek.</p>
 <h4>4. Přístupné přejmenování listu</h4>
 <ul>
-<li>Při přejmenování listu má NVDA nativně potíže se čtením znaků, které píšete.</li>
-<li>BOA vkládá vlastní třídu <code>ExcelSheetRenameEdit</code>, která používá modul <code>SafeRichEdit</code>, což znamená, že při přejmenování můžete přesně číst po znacích, slovech nebo řádcích. To slouží jako vylepšení stávajícího výchozího chování při přejmenování.</li>
+<li>Při přejmenovávání listu má NVDA standardně potíže se čtením znaků, které píšete.</li>
+<li>BOA vkládá vlastní třídu <code>ExcelSheetRenameEdit</code>, která využívá engine <code>SafeRichEdit</code>, což znamená, že při přejmenovávání můžete přesně číst po znacích, slovech nebo řádcích. To slouží jako vylepšení stávajícího výchozího chování při přejmenování.</li>
 </ul>
-<h4>5. Sledování skrytých řádků/sloupců</h4>
+<h4>5. Sledování skrytých řádků a sloupců</h4>
 <ul>
-<li>Proaktivně sleduje váš pohyb po mřížce, aby vám zabránil přehlédnout skrytá nebo filtrovaná data.</li>
-<li><strong>Přechod přes fragmentované buňky:</strong> Pokud přeskočíte silně fragmentovanou nebo skrytou část mřížky (např. přesun z řádku 3 na řádek 10, protože řádky 4–9 jsou skryté), BOA explicitně oznámí „Řádky 4 až 9 jsou skryté“. To zajišťuje, že vždy víte, kdy byla data ve struktuře přeskočena.</li>
+<li>Proaktivně sleduje váš pohyb po mřížce, aby vám neunikla skrytá nebo filtrovaná data.</li>
+<li><strong>Překročení fragmentovaných buněk:</strong> Pokud přeskočíte silně fragmentovanou nebo skrytou část mřížky (např. přesun z řádku 3 na řádek 10, protože řádky 4–9 jsou skryté), BOA explicitně oznámí „Řádky 4 až 9 skryty“. Tím zajistí, že vždy víte, kdy byla ve struktuře přeskočena data.</li>
 </ul>
-<h4>6. Oznamování podmíněného formátování</h4>
+<h4>6. Oznamovač podmíněného formátování</h4>
 <ul>
-<li>Automaticky čte barvu, styl písma a stínování pozadí buněk, které byly dynamicky změněny pravidly podmíněného formátování aplikace Excel.</li>
-<li>Poskytuje vám skutečný vizuální stav buňky namísto pouhé hrubé podkladové hodnoty. Na začátku, když se zaměříte na buňku, oznámí „má podmíněné formátování a některé další drobné podrobnosti“. Pro získání úplných informací použijte podrobnou konfiguraci klávesových zkratek, což je NVDA E a F.</li>
+<li>Automaticky čte barvu, styl písma a stínování pozadí buněk, které byly dynamicky změněny pravidly podmíněného formátování v Excelu.</li>
+<li>Poskytuje vám skutečný vizuální stav buňky namísto pouhé nezpracované základní hodnoty. Při prvním zaměření buňky oznámí „má podmíněné formátování“ a některé další drobné podrobnosti. Pro úplné informace použijte podrobnou klávesovou zkratku NVDA+E a F.</li>
 </ul>
 <h4>7. Lepší oznamování výběru</h4>
-<p>čte, zda je vybrána nebo zrušena volba buňky nebo rozsahu.</p>
+<p>Čte, zda je buňka nebo oblast vybrána, nebo zda byl výběr zrušen.</p>
 <h4>8 Sledování buněk:</h4>
 <ul>
-<li><strong>Sledování buněk (Cell Monitor):</strong> Použijte příkazové cesty k přiřazení konkrétních buněk do paměťových slotů. Můžete se k nim kdykoli vrátit a přečíst je pomocí přiřazeného číselného slotu.</li>
-<li><strong>Nepřetržité sledování:</strong> Buňky ve slotech jsou automaticky sledovány na pozadí. Pokud Excel spustí přepočet nebo úpravu buňky, BOA okamžitě oznámí novou hodnotu. Sledování můžete přepnout ručně nebo vymazat vše pomocí příkazových slotů.</li>
-<li><strong>Excel: Vylepšení Sledování buněk Pro:</strong> </li>
-<li><strong>Dialog Správce slotů (<code>NVDA+E</code>, pak <code>Alt+M</code>):</strong> Otevře dialog se seznamem všech aktivně sledovaných buněk. Stisknutím <code>Enter</code> na jednu z nich okamžitě přejdete.</li>
-<li><strong>Rychlý návrat (<code>NVDA+E</code>, pak <code>\</code>):</strong> Okamžitě vás přenese zpět na předchozí pracovní buňku po kontrole slotu.</li>
-<li><strong>Přímý skok na slot (<code>Prefix + Alt</code> + <code>Slot Number</code>):</strong> Obchází prefix a okamžitě skočí na přiřazenou buňku.</li>
+<li><strong>Sledování buněk:</strong> Pomocí příkazových cest přiřaďte konkrétní buňky do paměťových slotů. Kdykoli se k nim můžete vrátit a přečíst je pomocí přiřazeného číselného slotu.</li>
+<li><strong>Nepřetržité sledování:</strong> Buňky ve slotech jsou automaticky sledovány na pozadí. Pokud Excel spustí přepočet nebo úpravu buňky, BOA okamžitě oznámí novou hodnotu. Přepínejte ručně nebo vymažte vše pomocí příkazových slotů.</li>
+<li><strong>Excel: Vylepšení Sledování buněk Pro:</strong> <ul>
+<li><strong>Dialog správce slotů (<code>NVDA+E</code>, poté <code>Alt+M</code>):</strong> Otevře dialog se seznamem všech aktivně sledovaných buněk. Stisknutím <code>Enter</code> na některou z nich okamžitě skočíte.</li>
+<li><strong>Skok zpět (<code>NVDA+E</code>, poté <code>\</code>):</strong> Po kontrole slotu vás okamžitě přenese zpět na předchozí pracovní buňku.</li>
+<li><strong>Přímý skok na slot (<code>Prefix + Alt</code> + <code>Číslo slotu</code>):</strong> Obejde standardní postup a okamžitě skočí na přiřazený slot buňky.</li>
+</ul>
+</li>
 </ul>
 <h4>9 Pokročilý editor</h4>
 <ul>
-<li><strong>Excel: Pokročilý editor (přístupný editor vzorců):</strong> Naprostá revoluce pro úpravu rozsáhlých vzorců.</li>
-<li><strong>Jedno stisknutí <code>NVDA+E</code>, pak <code>F2</code>:</strong> Okamžitě oznámí čistý řetězec vzorce aktivní buňky (nebo oznámí „Žádný vzorec“).</li>
-<li><strong>Dvojité stisknutí <code>NVDA+E</code>, pak <code>F2</code>:</strong> Otevře plně přístupný, víceřádkový editor pro bezpečnou úpravu masivních, vnořených vzorců. Klávesa <code>Enter</code> přidává zalomení řádků pro snadné čtení a <code>Ctrl+Enter</code> jej uloží zpět do Excelu.</li>
-<li><em>Bezpečnostní kontroly:</em> Bezpečně zachycuje syntaktické chyby dříve, než poškodí váš list, a detekuje chyby po výpočtu (jako <code>#NAME?</code> nebo <code>#DIV/0!</code>), aby vás okamžitě varoval, pokud se vzorec porušil.</li>
+<li><strong>Excel: Pokročilý editor (přístupný editor vzorců):</strong> Zásadní přínos pro úpravu rozsáhlých vzorců.<ul>
+<li><strong>Jedno stisknutí <code>NVDA+E</code>, poté <code>F2</code>:</strong> Okamžitě oznámí nezpracovaný řetězec vzorce aktivní buňky (nebo oznámí „Žádný vzorec“).</li>
+<li><strong>Dvojité stisknutí <code>NVDA+E</code>, poté <code>F2</code>:</strong> Otevře plně přístupný víceřádkový editor pro bezpečnou úpravu rozsáhlých vnořených vzorců. Nativní klávesa <code>Enter</code> vkládá zalomení řádků pro snadné čtení a <code>Ctrl+Enter</code> uloží vzorec zpět do Excelu.</li>
+<li><em>Bezpečnostní kontroly:</em> Bezpečně zachytí syntaktické chyby dříve, než poškodí váš list, a detekuje chyby po výpočtu (jako <code>#NÁZEV?</code> nebo <code>#DĚLENÍ_NULOU!</code>), aby vás okamžitě varoval, pokud se vzorec pokazil.</li>
 </ul>
-<h4>10 Vylepšení auditu a vyhodnocování vzorců:</h4>
-<ul>
-<li><strong>Excel: Audit a vyhodnocování vzorců:</strong> Byly přidány vlastní klávesové zkratky (<code>NVDA+E</code>, pak <code>Shift+P</code> a <code>NVDA+E</code>, pak <code>Shift+D</code>) pro spolehlivé sledování předchůdců a závislostí. Nativní dialogové okno aplikace Excel „Vyhodnocení vzorce“ je navíc nyní plně přístupné; NVDA automaticky čte vyhodnocené výsledky při procházení výpočtu!</li>
+</li>
 </ul>
-<h3>Vylepšení PowerPointu</h3>
-<h4>1. Přístupné výběry barev</h4>
+<h4>10 Vylepšení kontroly a vyhodnocování vzorců:</h4>
 <ul>
-<li>Zpřístupňuje dialog Vlastní barva v PowerPointu.</li>
-<li>Správně identifikuje a explicitně čte editační pole „Červená“, „Zelená“ a „Modrá“ (přepsáním <code>PowerPointRGBEdit</code>).</li>
-<li>Mapuje dříve neviditelné pole pro zadání Hex hodnoty, takže NVDA může čistě přečíst celou Hex hodnotu barvy.</li>
+<li><strong>Excel: Kontrola a vyhodnocování vzorců:</strong> Přidány vlastní klávesové zkratky (<code>NVDA+E</code>, poté <code>Shift+P</code> a <code>NVDA+E</code>, poté <code>Shift+D</code>) pro spolehlivé sledování předchůdců a závislostí. Nativní dialog Excelu „Vyhodnotit vzorec“ je navíc nyní plně přístupný; NVDA automaticky čte vyhodnocené výsledky při procházení jednotlivých kroků výpočtu!</li>
+</ul>
+<h3>Vylepšení pro PowerPoint</h3>
+<h4>1. Přístupný výběr barev</h4>
+<ul>
+<li>Zpřístupňuje dialog Vlastní barvy v aplikaci PowerPoint.</li>
+<li>Správně identifikuje a explicitně čte editační pole „Červená“, „Zelená“ a „Modrá“ (přepsáním třídy <code>PowerPointRGBEdit</code>).</li>
+<li>Mapuje dříve neviditelné vstupní pole Hex, takže NVDA dokáže čistě přečíst celou hexadecimální hodnotu barvy.</li>
 </ul>
 <h4>2. Podpora standardní mřížky barev</h4>
 <ul>
-<li>Navigace v mřížce „Standardních“ barev v PowerPointu běžně čte pouze „grafika“ nebo je ticho.</li>
-<li>BOA sleduje vaše šipky po hexagonu a tiše načítá skrytou hodnotu barvy, kterou vám oznamuje v reálném čase (např. „Barva #FF0000“).</li>
+<li>Pohyb po šestiúhelníkové mřížce barev „Standardní“ v aplikaci PowerPoint se běžně čte jako „Grafika“ nebo zůstává zticha.</li>
+<li>BOA sleduje pohyb kurzorových šipek po šestiúhelníku, na pozadí načítá skrytou hodnotu barvy a v reálném čase vám ji oznamuje (např. „Barva #FF0000“).</li>
 </ul>
-<h4>3 Hromadný organizér snímků:</h4>
+<h4>3 Hromadný organizátor snímků:</h4>
 <ul>
-<li><strong>PowerPoint: Hromadný organizér snímků (experimentální) (<code>NVDA+E</code>, pak <code>X</code>):</strong> Podobně jako u funkce v Excelu nyní můžete okamžitě měnit pořadí, přesouvat a uspořádávat více snímků PowerPoint najednou pomocí plně přístupného dialogového okna.</li>
+<li><strong>PowerPoint: Hromadný organizátor snímků (experimentální) (<code>NVDA+E</code>, poté <code>X</code>):</strong> Podobně jako u funkce v Excelu můžete nyní okamžitě měnit pořadí, přesouvat a uspořádávat více snímků PowerPointu najednou pomocí plně přístupného dialogu.</li>
 </ul>
-<h4>4 Analyzátor rozložení snímku</h4>
+<h4>4 Analyzátor rozvržení snímku</h4>
 <ul>
-<li><strong>PowerPoint: Analyzátor rozložení snímku (experimentální) (<code>NVDA+E</code>, pak <code>L</code>):</strong> Okamžitě naskenuje váš aktuálně aktivní snímek, aby porozuměl jeho prostorovému rozložení a omezením přístupnosti, což zajišťuje zcela plynulou a responzivní práci s odečítačem. To znamená, že zde získáte podrobnosti o aktuálním snímku podobně jako u analyzátoru rozložení listu v Excelu.</li>
+<li><strong>PowerPoint: Analyzátor rozvržení snímku (experimentální) (<code>NVDA+E</code>, poté <code>L</code>):</strong> Okamžitě prohledá aktuálně aktivní snímek, abyste porozuměli jeho prostorovému rozvržení a omezením přístupnosti, což zajišťuje zcela plynulou a pohotovou práci s odečítačem obrazovky. Zde tedy získáte podrobnosti o aktuálním snímku podobně jako v analyzátoru rozvržení listu v Excelu.</li>
 </ul>
-<h4>5 Komplexní analyzátor dokumentu [PPT]</h4>
+<h4>5 Kompletní analyzátor dokumentu [PPT]</h4>
 <ul>
-<li><strong>PowerPoint: Komplexní analyzátor dokumentu (experimentální) (<code>NVDA+E</code>, pak <code>D</code>):</strong> Velmi pokročilý nástroj přístupnosti běžící na pozadí, který zmapuje celou prezentaci bez zamrznutí řečového syntetizéru NVDA. Poskytuje snadno procházelný virtuální obsah, detekuje nesrovnalosti v pořadí čtení (vizuální pořadí versus pořadí vykreslování Z-Order), označuje snímky s velkým množstvím textu a mapuje složité objekty jako SmartArt a datové tabulky.</li>
+<li><strong>PowerPoint: Kompletní analyzátor dokumentu (experimentální) (<code>NVDA+E</code>, poté <code>D</code>):</strong> Vysoce pokročilý nástroj přístupnosti zpracovávaný na pozadí, který zmapuje celou prezentaci bez zamrznutí hlasového výstupu NVDA. Poskytuje podrobně procházitelný virtuální obsah, detekuje neshody v pořadí čtení (vizuální pořadí vs. pořadí Z), označuje snímky s „zdí textu“ a mapuje složité objekty, jako jsou obrázky SmartArt a datové tabulky.</li>
 </ul>
-<h4>6 Vylepšení pohybu [úprav] tvarů:</h4>
+<h4>6 Vylepšení přesunu [úpravy] tvarů:</h4>
 <ul>
-<li><strong>PowerPoint: Zvukový režim pohybu tvarů (experimentální):</strong> Zavádí 3D prostorové zvukové signály na plátno PowerPointu. Poskytuje sluchovou zpětnou vazbu indikující směr a limity ohraničení objektu při jeho přesouvání, čímž výrazně zlepšuje prostorovou orientaci.</li>
+<li><strong>PowerPoint: Zvukový režim přesunu tvarů (experimentální):</strong> Zavádí 3D prostorové zvukové signály na plátno aplikace PowerPoint. Poskytuje zvukovou zpětnou vazbu udávající směr a okrajové limity objektu při jeho přesouvání, což výrazně zlepšuje prostorovou orientaci.</li>
 </ul>
-<h3>Vylepšení Wordu:</h3>
-<h4>1. Analyzátor dokumentu inspirovaný a odvozený od doplňku Word Access od Paula:</h4>
+<h3>Vylepšení pro Word:</h3>
+<h4>1. Analyzátor dokumentu inspirovaný a odvozený z doplňku Word Access od Paula:</h4>
 <ul>
-<li><strong>Word: Analyzátor dokumentu (<code>NVDA+E</code>, pak <code>D</code>):</strong> Okamžitě zobrazí strukturální přehled vašeho dokumentu ve Wordu. <em>(Zvláštní poděkování a uznání Paulovi: Tato funkce byla přímo inspirována jeho skvělým doplňkem „Word Access“. Jsme hluboce vděční za jeho základní práci v této oblasti!)</em></li>
+<li><strong>Word: Analyzátor dokumentu (<code>NVDA+E</code>, poté <code>D</code>):</strong> Okamžitě zobrazí strukturální přehled vašeho dokumentu Word. <em>(Zvláštní poděkování a uznání patří Paulovi: Tato funkce byla přímo inspirována jeho skvělým doplňkem „Word Access“. Jsme mu hluboce vděční za jeho průkopnickou práci v této oblasti!)</em></li>
 </ul>
-<h4>2 Auditor formátování</h4>
+<h4>2. Auditor formátování</h4>
 <ul>
-<li><strong>Word: Auditor formátování (<code>NVDA+E</code>, pak <code>F</code>):</strong> Prohledá váš dokument Word na nesrovnalosti ve formátování, aby zajistil dodržení vizuálních standardů.</li>
+<li><strong>Word: Auditor formátování (<code>NVDA+E</code>, poté <code>F</code>):</strong> Prohledá dokument Word z hlediska nekonzistentního formátování, aby pomohl dodržet vizuální standardy.</li>
 </ul>
-<h4>3 Čtečka poznámek pod čarou:</h4>
+<h4>3. Engine pro poznámky pod čarou, vysvětlivky a komentáře</h4>
+<p>Jednotný systém pro čtení, procházení a úpravu anotací ve Wordu v moderní verzi Microsoft 365 (UIA) i v klasickém Wordu.</p>
 <ul>
-<li><strong>Word: Automatické oznamování poznámek pod čarou:</strong> Poznámky pod čarou budou nyní automaticky oznamovány přímo během čtení v závislosti na vašem vlastním nastavení BOA. <em>(Poznámka: Podpora pro vysvětlivky a komentáře je plánována pro budoucí verzi).</em></li>
+<li><strong>Režim navigace po znacích a slovech:</strong> Nakonfigurujte <strong>poznámky pod čarou</strong>, <strong>vysvětlivky</strong> a <strong>komentáře</strong> nezávisle v nastavení BOA (<code>Výchozí chování NVDA</code>, <code>Oznamovat obsah (pouze řeč)</code> nebo <code>Oznamovat obsah se zvukovými signály (pípnutí)</code>). Poznámky pod čarou se ve výchozím nastavení čtou plynule v textu; volitelné jemné tóny (<strong>600 Hz</strong> počáteční / <strong>400 Hz</strong> koncový) oddělují obsah anotace od hlavního textu a pohyb uvnitř komentované fráze zabraňuje opakovanému oznamování.</li>
+<li><strong>Režim plynulého čtení a Plynulého čtení dokumentu (Say All):</strong> Volitelně oznamuje poznámky pod čarou, vysvětlivky a komentáře přímo v textu během <strong>plynulého čtení (Say All)</strong>, čtení po řádcích, odstavcích a blocích (ve výchozím nastavení <code>Vypnuto</code>, nebo lze přepnout na <code>Pouze řeč</code> či <code>Řeč se zvukovými signály</code> se samostatnými zaškrtávacími políčky pro poznámky pod čarou, vysvětlivky, aktivní komentáře a ignorování vyřešených komentářů). Bohaté poznámky plynule a ve správném pořadí čtou vnořené seznamy, hypertextové odkazy, tabulky, obrázky, grafy, vložené objekty a rovnice.</li>
+<li><strong>Kontrola na vyžádání a chytré směrování (<code>NVDA+E</code>, poté <code>N</code>, <code>Shift+N</code>, <code>C</code>):</strong><ul>
+<li><strong>Jedno stisknutí:</strong> Přečte poznámku pod čarou (<code>N</code>), vysvětlivku (<code>Shift+N</code>) nebo komentář (<code>C</code>) na pozici kurzoru – včetně autora, stavu vyřešení, počtu odpovědí a poslední odpovědi u komentářů.</li>
+<li><strong>Dvojité stisknutí (<code>&lt; 0,5 s</code>):</strong><ul>
+<li><strong>Prosté textové poznámky:</strong> Otevře <strong>Editor poznámek</strong> se 4sloupcovým přehledem (<code>Značka / Index</code>, <code>Obsah</code>, <code>Stránka</code>, <code>Náhled</code>) nebo <strong>stromovým zobrazením složek <code>Stránka X</code></strong> (<code>Alt+V</code>), které umožňuje upravovat a ukládat prostý text (<code>Alt+S</code> / <code>Ctrl+S</code>).</li>
+<li><strong>Složité poznámky (Prohlížeč bohatých poznámek):</strong> Poznámky obsahující tabulky, obrázky, grafy, rovnice, seznamy, odkazy nebo pole se otevřou v procházitelném <strong>prohlížeči režimu prohlížení</strong> (v NVDA 2026.3+, ve starších verzích se plynule přepne do Editoru poznámek), přičemž zachovávají klikatelné odkazy a strukturované tabulky. Použijte <strong><code>Alt+W</code></strong> (<em>Upravit ve Wordu</em>), <strong><code>Alt+P</code> / <code>Alt+N</code></strong> (<em>Předchozí / Další poznámka</em>, pokud existují alespoň 2 poznámky), <strong><code>Alt+L</code></strong> (<em>Seznam všech poznámek</em>), <strong><code>Alt+E</code></strong> (<em>Upravit prostý text</em>, pouze u prostých poznámek), <strong><code>Alt+C</code></strong> (<em>Kopírovat</em>) nebo <strong><code>Escape</code></strong> (<em>Zavřít</em>).</li>
+<li><strong>Komentáře:</strong> Otevře <strong>Editor komentářů a prohlížeč vláken</strong> se 3sloupcovým seznamem (<code>Autor</code>, <code>Stav</code>, <code>Náhled komentáře</code>) nebo <strong>stromovým zobrazením komentářů a odpovědí</strong> (<code>Alt+V</code>), upravitelným polem komentáře (<code>Alt+S</code> / <code>Ctrl+S</code>) a panelem odpovědí pouze pro čtení.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Hlášení stránky a přetečení + bezpečnostní ochrana:</strong> Zobrazuje jak stránku odkazu v hlavním textu, tak informaci o tom, zda poznámka pod čarou přetéká na další stránku, nebo kde se nachází tělo vysvětlivky. Úprava prostého textu je u bohatých poznámek bezpečně zablokována, aby nedošlo k náhodnému smazání vložených tabulek, obrázků, odkazů nebo rovnic – místo toho vás navede na možnost <strong>Upravit ve Wordu (<code>Alt+W</code>)</strong>.</li>
+<li><strong>Úprava ve Wordu a návratová kotva (<code>NVDA+E</code>, poté <code>\</code>):</strong> Výběrem možnosti <strong>Upravit ve Wordu (<code>Alt+W</code>)</strong> v Prohlížeči poznámek nebo Editoru poznámek skočíte přímo do podokna poznámek pod čarou / vysvětlivek ve Wordu a čistě se přečte aktuální řádek. Po dokončení úprav stiskněte <strong><code>NVDA+E</code>, poté <code>\</code></strong> pro přímý návrat na přesné uložené místo v hlavním dokumentu a přečtení obnoveného řádku.</li>
+<li><strong>Klávesové zkratky dialogu:</strong> Uvnitř editorů poznámek a komentářů stiskněte <strong><code>Alt+V</code></strong> pro přepnutí zobrazení (<code>Seznam</code> / <code>Stromové zobrazení</code>), <strong><code>Ctrl+Tab</code> nebo <code>F6</code></strong> pro přesun mezi seznamem či stromem poznámek/komentářů a textovým editorem, <strong><code>Alt+B</code></strong> pro otevření formátovaného prohlížení, <strong><code>Alt+S</code> nebo <code>Ctrl+S</code></strong> pro uložení a <strong><code>Escape</code></strong> pro zrušení/zavření.</li>
+<li><strong>Přizpůsobitelná gesta:</strong> Všechny skripty na vyžádání lze také přiřadit přímo v dialogu Klávesové zkratky NVDA v kategorii <code>BOA (Better Office Accessibility)</code>.</li>
+</ul>
+<h4>4. Analyzátor prvků dokumentu (<code>NVDA+E</code>, poté <code>E</code>)</h4>
+<p>Neblokující pracovní prostředí pro Word určené ke skenování, prozkoumávání, navigaci a úpravě prvků dokumentu bez zamrznutí NVDA.</p>
+<ul>
+<li><strong>20 typů prvků (<code>Alt+E</code>):</strong> Kontrolujte <strong>komentáře</strong>, <strong>revize (sledování změn)</strong>, <strong>poznámky pod čarou</strong>, <strong>vysvětlivky</strong>, <strong>záložky</strong>, <strong>nadpisy / tituly</strong>, <strong>tabulky</strong>, <strong>hypertextové odkazy</strong>, <strong>pole</strong>, <strong>formulářová pole</strong>, <strong>ovládací prvky obsahu</strong>, <strong>plovoucí tvary (kresby)</strong>, <strong>vložené tvary (textová vrstva)</strong>, <strong>rámce</strong>, <strong>oddíly</strong>, <strong>pravopisné chyby</strong>, <strong>gramatické chyby</strong>, <strong>matematické rovnice</strong>, <strong>citace a odkazy</strong> a <strong>titulky (obrázků a tabulek)</strong>.</li>
+<li><strong>5 rozsahů hledání (<code>Alt+S</code>) a postupné načítání:</strong> Prohledávejte <strong>výběr / oblast kurzoru</strong> (nebo okolní odstavec), <strong>celý dokument</strong>, <strong>aktuální stránku</strong>, <strong>od kurzoru po konec dokumentu</strong> nebo <strong>od začátku dokumentu po kurzor</strong>. Rozsáhlé dokumenty se skenují v pohotových dávkách s tlačítkem <strong>Načíst další (<code>Alt+L</code>)</strong> pro načtení dalších položek na vyžádání.</li>
+<li><strong>Zobrazení seznamu a chytré stromové zobrazení (<code>Alt+V</code>):</strong> Okamžitě přepínejte mezi plochým <strong>seznamem</strong> a typově orientovaným <strong>stromovým zobrazením</strong> bez nutnosti opětovného skenování Wordu – včetně vnořených úrovní osnovy H1–H9 pro nadpisy, kotevních složek <code>Stránka X</code> s odznaky přetečení pro poznámky pod čarou a vysvětlivky, složek Aktivní vs. Vyřešené s rozbalovacími odpověďmi pro komentáře, stavu ověření bibliografie (Ověřené vs. Nevyřešené) pro citace, kategorií Chybí alternativní text vs. Má alternativní text / Textová pole pro tvary, Jednotná vs. Nepravidelná struktura pro tabulky a seskupených kategorií pro revize, hypertextové odkazy, záložky, titulky, pole, ovládací prvky obsahu a rovnice.</li>
+<li><strong>Bohatý náhled metadat (<code>Alt+P</code>):</strong> Přečtěte si na první pohled podrobnosti specifické pro daný prvek – například lineární matematické rovnice a okolní kontext, ověření bibliografického zdroje a kontext věty pro citace, kontrolu přilehlého obrázku/tabulky pro titulky, nastavení stránky oddílu (okraje v cm, velikost papíru, orientace, typ zalomení), stav/nápovědu formulářových polí, typy a stavy zaškrtnutí ovládacích prvků obsahu, rozměry tvarů a rámců, návrhy pravopisu a pokyny ke kontrole v Editoru Microsoft pro gramatické chyby.</li>
+<li><strong>Přímé akce a klávesové zkratky:</strong><ul>
+<li><strong>Navigace a čtení:</strong> <strong><code>Enter</code></strong> nebo <strong><code>Alt+G</code></strong> (<em>Přejít na</em> prvek ve Wordu nebo rozbalit/sbalit složku ve stromovém zobrazení), <strong><code>Ctrl+Tab</code> / <code>F6</code></strong> (přepínání mezi filtry a výsledky), <strong><code>Space</code></strong> (přečtení celého textu / stavu složky), <strong><code>Ctrl+Space</code></strong> (oznámení poslední odpovědi na komentář), <strong><code>Alt+C</code></strong> (<em>Kopírovat vše</em> – souhrn), <strong><code>Escape</code></strong> (<em>Zavřít</em>).</li>
+<li><strong>Úpravy a akce:</strong> <strong><code>Alt+O</code> / <code>Ctrl+O</code></strong> (<em>Otevřít odkaz</em>), <strong><code>Alt+N</code> / <code>F2</code></strong> (<em>Přejmenovat záložku</em>), <strong><code>Alt+A</code></strong> (<em>Použít</em> opravu pravopisu nebo <em>Přijmout</em> revizi), <strong><code>Alt+J</code></strong> (<em>Odmítnout</em> revizi), <strong><code>Alt+T</code> / <code>Ctrl+T</code></strong> (<em>Upravit alternativní text</em> u tvarů), <strong><code>Alt+R</code></strong> (<em>Odpovědět</em> na komentář), <strong><code>Alt+M</code> / <code>Ctrl+M</code></strong> (<em>Upravit text</em> u komentářů nebo prostých poznámek pod čarou / vysvětlivek), <strong><code>Alt+U</code> / <code>Ctrl+U</code></strong> (<em>Upravit autora</em> u komentářů) a <strong><code>Alt+D</code> / <code>Delete</code></strong> (<em>Odstranit</em> podporované položky nebo potvrzení odmítnutí u revizí).</li>
+</ul>
+</li>
 </ul>
 <h3>Infrastruktura a technické mechanismy</h3>
-<h4>Režim předpony příkazů</h4>
-<p>Aby se zabránilo konfliktům klávesových zkratek s jinými doplňky NVDA, používá BOA <strong>režim předpony příkazů</strong>:
-1. Stisknutím aktivační klávesové zkratky vstoupíte do příkazového režimu. Uslyšíte vysoké pípnutí. Výchozí je NVDA plus E.
-2. Stisknutím druhé klávesy spustíte konkrétní funkci.
-3. Pokud stisknete neplatnou klávesu, uslyšíte chybové pípnutí.</p>
-<h4>Panel přizpůsobení a nastavení</h4>
+<h4>Příkazový režim s prefixem</h4>
+<p>Aby se předešlo konfliktům klávesových zkratek s jinými doplňky NVDA, používá BOA <strong>příkazový režim s prefixem</strong>:</p>
+<ol>
+<li>Stisknutím aktivační klávesové zkratky vstoupíte do příkazového režimu. Uslyšíte vysoké pípnutí. Výchozí zkratka je NVDA plus E.</li>
+<li>Stisknutím sekundární klávesy spustíte konkrétní funkci.</li>
+<li>Pokud stisknete neplatnou klávesu, uslyšíte chybové pípnutí.</li>
+</ol>
+<h4>Přizpůsobení a panel nastavení</h4>
 <ul>
-<li>Funkce BOA jsou plně modulární a lze je kdykoli povolit nebo zakázat. Přejděte do <code>Nabídka NVDA -&gt; Možnosti -&gt; Nastavení -&gt; BOA Office Enhancements</code> pro zapnutí nebo vypnutí jednotlivých funkcí.</li>
-<li><strong>Inteligentní klávesové zkratky (akcelerátory):</strong> Každé jednotlivé nastavení má v panelu matematicky unikátní klávesovou zkratku <code>Alt+Klávesa</code>. Stisknutím <code>Alt+E</code> například okamžitě přejdete na skupinu Excel, <code>Alt+P</code> na PowerPoint a <code>Alt+W</code> na Word.</li>
-<li>Nastavení se bezpečně ukládají do samostatného souboru JSON (<code>boa_settings.json</code>), což zajišťuje, že vaše hlavní konfigurace NVDA nebude nikdy poškozena.</li>
-<li>Pokud Microsoft Office v budoucnu oficiálně opraví nějakou chybu přístupnosti, můžete bezpečně zakázat konkrétní přepsání (override hook) v BOA, aniž byste přišli o zbytek funkcí doplňku.</li>
-<li><strong>Přizpůsobení vstupních gest:</strong> Všechny funkce ve všech aplikacích Office byly explicitně zpřístupněny v nativním dialogu Vstupní gesta NVDA, což vám dává plnou svobodu přizpůsobit si každou klávesovou zkratku.</li>
+<li>Funkce BOA jsou plně modulární a lze je kdykoli povolit nebo zakázat. Přejděte do nabídky <code>NVDA -&gt; Možnosti -&gt; Nastavení -&gt; BOA Office Enhancements</code> a zapněte nebo vypněte jednotlivé funkce.</li>
+<li><strong>Inteligentní přístupové klávesy:</strong> Každé jednotlivé nastavení má v rámci panelu matematicky jedinečnou přístupovou klávesovou zkratku <code>Alt+Klávesa</code>. Například stisknutím <code>Alt+E</code> okamžitě skočíte na skupinu Excel, <code>Alt+P</code> pro PowerPoint a <code>Alt+W</code> pro Word.</li>
+<li>Nastavení se bezpečně ukládají do samostatného souboru JSON (<code>boa_settings.json</code>), což zaručuje, že vaše základní konfigurace NVDA nebude nikdy poškozena.</li>
+<li>Pokud společnost Microsoft v budoucnu oficiálně opraví chybu přístupnosti v sadě Office, můžete bezpečně zakázat konkrétní přepisovací modul BOA, aniž byste přišli o zbytek funkcí doplňku.</li>
+<li><strong>Přizpůsobení klávesových zkratek:</strong> Všechny funkce napříč všemi aplikacemi Office byly explicitně zpřístupněny v nativním dialogu Klávesové zkratky NVDA, což vám dává naprostou svobodu přizpůsobit si každou klávesovou zkratku.</li>
 </ul>
 <h4>Zabezpečení a hranice integrace</h4>
 <ul>
-<li>Vkládání do schránky přísně ověřuje ID procesů v popředí okna, aby se zabránilo úniku dat do jiných aplikací.</li>
-<li>Některé uživatelské klávesové zkratky jsou plně vystaveny v dialogu Vstupní gesta NVDA pod kategorií „Better Office Accessibility“.</li>
+<li>Vkládání do schránky přísně ověřuje ID procesů oken v popředí, aby se zabránilo úniku dat do jiných aplikací.</li>
+<li>Vlastní klávesové zkratky pro Excel, Word a PowerPoint jsou zpřístupněny v dialogu Klávesové zkratky NVDA v kategorii <code>"BOA (Better Office Accessibility)"</code>.</li>
 </ul>
 <hr />
 <h2>📋 Požadavky</h2>
 <ul>
-<li><strong>NVDA:</strong> Verze 2026.1.0 nebo novější.</li>
-<li><strong>Aplikace:</strong> Microsoft Excel &amp; Microsoft PowerPoint.</li>
+<li><strong>NVDA:</strong> Verze 2026.1.0 nebo novější (testováno do verze 2026.3.1).</li>
+<li><strong>Aplikace:</strong> Microsoft Excel, Microsoft Word a Microsoft PowerPoint.</li>
 </ul>
 <hr />
 <h2>💾 Instalace</h2>
 <ol>
-<li>Stáhněte si nejnovější vydaný soubor <code>.nvda-addon</code> nebo jej vyhledejte v nativním Obchodě s doplňky NVDA.</li>
-<li>Pokud instalujete ze souboru, otevřete soubor nebo použijte <code>Obchod s doplňky NVDA -&gt; Instalovat z externího souboru</code>.</li>
+<li>Stáhněte si nejnovější instalační soubor <code>.nvda-addon</code> nebo jej vyhledejte v nativním Obchodě s doplňky NVDA.</li>
+<li>Pokud instalujete ze souboru, otevřete jej nebo použijte nabídku <code>Obchod s doplňky NVDA -&gt; Instalovat z externího souboru</code>.</li>
 <li>Restartujte NVDA.</li>
 </ol>
 <hr />
 <h2>🛠️ Seznam změn</h2>
-<h3>Version 2.0.1</h3>
+<h3>Verze 3.0.0</h3>
+<h4>Nové funkce</h4>
+<ul>
+<li><strong>Word: Analyzátor prvků dokumentu (<code>NVDA+E</code>, poté <code>E</code>):</strong> Rychlé a pohotové pracovní prostředí pro skenování, procházení a úpravu <strong>20 typů prvků dokumentu Word</strong> – včetně komentářů, sledovaných revizí, poznámek pod čarou, vysvětlivek, záložek, nadpisů, tabulek, hypertextových odkazů, polí, formulářových polí, ovládacích prvků obsahu, plovoucích i vložených tvarů, rámců, oddílů, pravopisných chyb, gramatických chyb, matematických rovnic, citací a odkazů a titulků. Zahrnuje 5 rozsahů hledání, dávkové načítání (<strong>Načíst další</strong>, <code>Alt+L</code>), bohaté náhledy a přímé akce (skok na prvek, otevření odkazů, přejmenování záložek, použití oprav pravopisu, úprava alternativního textu, odpovídání/úprava komentářů a přijetí/odmítnutí revizí).</li>
+<li><strong>Word: Engine pro poznámky pod čarou, vysvětlivky a komentáře (<code>NVDA+E</code>, poté <code>N</code>, <code>Shift+N</code>, <code>C</code>, <code>\</code>):</strong><ul>
+<li><strong>Oddělené čtení po znacích vs. plynulé čtení:</strong> Zvolte, zda se mají poznámky pod čarou, vysvětlivky a komentáře číst při navigaci po znacích/slovech, během plynulého čtení (Say All) / čtení po řádcích / odstavcích, nebo v obou případech – s volitelnými jemnými ohraničujícími tóny (<strong>600 Hz</strong> začátek / <strong>400 Hz</strong> konec) a ovládacími prvky pro ignorování vyřešených komentářů.</li>
+<li><strong>Čtení na vyžádání a chytré prohlížeče:</strong> Jedním stisknutím <code>N</code> (poznámka pod čarou), <code>Shift+N</code> (vysvětlivka) nebo <code>C</code> (komentář) uslyšíte úplné podrobnosti na pozici kurzoru; dvojitým stisknutím upravíte prosté poznámky, spravujete vlákna komentářů nebo procházíte bohaté poznámky (s tabulkami, obrázky, rovnicemi, seznamy a odkazy) v přístupném prohlížeči <strong>režimu prohlížení</strong> v NVDA 2026.3+.</li>
+<li><strong>Přetečení stránky a bezpečné úpravy:</strong> Zobrazuje, kde se poznámky pod čarou a vysvětlivky nacházejí nebo kam přetékají přes stránky, chrání složité poznámky před náhodným přepsáním prostým textem a umožňuje vám skočit do Wordu (<strong>Upravit ve Wordu</strong>, <code>Alt+W</code>) a vrátit se zpět přesně na místo čtení pomocí <code>NVDA+E</code>, poté <code>\</code>.</li>
+<li><strong>Přizpůsobitelná gesta:</strong> Všem příkazům lze přiřadit vlastní klávesové zkratky v dialogu Klávesové zkratky NVDA v kategorii <code>BOA (Better Office Accessibility)</code>.</li>
+</ul>
+</li>
+<li><strong>Zobrazení seznamu a stromové zobrazení (<code>Alt+V</code>):</strong> Přidán zapamatovatelný přepínač <strong>Zobrazení seznamu / Stromové zobrazení</strong> napříč Analyzátorem prvků, Editorem poznámek (složky <code>Stránka X</code>) a Editorem komentářů (vlákna odpovědí na komentáře) s přepínáním panelů pomocí <code>Ctrl+Tab</code> / <code>F6</code> a bez přeskakování zaměření při aktualizaci zobrazení.</li>
+</ul>
+<h4>Vylepšení UX/UI a kompatibility</h4>
+<ul>
+<li><strong>Rozšířená karta nastavení pro Word:</strong> Původní jediný rozbalovací seznam pro poznámky pod čarou byl nahrazen samostatnými nastaveními pro Analyzátor prvků, navigaci po znacích/slovech podle typu prvku, plynulé čtení (Say All), filtrování komentářů a klávesové zkratky na vyžádání – při automatickém zachování vašich předchozích nastavení BOA.</li>
+<li><strong>Vylepšená spolehlivost ve Wordu 365 a klasickém Wordu:</strong> Posílen přístup k dokumentům Word v <strong>Analyzátoru dokumentu</strong> a při čtení anotací, aby funkce fungovaly konzistentně v moderní verzi Microsoft 365 i v klasickém Wordu.</li>
+<li><strong>Podpora NVDA 2026.3.1:</strong> Otestována a aktualizována kompatibilita pro NVDA 2026.3.1.</li>
+</ul>
+<h3>Verze 2.0.1</h3>
 <h4>Vylepšení UX/UI</h4>
 <ul>
-<li><strong>Nastavení s kartami:</strong> Panel nastavení BOA byl reorganizován do přístupných karet (&amp;Excel, &amp;Word a &amp;PowerPoint) pomocí <code>wx.Notebook</code>, což výrazně zlepšuje navigaci s odečítačem obrazovky a eliminuje dlouhé seznamy. Mezi kartami můžete rychle přepínat pomocí <code>Alt+E</code>, <code>Alt+W</code>, <code>Alt+P</code> nebo standardních klávesových zkratek <code>Ctrl+PageDown</code>/<code>Ctrl+PageUp</code>.</li>
-<li><strong>Kompatibilita s NVDA 2026.2:</strong> Otestováno a certifikováno pro NVDA 2026.2.</li>
+<li><strong>Dialog nastavení s kartami: [inspirováno doplňkem Vision Assistant Pro]</strong> Panel nastavení BOA byl reorganizován do přístupných karet (&amp;Excel, &amp;Word a &amp;PowerPoint) pomocí prvku <code>wx.Notebook</code>, což výrazně zlepšuje navigaci s odečítačem obrazovky a odstraňuje dlouhé seznamy vyžadující posouvání.</li>
+<li><strong>Kompatibilita s NVDA 2026.2:</strong> Otestována a zajištěna kompatibilita pro NVDA 2026.2.</li>
 </ul>
 <h3>Verze 2.0.0</h3>
 <h4>Nové funkce</h4>
 <ul>
-<li><strong>PowerPoint: Komplexní analyzátor dokumentu (experimentální) (<code>NVDA+E</code>, pak <code>D</code>):</strong> Velmi pokročilý nástroj přístupnosti běžící na pozadí, který zmapuje celou prezentaci bez zamrznutí řečového syntetizéru NVDA. Poskytuje snadno procházelný virtuální obsah, detekuje nesrovnalosti v pořadí čtení (vizuální pořadí versus pořadí vykreslování Z-Order), označuje snímky s velkým množstvím textu a mapuje složité objekty jako SmartArt a datové tabulky.</li>
-<li><strong>PowerPoint: Analyzátor rozložení snímku (experimentální) (<code>NVDA+E</code>, pak <code>L</code>):</strong> Okamžitě naskenuje váš aktuálně aktivní snímek, aby porozuměl jeho prostorovému rozložení a omezením přístupnosti, což zajišťuje zcela plynulou a responzivní práci s odečítačem. To znamená, že zde získáte podrobnosti o aktuálním snímku podobně jako u analyzátoru rozložení listu v Excelu.</li>
-<li><strong>PowerPoint: Hromadný organizér snímků (experimentální) (<code>NVDA+E</code>, pak <code>X</code>):</strong> Podobně jako u funkce v Excelu nyní můžete okamžitě měnit pořadí, přesouvat a uspořádávat více snímků PowerPoint najednou pomocí plně přístupného dialogového okna.</li>
-<li><strong>PowerPoint: Zvukový režim pohybu tvarů (experimentální):</strong> Zavádí 3D prostorové zvukové signály na plátno PowerPointu. Poskytuje sluchovou zpětnou vazbu indikující směr a limity ohraničení objektu při jeho přesouvání, čímž výrazně zlepšuje prostorovou orientaci. Jak již bylo zmíněno, jedná se o experimentální funkci a čekáme na zpětnou vazbu pro její vylepšení.</li>
-<li><strong>Word: Auditor formátování (<code>NVDA+E</code>, pak <code>F</code>):</strong> Prohledá váš dokument Word na nesrovnalosti ve formátování, aby zajistil dodržení vizuálních standardů.</li>
-<li><strong>Word: Analyzátor dokumentu (<code>NVDA+E</code>, pak <code>D</code>):</strong> Okamžitě zobrazí strukturální přehled vašeho dokumentu ve Wordu. <em>(Zvláštní poděkování a uznání Paulovi: Tato funkce byla přímo inspirována jeho skvělým doplňkem „Word Access“. Jsme hluboce vděční za jeho základní práci v této oblasti!)</em></li>
-<li><strong>Word: Automatické oznamování poznámek pod čarou:</strong> Poznámky pod čarou budou nyní automaticky oznamovány přímo během čtení v závislosti na vašem vlastním nastavení BOA. <em>(Poznámka: Podpora pro vysvětlivky a komentáře je plánována pro budoucí verzi).</em></li>
-<li><strong>Excel: Pokročilý editor (přístupný editor vzorců):</strong> Naprostá revoluce pro úpravu rozsáhlých vzorců.</li>
-<li><strong>Jedno stisknutí <code>NVDA+E</code>, pak <code>F2</code>:</strong> Okamžitě oznámí čistý řetězec vzorce aktivní buňky (nebo oznámí „Žádný vzorec“).</li>
-<li><strong>Dvojité stisknutí <code>NVDA+E</code>, pak <code>F2</code>:</strong> Otevře plně přístupný, víceřádkový editor pro bezpečnou úpravu masivních, vnořených vzorců. Klávesa <code>Enter</code> přidává zalomení řádků pro snadné čtení a <code>Ctrl+Enter</code> jej uloží zpět do Excelu.</li>
-<li><em>Bezpečnostní kontroly:</em> Bezpečně zachycuje syntaktické chyby dříve, než poškodí váš list, a detekuje chyby po výpočtu (jako <code>#NAME?</code> nebo <code>#DIV/0!</code>), aby vás okamžitě varoval, pokud se vzorec porušil.</li>
-<li><strong>Excel: Audit a vyhodnocování vzorců:</strong> Byly přidány vlastní klávesové zkratky (<code>NVDA+E</code>, pak <code>Shift+P</code> a <code>NVDA+E</code>, pak <code>Shift+D</code>) pro spolehlivé sledování předchůdců a závislostí. Nativní dialogové okno aplikace Excel „Vyhodnocení vzorce“ je navíc nyní plně přístupné; NVDA automaticky čte vyhodnocené výsledky při procházení výpočtu!</li>
-<li><strong>Excel: Vylepšení Sledování buněk Pro:</strong> </li>
-<li><strong>Dialog Správce slotů (<code>NVDA+E</code>, pak <code>Alt+M</code>):</strong> Otevře dialog se seznamem všech aktivně sledovaných buněk. Stisknutím <code>Enter</code> na jednu z nich okamžitě přejdete.</li>
-<li><strong>Rychlý návrat (<code>NVDA+E</code>, pak <code>\</code>):</strong> Okamžitě vás přenese zpět na předchozí pracovní buňku po kontrole slotu.</li>
-<li><strong>Přímý skok na slot (<code>Alt</code> + <code>Slot Number</code>):</strong> Zcela obchází prefix a okamžitě skočí na přiřazenou buňku.</li>
-<li><strong>Přizpůsobení vstupních gest:</strong> Všechny funkce ve všech aplikacích Office byly explicitně zpřístupněny v nativním dialogu Vstupní gesta NVDA, což vám dává plnou svobodu přizpůsobit si každou klávesovou zkratku.</li>
+<li><strong>PowerPoint: Kompletní analyzátor dokumentu (experimentální) (<code>NVDA+E</code>, poté <code>D</code>):</strong> Vysoce pokročilý nástroj přístupnosti zpracovávaný na pozadí, který zmapuje celou prezentaci bez zamrznutí hlasového výstupu NVDA. Poskytuje podrobně procházitelný virtuální obsah, detekuje neshody v pořadí čtení (vizuální pořadí vs. pořadí Z), označuje snímky s „zdí textu“ a mapuje složité objekty, jako jsou obrázky SmartArt a datové tabulky.</li>
+<li><strong>PowerPoint: Analyzátor rozvržení snímku (experimentální) (<code>NVDA+E</code>, poté <code>L</code>):</strong> Okamžitě prohledá aktuálně aktivní snímek, abyste porozuměli jeho prostorovému rozvržení a omezením přístupnosti, což zajišťuje zcela plynulou a pohotovou práci s odečítačem obrazovky. Zde tedy získáte podrobnosti o aktuálním snímku podobně jako v analyzátoru rozvržení listu v Excelu.</li>
+<li><strong>PowerPoint: Hromadný organizátor snímků (experimentální) (<code>NVDA+E</code>, poté <code>X</code>):</strong> Podobně jako u funkce v Excelu můžete nyní okamžitě měnit pořadí, přesouvat a uspořádávat více snímků PowerPointu najednou pomocí plně přístupného dialogu.</li>
+<li><strong>PowerPoint: Zvukový režim přesunu tvarů (experimentální):</strong> Zavádí 3D prostorové zvukové signály na plátno aplikace PowerPoint. Poskytuje zvukovou zpětnou vazbu udávající směr a okrajové limity objektu při jeho přesouvání, což výrazně zlepšuje prostorovou orientaci. Jak již bylo zmíněno, tato funkce je experimentální a čekáme na zpětnou vazbu pro její další vylepšení.</li>
+<li><strong>Word: Auditor formátování (<code>NVDA+E</code>, poté <code>F</code>):</strong> Prohledá dokument Word z hlediska nekonzistentního formátování, aby pomohl dodržet vizuální standardy.</li>
+<li><strong>Word: Analyzátor dokumentu (<code>NVDA+E</code>, poté <code>D</code>):</strong> Okamžitě zobrazí strukturální přehled vašeho dokumentu Word. <em>(Zvláštní poděkování a uznání patří Paulovi: Tato funkce byla přímo inspirována jeho skvělým doplňkem „Word Access“. Jsme mu hluboce vděční za jeho průkopnickou práci v této oblasti!)</em></li>
+<li><strong>Word: Automatický oznamovač poznámek pod čarou:</strong> Poznámky pod čarou budou nyní během čtení automaticky oznamovány přímo v textu v závislosti na vašem vlastním nastavení BOA. <em>(Poznámka: Podpora vysvětlivek a komentářů je plánována do budoucí verze).</em></li>
+<li><strong>Excel: Pokročilý editor (přístupný editor vzorců):</strong> Zásadní přínos pro úpravu rozsáhlých vzorců.<ul>
+<li><strong>Jedno stisknutí <code>NVDA+E</code>, poté <code>F2</code>:</strong> Okamžitě oznámí nezpracovaný řetězec vzorce aktivní buňky (nebo oznámí „Žádný vzorec“).</li>
+<li><strong>Dvojité stisknutí <code>NVDA+E</code>, poté <code>F2</code>:</strong> Otevře plně přístupný víceřádkový editor pro bezpečnou úpravu rozsáhlých vnořených vzorců. Nativní klávesa <code>Enter</code> vkládá zalomení řádků pro snadné čtení a <code>Ctrl+Enter</code> uloží vzorec zpět do Excelu.</li>
+<li><em>Bezpečnostní kontroly:</em> Bezpečně zachytí syntaktické chyby dříve, než poškodí váš list, a detekuje chyby po výpočtu (jako <code>#NÁZEV?</code> nebo <code>#DĚLENÍ_NULOU!</code>), aby vás okamžitě varoval, pokud se vzorec pokazil.</li>
+</ul>
+</li>
+<li><strong>Excel: Kontrola a vyhodnocování vzorců:</strong> Přidány vlastní klávesové zkratky (<code>NVDA+E</code>, poté <code>Shift+P</code> a <code>NVDA+E</code>, poté <code>Shift+D</code>) pro spolehlivé sledování předchůdců a závislostí. Nativní dialog Excelu „Vyhodnotit vzorec“ je navíc nyní plně přístupný; NVDA automaticky čte vyhodnocené výsledky při procházení jednotlivých kroků výpočtu!</li>
+<li><strong>Excel: Vylepšení Sledování buněk Pro:</strong> <ul>
+<li><strong>Dialog správce slotů (<code>NVDA+E</code>, poté <code>Alt+M</code>):</strong> Otevře dialog se seznamem všech aktivně sledovaných buněk. Stisknutím <code>Enter</code> na některou z nich okamžitě skočíte.</li>
+<li><strong>Skok zpět (<code>NVDA+E</code>, poté <code>\</code>):</strong> Po kontrole slotu vás okamžitě přenese zpět na předchozí pracovní buňku.</li>
+<li><strong>Přímý skok na slot (<code>Alt</code> + <code>Číslo slotu</code>):</strong> Zcela obejde prefix a okamžitě skočí na přiřazený slot buňky.</li>
+</ul>
+</li>
+<li><strong>Přizpůsobení klávesových zkratek:</strong> Všechny funkce napříč všemi aplikacemi Office byly explicitně zpřístupněny v nativním dialogu Klávesové zkratky NVDA, což vám dává naprostou svobodu přizpůsobit si každou klávesovou zkratku.</li>
 </ul>
 <h4>Vylepšení UX/UI</h4>
 <ul>
-<li><strong>Sjednocené prohlížitelné zprávy:</strong> V celém doplňku jsme zavedli sjednocený systém HTML reportů. Funkce jako oznamování podmíněného formátování v Excelu, analyzátory rozložení a analyzátory dokumentů již nečtou pouze masivní bloky textu; jejich výsledky se nyní otevírají v nativním, procházelném HTML okně, což vám umožňuje procházet data vlastním tempem.</li>
-<li><strong>Excel: Vylepšené sledování závislostí/předchůdců:</strong> Výrazně se zlepšil hlasový výstup pro nativní zkratky sledování vzorců v Excelu (<code>Ctrl+[</code> pro přímé předchůdce a <code>Ctrl+]</code> pro přímé závislosti). NVDA nyní bude explicitně oznamovat, které přesné buňky byly vybrány.</li>
-<li><strong>Excel: Podpora sloučených buněk:</strong> Sloučené buňky jsou nyní správně detekovány a explicitně oznamovány sledováním buněk s přeskakováním mezer.</li>
+<li><strong>Sjednocené procházitelné zprávy:</strong> Napříč celým doplňkem jsme zavedli jednotný systém HTML zpráv. Funkce jako Oznamovač podmíněného formátování v Excelu, Analyzátory rozvržení a Analyzátory dokumentů již nečtou pouze obrovské bloky textu; jejich výsledky se nyní otevírají v nativním procházitelném okně HTML, což vám umožňuje procházet data vlastním tempem.</li>
+<li><strong>Excel: Vylepšené sledování závislostí/předchůdců:</strong> Výrazně vylepšen hlasový výstup pro nativní klávesové zkratky Excelu pro sledování vzorců (<code>Ctrl+[</code> pro přímé předchůdce a <code>Ctrl+]</code> pro přímé závislosti). NVDA nyní explicitně oznámí, jaké přesně buňky byly vybrány.</li>
+<li><strong>Excel: Podpora sloučených buněk:</strong> Sloučené buňky jsou nyní správně detekovány a explicitně oznamovány sledovačem buněk přeskakujícím mezery.</li>
 </ul>
 <h4>Opravy chyb</h4>
 <ul>
-<li><strong>Word: Dvojité čtení položek seznamu:</strong> Byl implementován dočasný patch pro opravu chyby, kdy NVDA v některých zobrazeních Wordu četl položky seznamu odstavců dvakrát.</li>
-<li><strong>Excel: Chyba lokalizace sledování buněk:</strong> Byly vyřešeny interní chyby sledování způsobené nedávnými aktualizacemi překladů a lokalizace.</li>
+<li><strong>Word: Dvojité čtení položek seznamu:</strong> Implementována dočasná oprava chyby, kdy NVDA v určitých zobrazeních Wordu dvakrát četl položky seznamů v odstavcích.</li>
+<li><strong>Excel: Chyba lokalizace Sledování buněk:</strong> Vyřešeny základní chyby sledování způsobené nedávnými aktualizacemi lokalizace překladů.</li>
 </ul>
-<h3>Co je nového ve v1.6.1</h3>
+<h3>Co je nového ve verzi v1.6.1</h3>
 <ul>
-<li><strong>Hluboká lokalizace souborů</strong>: Byly opraveny chybějící překlady řetězců hluboko v modulech pro vylepšení Excelu (jako je Analyzátor rozložení listu a Rychlé přesunutí listu), aby se zajistilo 100% pokrytí lokalizace.</li>
-<li><strong>Rozšířená podpora překladů</strong>: Do systému bylo přidáno 7 nových jazyků (turečtina, polština, korejština, ukrajinština, čeština, urdština a pandžábština). 
-  <em>(Poznámka: Tyto překlady byly vytvořeny umělou inteligencí, proto se mohou vyskytnout drobné chyby nebo nepřesnosti v překladu.)</em></li>
+<li><strong>Hloubková lokalizace souborů</strong>: Opraveny chybějící překlady řetězců hluboko v modulech vylepšení Excelu (jako je Analyzátor rozvržení listu a Rychlý přesun listů), aby bylo zajištěno 100% pokrytí lokalizace.</li>
+<li><strong>Rozšířená podpora překladů</strong>: Do systému bylo přidáno 7 nových jazyků (turečtina, polština, korejština, ukrajinština, čeština, urdština a paňdžábština). 
+  <em>(Poznámka: Tyto překlady byly vygenerovány umělou inteligencí, takže se mohou vyskytnout drobné chyby nebo nepřesnosti v překladu.)</em></li>
 </ul>
 <h3>v1.6.0</h3>
 <ul>
-<li><strong>Komplexní podpora překladů</strong>: Doplněk je nyní plně lokalizován s podporou 17 globálních jazyků. 
-  <em>(Poznámka: Tyto překlady byly vytvořeny umělou inteligencí, proto se mohou vyskytnout drobné chyby nebo nepřesnosti v překladu.)</em></li>
-<li><strong>Přísná správa kódu</strong>: V celé codebase byly aplikovány hlavičky autorských práv GPL-2.0."""),</li>
+<li><strong>Komplexní podpora překladů</strong>: Doplněk je nyní plně lokalizován s podporou 17 světových jazyků. 
+  <em>(Poznámka: Tyto překlady byly vygenerovány umělou inteligencí, takže se mohou vyskytnout drobné chyby nebo nepřesnosti v překladu.)</em></li>
+<li><strong>Přísná správa kódu</strong>: Na celou kódovou základnu byly aplikovány hlavičky autorských práv GPL-2.0.</li>
 </ul>
 <h3>Verze 1.5.0</h3>
 <h4>Nové funkce</h4>
-<h5>Radar konce dat (End of Data Radar)</h5>
-<p>Při procházení velkých tabulek může být obtížné zjistit, zda prázdná buňka znamená, že jste dosáhli konce seznamu, nebo zda se jedná o pouhou mezeru v datech. <strong>Radar konce dat</strong> funguje jako chytrá kontrola perimetru, která vás zachrání před slepým procházením prázdného prostoru.
-Kdykoli přejdete do prázdné buňky, BOA okamžitě naskenuje zbývající buňky ve vašem směru pohybu. Pokud již nezbývají vůbec žádná data, proaktivně oznámí:
-* <em>"Žáda další data pod"</em>
-* <em>"Žáda další data nad"</em>
-* <em>"Žáda další data vpravo"</em>
-* <em>"Žáda další data vlevo"</em>
-<strong>Možnosti konfigurace:</strong>
-Tuto funkci můžete konfigurovat v <code>Možnosti NVDA -&gt; Nastavení -&gt; BOA Office Enhancements</code>. Vzhledem k tomu, že tabulky mohou obsahovat skryté složitosti (jako jsou neviditelné vzorce nebo sbalené řádky), radar nabízí tři provozní režimy:
-1. <strong>Vypnuto (Off)</strong>: Zcela zakáže radar.
-2. <strong>Přísná kontrola paměti (CountA) [Výchozí]</strong>: Nejbezpečnější a nejrychlejší přístup. Kontroluje čistou paměť tabulky. Pokud pod vámi detekuje <em>cokoli</em> (včetně skrytých řádků, textu, čísel nebo neviditelných vzorců), zůstane zcela potichu, aby se zabránilo falešným poplachům. Oznámí „Žádná další data“ pouze tehdy, když je zbytek listu 100% matematicky prázdný.
-3. <strong>Pouze viditelná data (Math Engine)</strong>: Vysoce pokročilý systém navržený pro složité listy. Inteligentně odfiltruje skryté řádky a neviditelné vzorce (např. <code>=""</code>). Zůstane potichu pouze tehdy, pokud ve vaší cestě zůstanou skutečná, viditelná čísla nebo text.</p>
-<h3>Verze 1.4 – 2026-06-12</h3>
+<h5>Radar konce dat</h5>
+<p>Při pohybu v rozsáhlých tabulkách může být obtížné poznat, zda prázdná buňka znamená, že jste dosáhli konce seznamu, nebo zda je v datech pouze mezera. <strong>Radar konce dat</strong> funguje jako chytrá kontrola okrajů, která vás ušetří slepého procházení prázdného prostoru šipkami.
+Kdykoli přejdete na prázdnou buňku, BOA okamžitě prohledá zbývající buňky ve směru vašeho pohybu. Pokud již nezbývají vůbec žádná data, proaktivně oznámí:</p>
+<ul>
+<li><em>„Žádná další data níže“</em></li>
+<li><em>„Žádná další data výše“</em></li>
+<li><em>„Žádná další data vpravo“</em></li>
+<li><em>„Žádná další data vlevo“</em></li>
+</ul>
+<p><strong>Možnosti konfigurace:</strong>
+Tuto funkci můžete nakonfigurovat v nabídce <code>NVDA Možnosti -&gt; Nastavení -&gt; BOA Office Enhancements</code>. Protože tabulky mohou obsahovat skryté složitosti (například neviditelné vzorce nebo sbalené řádky), nabízí radar tři provozní režimy:</p>
+<ol>
+<li><strong>Vypnuto</strong>: Zcela vypne radar.</li>
+<li><strong>Přísná kontrola paměti (CountA) [Výchozí]</strong>: Nejbezpečnější a nejrychlejší přístup. Kontroluje nezpracovanou paměť tabulky. Pokud pod vámi detekuje <em>cokoli</em> (včetně skrytých řádků, textu, čísel nebo neviditelných vzorců), zůstane zcela zticha, aby se předešlo falešným poplachům. „Žádná další data“ oznámí pouze tehdy, když je zbytek listu ze 100 % matematicky prázdný.</li>
+<li><strong>Pouze viditelná data (matematický engine)</strong>: Vysoce pokročilý engine navržený pro složité listy. Inteligentně filtruje skryté řádky a neviditelné vzorce (např. <code>=""</code>). Zůstane zticha pouze tehdy, pokud vám v cestě zůstávají skutečná, viditelná čísla nebo text.</li>
+</ol>
+<h3>Verze 1.4 - 2026-06-12</h3>
 <h4>Nové funkce</h4>
 <ul>
-<li><strong>Sledování buněk (Cell Monitor):</strong> Použijte příkazové cesty k přiřazení konkrétních buněk do paměťových slotů. Můžete se k nim kdykoli vrátit a přečíst je pomocí přiřazeného číselného slotu.</li>
-<li><strong>Nepřetržité sledování:</strong> Buňky ve slotech jsou automaticky sledovány na pozadí. Pokud Excel spustí přepočet nebo úpravu buňky, BOA okamžitě oznámí novou hodnotu. Sledování můžete přepnout ručně nebo vymazat vše pomocí příkazových slotů.</li>
+<li><strong>Sledování buněk:</strong> Pomocí příkazových cest přiřaďte konkrétní buňky do paměťových slotů. Kdykoli se k nim můžete vrátit a přečíst je pomocí přiřazeného číselného slotu.</li>
+<li><strong>Nepřetržité sledování:</strong> Buňky ve slotech jsou automaticky sledovány na pozadí. Pokud Excel spustí přepočet nebo úpravu buňky, BOA okamžitě oznámí novou hodnotu. Přepínejte ručně nebo vymažte vše pomocí příkazových slotů.</li>
 </ul>
 <h4>Opravy chyb</h4>
 <h3>Verze 1.3.0 — 2026-06-05</h3>
-<p><em>Finální verze.</em></p>
+<p><em>Finální vydání.</em></p>
 <h4>Nové funkce</h4>
 <ul>
-<li><strong>Analyzátor rozložení listu:</strong> Byla přidána výkonná infrastruktura pro skenování rozložení. Okamžitě detekuje zámek listu, aktivní filtry sloupců, skryté záložky listů a skrytá absolutní ohraničení při ukládání nalezených datových bloků do mezipaměti.</li>
-<li><strong>Řízená navigace po datových blocích:</strong> Navigace po provedení analýzy umožňuje okamžité přesuny kurzoru mezi hlavními shluky dat, čímž hladce přeskakuje prázdné buňky.</li>
-<li><strong>Oznamování podmíněného formátování:</strong> Automaticky detekuje a čte dynamickou barvu, styl písma a stín pozadí buněk změněných pravidly podmíněného formátování aplikace Excel.</li>
-<li><strong>Explicitní klávesové zkratky v nastavení:</strong> Kompletně přepracováno grafické uživatelské rozhraní nastavení BOA, aby striktně splňovalo architekturu NVDA. Každé zaškrtávací políčko funkce nyní disponuje globálně unikátní zkratkou <code>Alt+Písmeno</code>, což zabraňuje cyklení klávesnice a odstraňuje selhání navigace podle prvního písmene.</li>
+<li><strong>Analyzátor rozvržení listu:</strong> Přidána výkonná infrastruktura pro skenování rozvržení. Okamžitě detekuje uzamčení listu, aktivní filtry sloupců, skryté karty listů a skryté absolutní okraje při současném ukládání nalezených datových bloků do mezipaměti.</li>
+<li><strong>Řízená navigace po datových blocích:</strong> Navigace po analýze umožňuje okamžité skoky kurzoru mezi hlavními shluky dat a plynule přeskakuje prázdné buňky.</li>
+<li><strong>Oznamovač podmíněného formátování:</strong> Automaticky detekuje a čte dynamickou barvu, styl písma a stínování pozadí buněk změněných pravidly podmíněného formátování v Excelu.</li>
+<li><strong>Explicitní přístupové klávesy nastavení:</strong> Kompletně přepracované grafické rozhraní nastavení BOA tak, aby přísně odpovídalo architektuře NVDA. Každé zaškrtávací políčko funkce má nyní globálně jedinečnou klávesovou zkratku <code>Alt+Písmeno</code>, což zabraňuje cyklování klávesnice a odstraňuje selhání navigace podle prvního písmene.</li>
 </ul>
 <h4>Opravy chyb</h4>
 <ul>
-<li><strong>Detekce absolutních okrajů hranic:</strong> Nahrazeny nativní kontroly okrajů COM <code>UsedRange</code> za absolutní jednorozměrné matematické kontroly hranic (<code>Řádek 1048576</code> a <code>Sloupec 16384</code>), aby byla zaručena detekce skrytých řádků/sloupců, i když leží daleko mimo aktivní datový blok.</li>
-<li><strong>Bezpečné opuštění líných COM vlastností:</strong> Zodolněny smyčky vlastností COM, aby se zabránilo zamrznutí vlákna NVDA při vyhodnocování milionů souvislých skrytých struktur.</li>
+<li><strong>Detekce absolutních okrajových hranic:</strong> Nativní kontroly okrajů COM <code>UsedRange</code> byly nahrazeny absolutními 1D matematickými kontrolami hranic (<code>Řádek 1048576</code> a <code>Sloupec 16384</code>), aby byla zaručena detekce skrytých řádků/sloupců, i když leží daleko mimo aktivní datový blok.</li>
+<li><strong>Bezpečné ukončení líných vlastností COM:</strong> Zpevněny smyčky vlastností COM, aby se zabránilo zamrznutí vlákna NVDA při vyhodnocování milionů souvislých skrytých struktur.</li>
 </ul>
 <h3>Verze 1.2.0 — 2026-06-03</h3>
-<p><em>Finální verze.</em></p>
+<p><em>Finální vydání.</em></p>
 <h4>Nové funkce</h4>
 <ul>
-<li><strong>Mezipaměť při spuštění aplikace:</strong> Velká architektonická úprava. Jádrové moduly se nyní načítají líně (lazy-load) přesně ve chvíli, kdy se zaměříte na aplikace Office, což eliminuje zpoždění při spouštění, zcela řeší chybu zaměření na „neznámý“ objekt v dialozích přejmenování a zachovává strukturu codebase s více soubory.</li>
-<li><strong>Vylepšené sledování buněk (1D COM Math):</strong> Přepsána logika detekce mezer skrytých buněk, aby vyhodnocovala pouze jednorozměrné průřezy (<code>current_col</code> nebo <code>current_row</code>). To snižuje zátěž výpočtů COM o více než 16 milionů buněk, čímž se okamžitě eliminuje zamrzání navigace při přeskakování skrytých rozsahů.</li>
-<li><strong>Mazání paměti procesu:</strong> Implementováno sledování popisovače okna Excelu (<code>Hwnd</code>), které detekuje, kdy uživatel zavře a znovu otevře Excel. Tím se aktivně vymaže zastaralá globální paměť stavu a zcela se vyřeší falešné oznámení „List je skrytý“ při otevření nového sešitu „Sešit1“.</li>
+<li><strong>Ukládání do mezipaměti při spuštění aplikace:</strong> Zásadní přepracování architektury. Základní moduly se nyní načítají opožděně přesně v okamžiku, kdy zaměříte aplikace Office, což odstraňuje zpoždění při spouštění, zcela řeší chybu zaměření objektu „neznámý“ u dialogů přejmenování a zachovává vícesouborovou strukturu kódové základny.</li>
+<li><strong>Vylepšený sledovač buněk (1D matematika COM):</strong> Přepsána logika detekce mezer skrytých buněk tak, aby vyhodnocovala pouze jednorozměrné průřezy (<code>current_col</code> nebo <code>current_row</code>). Tím se snižuje výpočetní zátěž COM o více než 16 milionů buněk a okamžitě se odstraňuje zamrzání navigace při přeskakování skrytých oblastí.</li>
+<li><strong>Vymazání paměti procesu:</strong> Implementováno sledování popisovače okna Excelu (<code>Hwnd</code>) pro detekci okamžiku, kdy uživatel zavře a znovu otevře Excel. Tím se aktivně vymaže zastaralá globální stavová paměť a zcela se vyřeší falešné oznámení „List skrytý“ při otevírání nového souboru „Sešit1“.</li>
 </ul>
 <h4>Opravy chyb</h4>
 <ul>
-<li><strong>Dvojité oznamování výběru:</strong> Převedeno z nespolehlivého asynchronního <code>winUser.getKeyState</code> na implementaci <code>api.getLastInputGesture()</code>, aby se dokonale potlačilo dvojité oznamování při použití šipek se Shiftem.</li>
-<li><strong>Deaktivace proaktivního detektoru hranic:</strong> Proaktivní detektor hranic byl deaktivován z důvodu ochrany stability nativní navigace NVDA a plně se spoléhá na sledování s přeskakováním mezer.</li>
+<li><strong>Dvojité oznámení výběru:</strong> Opuštěna nespolehlivá asynchronní funkce <code>winUser.getKeyState</code> a implementována funkce <code>api.getLastInputGesture()</code> pro dokonalé potlačení dvojitého oznamování při použití kláves Shift+šipky.</li>
+<li><strong>Deaktivace detektoru hranic:</strong> Proaktivní detektor hranic byl deaktivován z důvodu ochrany stability nativní navigace NVDA a zcela se přešlo na sledovač přeskakující mezery.</li>
 </ul>
 <h3>Verze 1.1.0 — 2026-05-30</h3>
-<p><em>Finální verze.</em></p>
+<p><em>Finální vydání.</em></p>
 <h4>Nové funkce</h4>
 <ul>
-<li><strong>Uživatelské rozhraní nastavení:</strong> Přidán nativní panel BOA Office Enhancements uvnitř <code>Nabídka NVDA -&gt; Možnosti -&gt; Nastavení</code> pro snadné zapnutí nebo vypnutí funkcí.</li>
-<li><strong>SafeRichEdit Hook:</strong> Zabraňuje tichým pádům NVDA při interakci s ovládacími prvky RichEdit v Office 2024.</li>
-<li><strong>Přizpůsobitelné klávesové zkratky:</strong> Všechny klávesové zkratky BOA jsou nyní plně vystaveny v dialogu Vstupní gesta NVDA pod kategorií „Better Office Accessibility“.</li>
+<li><strong>Grafické rozhraní nastavení:</strong> Přidán nativní panel BOA Office Enhancements do nabídky <code>NVDA -&gt; Možnosti -&gt; Nastavení</code> pro snadné zapínání a vypínání funkcí.</li>
+<li><strong>Zavěšení SafeRichEdit:</strong> Zabraňuje tichým pádům NVDA při interakci s ovládacími prvky RichEdit v sadě Office 2024.</li>
+<li><strong>Přizpůsobitelné klávesové zkratky:</strong> Všechny klávesové zkratky BOA jsou nyní plně zpřístupněny v dialogu Klávesové zkratky NVDA v kategorii „Better Office Accessibility“.</li>
 <li><strong>Excel: Detekce přeskočení skrytých řádků/sloupců:</strong> Proaktivně oznamuje, když přejdete přes skryté řádky nebo sloupce, čímž zajišťuje, že nikdy nepřehlédnete filtrovaná data. Lze přepnout v nastavení.</li>
 </ul>
 <h4>Opravy chyb</h4>
 <ul>
-<li><strong>Bezpečnost vláken:</strong> Odstraněna všechna blokující zpoždění (<code>time.sleep</code>) a nahrazena neblokujícími asynchronními zpětnými voláními (callbacks) NVDA, aby se zajistilo, že se odečítač obrazovky nikdy nezadrhne při operacích na pozadí.</li>
+<li><strong>Bezpečnost vláken:</strong> Odstraněny všechny blokující prodlevy (<code>time.sleep</code>) a nahrazeny neblokujícími asynchronními zpětnými voláními NVDA, aby se zajistilo, že se odečítač obrazovky během operací na pozadí nikdy nezadrhává.</li>
 </ul>
 <h3>Verze 1.0.0 — 2026-05-24</h3>
-<p><em>První veřejná verze.</em></p>
+<p><em>První veřejné vydání.</em></p>
 <h4>Nové funkce</h4>
 <ul>
-<li><strong>Excel: Hromadný organizér listů:</strong> Okamžitě změní pořadí více listů najednou pomocí plně přístupného dialogu.</li>
-<li><strong>Excel: Rychlé přesunutí listu:</strong> Přesuňte aktivní list vlevo, vpravo, na začátek nebo na konec pomocí klávesových příkazů.</li>
+<li><strong>Excel: Hromadný organizátor listů:</strong> Okamžitě změňte pořadí více listů najednou pomocí plně přístupného dialogu.</li>
+<li><strong>Excel: Rychlý přesun listů:</strong> Přesuňte aktivní list doleva, doprava, na začátek nebo na konec pomocí klávesových příkazů.</li>
 <li><strong>Excel: Přístupné přejmenování listu:</strong> Zachytí nepřístupné nativní pole pro přejmenování a nahradí jej spolehlivým přístupným dialogem.</li>
-<li><strong>Excel: Chytré sledování výběru:</strong> Přesně oznamuje výběr a zrušení výběru vícebuněčného rozsahu.</li>
-<li><strong>PowerPoint: Přístupné výběry barev:</strong> Umožňuje NVDA přesně číst hodnoty RGB a Hex uvnitř dialogu Vlastní barva.</li>
-<li><strong>PowerPoint: Podpora standardní mřížky barev:</strong> Zachytává navigaci směrovými šipkami za účelem čtení skrytých Hex kódů z nepřístupné šestiúhelníkové mřížky barev.</li>
+<li><strong>Excel: Chytré sledování výběru:</strong> Přesně oznamuje výběr a zrušení výběru oblastí více buněk.</li>
+<li><strong>PowerPoint: Přístupný výběr barev:</strong> Umožňuje NVDA přesně číst hodnoty RGB a Hex uvnitř dialogu Vlastní barvy.</li>
+<li><strong>PowerPoint: Podpora standardní mřížky barev:</strong> Zachytí navigaci klávesovými šipkami a čte skryté kódy Hex z nepřístupné šestiúhelníkové mřížky barev.</li>
+</ul>
+<hr />
+<h2>🙏 Poděkování a uznání</h2>
+<ul>
+<li><strong>Paul (<code>paulber19</code>) — <em>Word Access</em> (<code>wordAccessEnhancement</code>, GPL-2.0):</strong> Zvláštní poděkování za základní koncepty vlastností a výčtů objektů Wordu, které inspirovaly <strong>Analyzátor dokumentu Word</strong> a <strong>Analyzátor prvků dokumentu Word</strong> v doplňku BOA.</li>
+<li><strong>Vision Assistant Pro:</strong> Uznání za inspiraci přístupným rozvržením karet Notebook v panelu nastavení BOA (<code>&amp;Excel</code>, <code>&amp;Word</code>, <code>&amp;PowerPoint</code>).</li>
+<li><strong>Testeři a přispěvatelé zpětné vazby:</strong> Upřímné poděkování uživatelům NVDA a komunitním testerům, jejichž zpětná vazba z reálného provozu, hlášení chyb a návrhy pomáhají formovat a zdokonalovat BOA.</li>
 </ul>
 </body>
 </html>
