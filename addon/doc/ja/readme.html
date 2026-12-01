@@ -4,13 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="../style.css" media="screen">
-<title>BOA: Better Office Accessibility 2.0.1</title>
+<title>BOA: Better Office Accessibility 3.0.0</title>
 </head>
 <body>
 <h1>BOA: Better Office Accessibility</h1>
-<p>BOAは、Microsoft Office用の強力なアクセシビリティ向上ツールスイートであり、NVDAユーザーのスクリーンリーダー体験を大幅に改善するように設計されています。アクセスできないUIコンポーネントを直接修正し、ExcelおよびPowerPoint用の高速ナビゲーションツールを導入します。</p>
+<p>BOA は、AI支援開発によって生まれた Microsoft Office 向けの強力なアクセシビリティ拡張機能スイートであり、NVDA ユーザーのスクリーンリーダー体験を大幅に向上させるよう設計されています。コードベース全体が Anti Gravity 2.0 を使用して生成されています。アクセシブルでない UI コンポーネントに直接パッチを適用し、Excel、Word、PowerPoint 向けの高速ナビゲーションツールを導入します。</p>
 <hr />
-<h2>⌨️ ホットキー参照</h2>
+<h2>⌨️ ホットキーリファレンス</h2>
+<ul>
+<li>プレフィックスはデフォルトで NVDA プラス E を指し、入力ジェスチャーで変更できます。</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -22,8 +25,8 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>コマンドモードに入る</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code> (デフォルト: <code>NVDA+E</code>)</td>
-<td style="text-align: left;">コマンドプレフィックスモードを有効にします（高音のビープ音が鳴ります）</td>
+<td style="text-align: left;"><code>[Prefix]</code>（デフォルト: <code>NVDA+E</code>）</td>
+<td style="text-align: left;">コマンドプレフィックスモードを有効にします（高いビープ音が鳴ります）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>コマンドモードをキャンセル</strong></td>
@@ -31,397 +34,511 @@
 <td style="text-align: left;">コマンドプレフィックスモードを終了します</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>EXCELの機能向上</strong></td>
+<td style="text-align: left;"><strong>EXCEL 拡張機能</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>シートレイアウトの分析</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>L</code></td>
-<td style="text-align: left;">データブロックを移動する前にExcel内で実行します</td>
+<td style="text-align: left;"><strong>シートレイアウトを分析</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>L</code></td>
+<td style="text-align: left;">データブロックを移動する前に Excel 内で実行します</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>最も近いデータブロックにジャンプ</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>J</code></td>
+<td style="text-align: left;"><strong>最も近いデータブロックへジャンプ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>J</code></td>
 <td style="text-align: left;">事前にレイアウト分析が必要です</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>一括シートオーガナイザーを開く</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>X</code></td>
-<td style="text-align: left;">アクセシブルなシート並び替えダイアログを開きます</td>
+<td style="text-align: left;"><strong>一括シート整理を開く</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>X</code></td>
+<td style="text-align: left;">シートの並べ替えを行うアクセシブルなダイアログを開きます</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>未加工数式のアナウンサー</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>F2</code></td>
-<td style="text-align: left;">1回押すと、未加工の数式文字列を読み上げます</td>
+<td style="text-align: left;"><strong>生の数式読み上げ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>F2</code></td>
+<td style="text-align: left;">1回押しで生の数式文字列を読み上げます</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>パワー数式エディター</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>F2</code> twice</td>
-<td style="text-align: left;">2回連続で押すと、アクセシブルな複数行数式エディターを開きます</td>
+<td style="text-align: left;"><strong>パワー数式エディタ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>F2</code> を2回</td>
+<td style="text-align: left;">2回押しでアクセシブルな複数行数式エディタを開きます</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>参照元のトレース</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>Shift+P</code></td>
-<td style="text-align: left;">アクセシブルな方法で参照元のトレースを実行します。</td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>Shift+P</code></td>
+<td style="text-align: left;">参照元のトレース機能をアクセシブルな方法で実行します。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>参照先のトレース</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>Shift+D</code></td>
-<td style="text-align: left;">アクセシブルな方法で参照先のトレースを実行します。セル上でEnterキーを押すと、そのセルに移動します。</td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>Shift+D</code></td>
+<td style="text-align: left;">参照先のトレース機能をアクセシブルな方法で実行します。セル上で Enter を押すとその場所へ移動します。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>詳細な条件付き書式</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>F</code></td>
-<td style="text-align: left;">フォーカスされているセルの完全な書式の詳細を読み上げます</td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>F</code></td>
+<td style="text-align: left;">フォーカスされているセルの完全な書式詳細を読み上げます</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>アクティブシートを左に移動</strong></td>
+<td style="text-align: left;"><strong>アクティブシートを左へ移動</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+LeftArrow</code></td>
-<td style="text-align: left;">アクティブシートを1つ上に移動します</td>
+<td style="text-align: left;">アクティブなシートを1つ上の位置へ移動します</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>アクティブシートを右に移動</strong></td>
+<td style="text-align: left;"><strong>アクティブシートを右へ移動</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+RightArrow</code></td>
-<td style="text-align: left;">アクティブなワークシートを1つ下に移動します</td>
+<td style="text-align: left;">アクティブなワークシートを1つ下の位置へ移動します</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>シートを最初/最後に移動</strong></td>
+<td style="text-align: left;"><strong>シートを先頭/末尾へ移動</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+Home</code> / <code>End</code></td>
-<td style="text-align: left;">ワークシートを絶対的な境界に送ります</td>
+<td style="text-align: left;">ワークシートを両端へ移動します</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>行の非表示 / 再表示</strong></td>
 <td style="text-align: left;"><code>Ctrl+9</code> / <code>Ctrl+Shift+9</code></td>
-<td style="text-align: left;">ネイティブのショートカットです。BOAは明示的に表示状態の変更を読み上げます</td>
+<td style="text-align: left;">標準のショートカットですが、BOA が表示状態の変更を明示的に読み上げます</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>列の非表示 / 再表示</strong></td>
 <td style="text-align: left;"><code>Ctrl+0</code> / <code>Ctrl+Shift+0</code></td>
-<td style="text-align: left;">ネイティブのショートカットです。BOAは明示的に表示状態の変更を読み上げます</td>
+<td style="text-align: left;">標準のショートカットですが、BOA が表示状態の変更を明示的に読み上げます</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>列の再表示 (代替キー)</strong></td>
+<td style="text-align: left;"><strong>列の再表示（代替）</strong></td>
 <td style="text-align: left;"><code>NVDA+Ctrl+Shift+0</code></td>
-<td style="text-align: left;">Windowsの入力言語のホットキー衝突を回避します</td>
+<td style="text-align: left;">Windows の入力言語ホットキーの競合を回避します</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>セルをメモリスロットに割り当て</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>Shift+1</code> から <code>Shift+9</code></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>Shift+1</code> ～ <code>Shift+9</code></td>
 <td style="text-align: left;">現在のセルをバックグラウンド監視スロットに割り当てます</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>監視中のセルスロットの読み上げ</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>1</code> から <code>9</code></td>
+<td style="text-align: left;"><strong>監視中のセルスロットを読み上げ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>1</code> ～ <code>9</code></td>
 <td style="text-align: left;">割り当てられたスロットの値を呼び出して読み上げます</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>スロットへの直接ジャンプ</strong></td>
-<td style="text-align: left;"><code>Alt</code> + <code>1</code> から <code>9</code></td>
-<td style="text-align: left;">監視スロットへカーソルを瞬時に移動します</td>
+<td style="text-align: left;"><strong>スロットへ直接ジャンプ</strong></td>
+<td style="text-align: left;"><code>Alt</code> + <code>1</code> ～ <code>9</code></td>
+<td style="text-align: left;">監視中のスロットへカーソルを即座に移動します</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>元のセルにワープバック</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>\</code></td>
-<td style="text-align: left;">スロットを確認した後、直前に作業していたセルに瞬時に戻ります</td>
+<td style="text-align: left;"><strong>前のセルへ戻る</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>\</code></td>
+<td style="text-align: left;">スロットを確認した後、即座に元の位置へ戻ります</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>スロットマネージャーダイアログ</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>Alt+M</code></td>
-<td style="text-align: left;">すべてのアクティブな監視セルを表示・管理するダイアログを開きます</td>
+<td style="text-align: left;"><strong>スロットマネージャダイアログ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>Alt+M</code></td>
+<td style="text-align: left;">アクティブなすべての監視を表示・管理するダイアログを開きます</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>バックグラウンド監視の切り替え</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>M</code></td>
-<td style="text-align: left;">バックグラウンドの再計算の追跡を手動で切り替えます</td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>M</code></td>
+<td style="text-align: left;">バックグラウンド計算の追跡を手動で切り替えます</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>すべてのメモリスロットをクリア</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>Backspace</code></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>Backspace</code></td>
 <td style="text-align: left;">保存されているすべてのバックグラウンドセル監視を消去します</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>POWERPOINTの機能向上</strong></td>
+<td style="text-align: left;"><strong>POWERPOINT 拡張機能</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>スライドレイアウトの分析</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>L</code></td>
-<td style="text-align: left;">現在のスライドの空間的レイアウトを分析して読み上げます</td>
+<td style="text-align: left;"><strong>スライドレイアウトアナライザ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>L</code></td>
+<td style="text-align: left;">現在のスライドの空間レイアウトを分析して読み上げます</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>ドキュメント分析</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>D</code></td>
+<td style="text-align: left;"><strong>ドキュメントアナライザ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>D</code></td>
 <td style="text-align: left;">包括的な目次とヘルスレポートを生成します</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>一括スライドオーガナイザー</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>X</code></td>
-<td style="text-align: left;">複数のスライドを一括で並び替えるアクセシブルなダイアログを開きます</td>
+<td style="text-align: left;"><strong>一括スライド整理</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>X</code></td>
+<td style="text-align: left;">複数のスライドを並べ替えるアクセシブルなダイアログを開きます</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>WORDの機能向上</strong></td>
+<td style="text-align: left;"><strong>WORD 拡張機能</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>書式監査</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>F</code></td>
-<td style="text-align: left;">現在のドキュメントの書式の不整合を監査します</td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>F</code></td>
+<td style="text-align: left;">現在の文書に書式の不整合がないか監査します</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>ドキュメント分析</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, then <code>D</code></td>
-<td style="text-align: left;">現在のWordドキュメントのレイアウトと構造を分析します</td>
+<td style="text-align: left;"><strong>ドキュメントアナライザ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>D</code></td>
+<td style="text-align: left;">現在の Word 文書のレイアウトと構造を分析します</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>文書要素アナライザ（Dissector）</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>E</code></td>
+<td style="text-align: left;">20種類の Word 文書要素を検査、移動、編集するための要素アナライザダイアログを開きます</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>カーソル位置の脚注を読み上げ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>N</code></td>
+<td style="text-align: left;">1回押しでカーソル位置の脚注を書式および埋め込みオブジェクトとともに読み上げます</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>脚注ビューア / エディタ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>N</code> を2回</td>
+<td style="text-align: left;">素早く2回押すと、書式付きリッチノートブラウザ（複雑な注釈用）またはノートエディタを開きます</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>カーソル位置の文末脚注を読み上げ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>Shift+N</code></td>
+<td style="text-align: left;">1回押しでカーソル位置の文末脚注を書式および埋め込みオブジェクトとともに読み上げます</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>文末脚注ビューア / エディタ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>Shift+N</code> を2回</td>
+<td style="text-align: left;">素早く2回押すと、書式付きリッチノートブラウザ（複雑な注釈用）またはノートエディタを開きます</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>コメントと返信を読み上げ</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>C</code></td>
+<td style="text-align: left;">1回押しでカーソル位置のコメント、作成者、解決状態、返信数、最新の返信を読み上げます</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>コメントエディタと返信</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>C</code> を2回</td>
+<td style="text-align: left;">素早く2回押すと、コメントエディタとスレッド返信ビューアを開きます</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>注釈ペインから戻る</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code> の後に <code>\</code></td>
+<td style="text-align: left;">Word の脚注または文末脚注ペインでの編集後、保存された本文の位置にカーソルを戻します</td>
 </tr>
 </tbody>
 </table>
+<p><em>(これらのコマンドはすべて、NVDA の「入力ジェスチャー」ダイアログ内の <code>BOA (Better Office Accessibility)</code> で直接単独のショートカットを割り当てることもできます。)</em></p>
 <hr />
 <h2>🚀 機能</h2>
-<h3>Excelの機能向上</h3>
-<h4>1. シートレイアウト分析とキャッシュ</h4>
-<p>Excelワークシートを即座にスキャンして、その構造、非表示の要素、およびデータブロックを把握します。
-* <strong>仕組み:</strong> BOAはシートを迅速にスキャンし、アクティブなデータブロックを読み上げます。また、<strong>非表示のワークシートタブ</strong>、アクティブな<strong>フィルター</strong>、<strong>保護ビュー</strong>、および<strong>非表示の外側の境界</strong>（例：シートの右端付近の列が非表示になっている場合など。これにより、画面外のデータを見落とすことを防ぎます）についても警告します。
-* <strong>データナビゲーション:</strong> スキャン後、データブロックジャンプのホットキーを使用して、検出されたデータブロック間でカーソルを即座に移動させることができ、数千もの空のセルを簡単にバイパスできます。</p>
-<h4>2. 一括シートオーガナイザー</h4>
-<p>完全にアクセシブルなダイアログを使用して、複数のシートを一度に並べ替えおよび整理します。
-* <strong>仕組み:</strong> シートを選択し、新しい位置に割り当てることができるダイアログを開きます。移動が予定されているシートはデータテーブルに一覧表示されます（誤って追加した場合は <code>Del</code> キーで削除可能）。<code>OK</code> をクリックすると、ワークブックが即座に再配置されます。</p>
-<h4>3. クイックシートムーバー</h4>
-<p>キーボードショートカットを使用して、アクティブなシートを左、右、最初、または最後に即座に移動します。</p>
+<h3>Excel 拡張機能</h3>
+<h4>1. シートレイアウトアナライザとキャッシュ</h4>
+<p>任意の Excel ワークシートを即座にスキャンし、構造、非表示要素、データブロックを把握します。</p>
+<ul>
+<li><strong>仕組み:</strong> BOA がシートを素早くスキャンし、アクティブなデータブロックを読み上げます。また、<strong>非表示のワークシートタブ</strong>、有効な<strong>フィルター</strong>、<strong>保護モード</strong>、<strong>非表示の外周境界</strong>（シートの右端付近の列が非表示になっている場合など、画面外のデータの見落としを防止）についても警告します。</li>
+<li><strong>データナビゲーション:</strong> スキャン後、データブロックジャンプのホットキーを使用して、検出されたデータブロック間でカーソルを即座に移動でき、何千もの空白セルを簡単にスキップできます。</li>
+</ul>
+<h4>2. 一括シート整理</h4>
+<p>完全にアクセシブルなダイアログを使用して、複数のシートの順序を一度に即座に並べ替えて整理します。</p>
+<ul>
+<li><strong>仕組み:</strong> シートを選択して新しい位置に割り当てることができるダイアログが開きます。予定された移動はデータテーブルに一覧表示されます（誤りを削除するには <code>Del</code> を押します）。<code>OK</code> をクリックすると、ブックが即座に並べ替えられます。</li>
+</ul>
+<h4>3. クイックシート移動</h4>
+<p>キーボードショートカットを使用して、アクティブなシートを左、右、先頭、または末尾に即座に移動します。</p>
 <h4>4. アクセシブルなシート名の変更</h4>
 <ul>
-<li>シート名を変更する際、NVDAの標準の機能では入力している文字の読み上げが困難な場合があります。</li>
-<li>BOAは <code>SafeRichEdit</code> エンジンを使用するカスタムの <code>ExcelSheetRenameEdit</code> クラスを挿入します。これにより、名前の変更中に文字、単語、または行単位で正確に読み上げることができます。これは、既存のデフォルトのシート名変更動作に対する機能強化として機能します。</li>
+<li>シート名を変更する際、NVDA は標準では入力中の文字を正しく読み上げることが困難です。</li>
+<li>BOA は <code>SafeRichEdit</code> エンジンを使用するカスタムの <code>ExcelSheetRenameEdit</code> クラスを挿入するため、名前の変更中に文字、単語、または行単位で正確に読み上げることができます。これは既存のデフォルトの名前変更動作を強化するものです。</li>
 </ul>
 <h4>5. 非表示の行/列トラッカー</h4>
 <ul>
-<li>グリッド上の移動を事前に追跡し、非表示またはフィルター処理されたデータを見落とすことを防ぎます。</li>
-<li><strong>分断されたセルの通過:</strong> グリッドの高度に分断された、または非表示のセクションを飛び越えた場合（例えば、行4〜9が非表示になっているため行3から行10に移動した場合）、BOAは「行4から9が非表示」と明示的にアナウンスします。これにより、構造内でデータがスキップされたことを常に把握できます。</li>
+<li>グリッド内の移動を積極的に追跡し、非表示またはフィルターされたデータの見落としを防ぎます。</li>
+<li><strong>断片化されたセルの通過:</strong> グリッドの大きく断片化されたセクションや非表示のセクションを飛び越えた場合（例：4行目から9行目が非表示のため3行目から10行目へ移動した場合）、BOA は「4行目から9行目が非表示」と明示的に読み上げます。これにより、構造内でデータがスキップされたことを常に把握できます。</li>
 </ul>
 <h4>6. 条件付き書式アナウンサー</h4>
 <ul>
-<li>Excelの条件付き書式ルールによって動的に変更されたセルの色、フォントスタイル、および背景の陰影を自動的に読み上げます。</li>
-<li>セルの生の基礎値だけでなく、実際の視覚的状態を提供します。最初は、セルにフォーカスしたときに「条件付き書式あり、およびその他の軽微な詳細」と読み上げられます。包括的な情報が必要な場合は、詳細ホットキー構成である <code>NVDA+E</code> に続いて <code>F</code> を使用します。</li>
+<li>Excel の条件付き書式ルールによって動的に変更されたセルの色、フォントスタイル、背景の網掛けを自動的に読み上げます。</li>
+<li>元の基礎値だけでなく、セルの実際の視覚的な状態を伝えます。最初にセルにフォーカスした際には、「条件付き書式あり、およびその他の詳細」と読み上げます。包括的な情報を得るには、詳細なホットキー設定である NVDA E の後に F を使用してください。</li>
 </ul>
-<h4>7. 選択範囲の読み上げの改善</h4>
-<p>セルまたは範囲が選択されたか、または選択解除されたかを読み上げます。</p>
-<h4>8. セルモニター:</h4>
+<h4>7. 改善された選択範囲の読み上げ</h4>
+<p>セルまたは範囲が選択されたか、選択解除されたかを読み上げます。</p>
+<h4>8 セルモニター:</h4>
 <ul>
-<li><strong>セルモニター:</strong> コマンドパスを使用して、特定のセルをメモリスロットに割り当てます。割り当てられた数字のスロットを使用して、いつでも戻って値を読み上げることができます。</li>
-<li><strong>継続的な監視:</strong> スロットに登録されたセルはバックグラウンドで自動的に監視されます。Excelが再計算またはセルの編集を実行すると、BOAは即座に新しい値を読み上げます。手動で切り替えるか、コマンドスロットを介してすべてクリアできます。</li>
-<li><strong>Excel: セルモニターProアップグレード:</strong></li>
-<li><strong>スロットマネージャーダイアログ (<code>NVDA+E</code>, then <code>Alt+M</code>):</strong> アクティブに監視しているすべてのセルを一覧表示するダイアログを開きます。<code>Enter</code> を押すと即座にそのセルにジャンプします。</li>
-<li><strong>ワープバック (<code>NVDA+E</code>, then <code>\</code>):</strong> スロットを確認した後、直前に作業していたセルに瞬時にテレポートして戻ります。</li>
-<li><strong>直接スロットジャンプ (<code>Prefix + Alt</code> + <code>Slot Number</code>):</strong> プレフィックスを完全にバイパスして、割り当てられたセルスロットに即座にジャンプします。</li>
+<li><strong>セルモニター:</strong> コマンドパスを使用して特定のセルをメモリスロットに割り当てます。割り当てられた番号のスロットを使用して、いつでも戻って読み上げることができます。</li>
+<li><strong>継続的監視:</strong> スロットに割り当てられたセルはバックグラウンドで自動的に監視されます。Excel で再計算やセルの編集が行われると、BOA が新しい値を即座に読み上げます。コマンドスロットから手動で切り替えたり、すべてクリアしたりできます。</li>
+<li><strong>Excel: セルモニター Pro のアップグレード:</strong> <ul>
+<li><strong>スロットマネージャダイアログ（<code>NVDA+E</code> の後に <code>Alt+M</code>）:</strong> アクティブに監視されているすべてのセルを一覧表示するダイアログを開きます。<code>Enter</code> を押すとそのセルへ即座にジャンプします。</li>
+<li><strong>元の位置へ戻る（<code>NVDA+E</code> の後に <code>\</code>）:</strong> スロットを確認した後、前の作業セルへ即座に戻ります。</li>
+<li><strong>スロットへ直接ジャンプ（<code>Prefix + Alt</code> + <code>スロット番号</code>）:</strong> 手順を省略して、割り当てられたセルスロットへ即座にジャンプします。</li>
 </ul>
-<h4>9. パワーエディター</h4>
+</li>
+</ul>
+<h4>9 パワーエディタ</h4>
 <ul>
-<li><strong>Excel: パワーエディター（アクセシブルな数式エディター）:</strong> 巨大な数式を変更するための革新的な機能です。</li>
-<li><strong><code>NVDA+E</code> の後に <code>F2</code> を1回押す:</strong> アクティブなセルの未加工の数式文字列を即座に読み上げます（数式がない場合は「数式なし」と読み上げます）。</li>
-<li><strong><code>NVDA+E</code> の後に <code>F2</code> を2回連続で押す:</strong> 巨大な入れ子（ネスト）構造の数式を安全に変更できる、完全にアクセシブルな複数行エディターを開きます。通常の <code>Enter</code> キーで改行を挿入して読みやすくし、<code>Ctrl+Enter</code> でExcelに保存します。</li>
-<li><em>安全性のチェック:</em> 数式がシートを破損する前に構文エラーを安全に検出し、計算後のエラー（<code>#NAME?</code> や <code>#DIV/0!</code> など）を検出して、数式が破損している場合に即座に警告します。</li>
+<li><strong>Excel: パワーエディタ（アクセシブルな数式エディタ）:</strong> 巨大な数式を修正するための画期的な機能です。<ul>
+<li><strong><code>NVDA+E</code> の後に <code>F2</code> を1回押し:</strong> アクティブセルの生の数式文字列を即座に読み上げます（数式がない場合は「数式なし」と読み上げます）。</li>
+<li><strong><code>NVDA+E</code> の後に <code>F2</code> を2回押し:</strong> 巨大でネストされた数式を安全に修正するための、完全にアクセシブルな複数行エディタを開きます。標準の <code>Enter</code> で読みやすいように改行を追加し、<code>Ctrl+Enter</code> で Excel に保存して戻します。</li>
+<li><em>安全チェック:</em> シートが破損する前に構文エラーを安全に捕捉し、数式が壊れた場合に即座に警告できるよう計算後のエラー（<code>#NAME?</code> や <code>#DIV/0!</code> など）を検出します。</li>
 </ul>
-<h4>10. 数式監査および評価の強化</h4>
+</li>
+</ul>
+<h4>10 数式の監査と評価の拡張機能:</h4>
 <ul>
-<li><strong>Excel: 数式監査および評価:</strong> 参照元および参照先を確実に追跡するためのカスタムショートカット（<code>NVDA+E</code> の後に <code>Shift+P</code>、および <code>NVDA+E</code> の後に <code>Shift+D</code>）を追加しました。さらに、Excel標準の「数式の評価」ダイアログが完全にアクセシブルになりました。計算をステップ実行するたびに、NVDAが評価結果を自動的に読み上げます！</li>
+<li><strong>Excel: 数式の監査と評価:</strong> 参照元と参照先を確実にトレースするためのカスタムショートカット（<code>NVDA+E</code> の後に <code>Shift+P</code>、および <code>NVDA+E</code> の後に <code>Shift+D</code>）を追加しました。さらに、Excel 標準の「数式の検証」ダイアログが完全にアクセシブルになり、計算をステップ実行するたびに NVDA が評価結果を自動的に読み上げます！</li>
 </ul>
-<h3>PowerPointの機能向上</h3>
+<h3>PowerPoint 拡張機能</h3>
 <h4>1. アクセシブルなカラーピッカー</h4>
 <ul>
-<li>PowerPointの「色の設定」ダイアログをアンロックします。</li>
-<li>「赤」、「緑」、「青」の入力ボックスを正しく識別して明示的に読み上げます（<code>PowerPointRGBEdit</code> をオーバーライドすることによって実現）。</li>
-<li>これまで見えなかったHex（16進数）入力フィールドをマッピングし、NVDAが完全なHexカラー値をすっきりと読み上げられるようにします。</li>
+<li>PowerPoint の「色の設定」ダイアログのアクセシビリティを解放します。</li>
+<li>「赤」、「緑」、「青」のエディットボックスを正しく識別し、明示的に読み上げます（<code>PowerPointRGBEdit</code> をオーバーライド）。</li>
+<li>これまで見えなかった 16 進数（Hex）入力フィールドをマッピングし、NVDA が完全な 16 進数カラー値を明確に読み上げられるようにします。</li>
 </ul>
-<h4>2. 標準の色グリッドのサポート</h4>
+<h4>2. 標準カラーグリッドのサポート</h4>
 <ul>
-<li>PowerPointの「標準」の色の六角形グリッドを移動すると、通常は「グラフィック」と読み上げられるか、無音になります。</li>
-<li>BOAは六角形グリッド上の矢印キーによる移動を追跡し、非表示のカラー値をバックグラウンドで取得して、リアルタイムでアナウンスします（例：「カラー #FF0000」）。</li>
+<li>PowerPoint の「標準」の六角形カラーグリッドを移動する際、通常は「グラフィック」と読み上げられるか無音になります。</li>
+<li>BOA は六角形上の矢印キー操作を追跡し、隠された色の値をバックグラウンドで取得してリアルタイムに読み上げます（例：「色 #FF0000」）。</li>
 </ul>
-<h4>3. 一括スライドオーガナイザー:</h4>
+<h4>3 一括スライド整理:</h4>
 <ul>
-<li><strong>PowerPoint: 一括スライドオーガナイザー (実験的機能) (<code>NVDA+E</code>, then <code>X</code>):</strong> Excelの機能と同様に、完全にアクセシブルなダイアログを使用して、複数のPowerPointスライドを一度に再配置、移動、整理できるようになりました。</li>
+<li><strong>PowerPoint: 一括スライド整理（実験的）（<code>NVDA+E</code> の後に <code>X</code>）:</strong> Excel の機能と同様に、完全にアクセシブルなダイアログを使用して、複数の PowerPoint スライドの順序を一度に即座に並べ替え、移動、整理できます。</li>
 </ul>
-<h4>4. スライドレイアウトアナウンサー</h4>
+<h4>4 スライドレイアウトアナライザ</h4>
 <ul>
-<li><strong>PowerPoint: スライドレイアウトアナウンサー (実験的機能) (<code>NVDA+E</code>, then <code>L</code>):</strong> 現在アクティブなスライドを即座にスキャンして、その空間的レイアウトとアクセシビリティの制限を把握し、完全にスムーズで応答性の高いスクリーンリーダー体験を保証します。つまり、Excelのシートレイアウト分析と同様に、現在のスライドに関する詳細情報を取得できます。</li>
+<li><strong>PowerPoint: スライドレイアウトアナライザ（実験的）（<code>NVDA+E</code> の後に <code>L</code>）:</strong> 現在アクティブなスライドを即座にスキャンして空間レイアウトとアクセシビリティの制約を把握し、完全にスムーズで応答性の高いスクリーンリーダー体験を保証します。つまり、Excel のシートレイアウトアナライザと同様に、現在のスライドに関する詳細情報を取得できます。</li>
 </ul>
-<h4>5. 完全なドキュメント [PPT] 分析</h4>
+<h4>5 完全ドキュメント [PPT] アナライザ</h4>
 <ul>
-<li><strong>PowerPoint: 完全なドキュメント分析 (実験的機能) (<code>NVDA+E</code>, then <code>D</code>):</strong> NVDAの音声エンジンをフリーズさせることなく、プレゼンテーション全体をマッピングする、高度なバックグラウンド処理アクセシビリティツールです。詳細なナビゲーションが可能な「仮想目次」を提供し、閲覧順序の不整合（表示順序とZ順序の不一致）を検出し、「テキストの壁」スライドにフラグを立て、SmartArtやデータテーブルなどの複雑なオブジェクトをマッピングします。</li>
+<li><strong>PowerPoint: 完全ドキュメントアナライザ（実験的）（<code>NVDA+E</code> の後に <code>D</code>）:</strong> NVDA の音声エンジンをフリーズさせることなくプレゼンテーション全体をマッピングする、バックグラウンド処理による高度なアクセシビリティツールです。詳細にナビゲート可能な仮想目次を提供し、読み上げ順序の不一致（視覚的順序と Z オーダー）を検出し、「文字だらけ（Wall of Text）」のスライドにフラグを立て、SmartArt やデータテーブルなどの複雑なオブジェクトをマッピングします。</li>
 </ul>
-<h4>6. シェイプ移動 [調整] の機能向上:</h4>
+<h4>6 図形の移動 [調整] 拡張機能:</h4>
 <ul>
-<li><strong>PowerPoint: 図形移動のオーディオモード (実験的機能):</strong> PowerPointキャンバスに3D立体音響の手がかりを導入します。オブジェクトを移動するときにその方向と境界制限を示す音響フィードバックを提供し、空間認識を大幅に向上させます。</li>
+<li><strong>PowerPoint: 図形移動オーディオモード（実験的）:</strong> PowerPoint のキャンバスに 3D 空間オーディオキューを導入します。オブジェクトを移動する際に方向と境界の限界を示す聴覚フィードバックを提供し、空間認識を大幅に向上させます。</li>
 </ul>
-<h3>Wordの機能向上:</h3>
-<h4>1. Paul氏のWord Accessアドオンから着想・派生したドキュメント分析:</h4>
+<h3>Word 拡張機能:</h3>
+<h4>1. Paul 氏の word access アドオンに着想を得て派生したドキュメントアナライザ:</h4>
 <ul>
-<li><strong>Word: ドキュメント分析 (<code>NVDA+E</code>, then <code>D</code>):</strong> Wordドキュメントの構造概要を即座に表示します。<em>(Paul氏への感謝と敬意の特別なメモ: この機能は、彼の素晴らしい「Word Access」アドオンから直接インスピレーションを得たものです。この分野における彼の先駆的な取り組みに深く感謝いたします！)</em></li>
+<li><strong>Word: ドキュメントアナライザ（<code>NVDA+E</code> の後に <code>D</code>）:</strong> Word 文書の構造概要を即座に表示します。<em>(Paul 氏への特別な謝辞とクレジット: この機能は、同氏の素晴らしい「Word Access」アドオンから直接着想を得ています。この分野における同氏の基礎的な業績に深く感謝いたします！)</em></li>
 </ul>
 <h4>2. 書式監査</h4>
 <ul>
-<li><strong>Word: 書式監査 (<code>NVDA+E</code>, then <code>F</code>):</strong> Wordドキュメントの書式の不整合をスキャンし、視覚的な標準を満たしているか確認します。</li>
+<li><strong>Word: 書式監査（<code>NVDA+E</code> の後に <code>F</code>）:</strong> Word 文書をスキャンして書式の不整合を検出し、視覚的な基準を確保します。</li>
 </ul>
-<h4>3. 脚注リーダー:</h4>
+<h4>3. 脚注、文末脚注、コメントエンジン</h4>
+<p>最新の Microsoft 365（UIA）と従来の Word の両方において、Word の注釈を読み上げ、ブラウズし、編集するための統合システムです。</p>
 <ul>
-<li><strong>Word: 自動脚注アナウンサー:</strong> カスタムのBOA設定に基づき、読書中に行内で脚注が自動的に読み上げられるようになります。<em>(注意: 文末脚注およびコメントのサポートは将来のリリースで予定されています)。</em></li>
+<li><strong>文字および単語ナビゲーションモード:</strong> BOA 設定で<strong>脚注</strong>、<strong>文末脚注</strong>、<strong>コメント</strong>を個別に設定できます（<code>デフォルトの NVDA 動作</code>、<code>内容を読み上げ（音声のみ）</code>、または <code>音響イアコン（ビープ音）付きで内容を読み上げ</code>）。脚注はデフォルトでインライン読み上げされます。オプションの控えめなトーン音（開始 <strong>600 Hz</strong> / 終了 <strong>400 Hz</strong>）で注釈の内容を本文と区別し、コメント付きの語句内を移動する際の重複した読み上げを回避します。</li>
+<li><strong>連続読み上げおよび全文読み上げモード:</strong> <strong>全文読み上げ（Say All）</strong>、行、段落、チャンクの読み上げ中に、オプションで脚注、文末脚注、コメントをインラインで読み上げます（デフォルトは <code>オフ</code>、<code>音声のみ</code> または <code>音響イアコン付き音声</code> に切り替え可能で、脚注、文末脚注、アクティブなコメント、解決済みコメントの無視を個別のチェックボックスで設定できます）。リッチノートでは、ネストされたリスト、ハイパーリンク、表、画像、グラフ、埋め込みオブジェクト、数式が順序通りスムーズに読み上げられます。</li>
+<li><strong>オンデマンド検査とスマートルーティング（<code>NVDA+E</code> の後に <code>N</code>、<code>Shift+N</code>、<code>C</code>）:</strong><ul>
+<li><strong>1回押し:</strong> カーソル位置の脚注（<code>N</code>）、文末脚注（<code>Shift+N</code>）、またはコメント（<code>C</code>）を読み上げます（コメントの場合は作成者、解決状態、返信数、最新の返信も含まれます）。</li>
+<li><strong>2回押し（<code>0.5 秒未満</code>）:</strong><ul>
+<li><strong>プレーンテキストの注釈:</strong> 4列の概要（<code>記号 / インデックス</code>、<code>内容</code>、<code>ページ</code>、<code>プレビュー</code>）または <strong><code>ページ X</code> フォルダツリービュー</strong>（<code>Alt+V</code>）を備えた<strong>ノートエディタ</strong>を開き、プレーンテキストを編集して保存できます（<code>Alt+S</code> / <code>Ctrl+S</code>）。</li>
+<li><strong>複雑な注釈（リッチノートブラウザ）:</strong> 表、画像、グラフ、数式、リスト、リンク、またはフィールドを含む注釈は、クリック可能なリンクと構造化された表を保持したまま、移動可能な<strong>ブラウズモードビューア</strong>（NVDA 2026.3 以降、古いバージョンではノートエディタにフォールバック）で開きます。<strong><code>Alt+W</code></strong>（<em>Word で編集</em>）、<strong><code>Alt+P</code> / <code>Alt+N</code></strong>（<em>前 / 次の注釈</em>、注釈が2つ以上ある場合）、<strong><code>Alt+L</code></strong>（<em>すべての注釈一覧</em>）、<strong><code>Alt+E</code></strong>（<em>プレーンテキストを編集</em>、プレーンノートのみ）、<strong><code>Alt+C</code></strong>（<em>コピー</em>）、または <strong><code>Escape</code></strong>（<em>閉じる</em>）を使用します。</li>
+<li><strong>コメント:</strong> 3列のリスト（<code>作成者</code>、<code>状態</code>、<code>コメントプレビュー</code>）または<strong>コメントと返信のツリービュー</strong>（<code>Alt+V</code>）、編集可能なコメントボックス（<code>Alt+S</code> / <code>Ctrl+S</code>）、および読み取り専用の返信パネルを備えた<strong>コメントエディタとスレッドビューア</strong>を開きます。</li>
 </ul>
-<h3>インフラストラクチャおよび技術的メカニズム</h3>
+</li>
+</ul>
+</li>
+<li><strong>ページとオーバーフローの報告 + 安全ガード:</strong> 本文の参照ページと、脚注が別のページにオーバーフローしているかどうか、または文末脚注の本体がどこに表示されているかの両方を示します。埋め込まれた表、画像、リンク、数式が誤って消去されないよう、リッチノートでのプレーンテキスト編集は安全にブロックされ、代わりに <strong>Word で編集（<code>Alt+W</code>）</strong> へ誘導します。</li>
+<li><strong>Word で編集とリターンアンカー（<code>NVDA+E</code> の後に <code>\</code>）:</strong> ノートブラウザまたはノートエディタで <strong>Word で編集（<code>Alt+W</code>）</strong> を選択すると、Word の脚注/文末脚注ペインに直接ジャンプし、その行を明確に読み上げます。編集が終わったら、<strong><code>NVDA+E</code> の後に <code>\</code></strong> を押すと、保存された本文の正確な位置に直接戻り、復元された行を読み上げます。</li>
+<li><strong>ダイアログのキーボードショートカット:</strong> ノートエディタおよびコメントエディタ内では、<strong><code>Alt+V</code></strong> で表示ビュー（<code>リストビュー</code> / <code>ツリービュー</code>）にジャンプ、<strong><code>Ctrl+Tab</code> または <code>F6</code></strong> で注釈/コメントのリストまたはツリーとテキストエディタ間を移動、<strong><code>Alt+B</code></strong> で書式付きブラウズを開く、<strong><code>Alt+S</code> または <code>Ctrl+S</code></strong> で保存、<strong><code>Escape</code></strong> でキャンセル/閉じる操作ができます。</li>
+<li><strong>カスタマイズ可能なジェスチャー:</strong> すべてのオンデマンドスクリプトは、NVDA の「入力ジェスチャー」ダイアログ内の <code>BOA (Better Office Accessibility)</code> で直接バインドすることもできます。</li>
+</ul>
+<h4>4. 文書要素アナライザ（<code>NVDA+E</code> の後に <code>E</code>）</h4>
+<p>NVDA をフリーズさせることなく、文書要素のスキャン、探索、ナビゲーション、変更を行うためのノンブロッキングな Word ワークステーションです。</p>
+<ul>
+<li><strong>20種類の要素タイプ（<code>Alt+E</code>）:</strong> <strong>コメント</strong>、<strong>変更履歴（校閲）</strong>、<strong>脚注</strong>、<strong>文末脚注</strong>、<strong>ブックマーク</strong>、<strong>見出し / タイトル</strong>、<strong>表</strong>、<strong>ハイパーリンク</strong>、<strong>フィールド</strong>、<strong>フォームフィールド</strong>、<strong>コンテンツコントロール</strong>、<strong>描画図形（フローティング）</strong>、<strong>行内図形（テキストレイヤー）</strong>、<strong>レイアウト枠</strong>、<strong>セクション</strong>、<strong>スペルミス</strong>、<strong>文章校正エラー</strong>、<strong>数式</strong>、<strong>引用文献と参考文献</strong>、および <strong>図表番号（図および表）</strong> を検査します。</li>
+<li><strong>5つの検索範囲（<code>Alt+S</code>）と段階的読み込み:</strong> <strong>選択範囲 / カーソル領域</strong>（または囲んでいる段落）、<strong>文書全体</strong>、<strong>現在のページ</strong>、<strong>カーソルから文書の末尾まで</strong>、または <strong>文書の先頭からカーソルまで</strong> をスキャンします。大きな文書は応答性の高いバッチ単位でスキャンされ、<strong>さらに読み込む（<code>Alt+L</code>）</strong> ボタンで必要に応じて追加の項目を取得できます。</li>
+<li><strong>リストビューとスマートツリービュー（<code>Alt+V</code>）:</strong> Word を再スキャンすることなく、フラットな<strong>リストビュー</strong>とタイプ別の<strong>ツリービュー</strong>を即座に切り替えられます。見出しのネストされた H1–H9 アウトラインレベル、脚注/文末脚注のオーバーフローバッジ付き <code>ページ X</code> アンカーフォルダ、コメントの展開可能な返信付きアクティブ対解決済みフォルダ、引用文献の検証済み対未解決の参考文献ステータス、図形の代替テキストなし対代替テキストあり / テキストボックス、表の均一対不規則な構造、および変更履歴、ハイパーリンク、ブックマーク、図表番号、フィールド、コンテンツコントロール、数式のグループ化されたカテゴリが含まれます。</li>
+<li><strong>リッチメタデータプレビュー（<code>Alt+P</code>）:</strong> 要素固有の詳細を一目で読み取れます。線形形式の数式と前後の文脈、引用文献の参考文献ソース検証と文脈、図表番号の隣接する図/表のチェック、セクションのページ設定（cm 単位の余白、用紙サイズ、印刷の向き、区切りの種類）、フォームフィールドの状態/ヘルププロンプト、コンテンツコントロールの種類とチェック状態、図形/レイアウト枠の寸法、スペルの修正候補、文章校正エラーに対する Microsoft エディターのレビューガイダンスなどがあります。</li>
+<li><strong>その場でのアクションとショートカット:</strong><ul>
+<li><strong>ナビゲーションと読み上げ:</strong> <strong><code>Enter</code></strong> または <strong><code>Alt+G</code></strong>（Word 内の要素へ<em>移動</em>、またはツリービューでフォルダを切り替え）、<strong><code>Ctrl+Tab</code> / <code>F6</code></strong>（フィルターと結果の切り替え）、<strong><code>Space</code></strong>（全文/フォルダ状態の読み上げ）、<strong><code>Ctrl+Space</code></strong>（最新のコメント返信を読み上げ）、<strong><code>Alt+C</code></strong>（サマリーを<em>すべてコピー</em>）、<strong><code>Escape</code></strong>（<em>閉じる</em>）。</li>
+<li><strong>編集とアクション:</strong> <strong><code>Alt+O</code> / <code>Ctrl+O</code></strong>（<em>リンクを開く</em>）、<strong><code>Alt+N</code> / <code>F2</code></strong>（<em>ブックマーク名の変更</em>）、<strong><code>Alt+A</code></strong>（スペル修正の<em>適用</em>、または変更履歴の<em>承諾</em>）、<strong><code>Alt+J</code></strong>（変更履歴の<em>元に戻す/拒否</em>）、<strong><code>Alt+T</code> / <code>Ctrl+T</code></strong>（図形の<em>代替テキストを編集</em>）、<strong><code>Alt+R</code></strong>（コメントに<em>返信</em>）、<strong><code>Alt+M</code> / <code>Ctrl+M</code></strong>（コメントまたはプレーンな脚注/文末脚注の<em>テキストを変更</em>）、<strong><code>Alt+U</code> / <code>Ctrl+U</code></strong>（コメントの<em>作成者を変更</em>）、および <strong><code>Alt+D</code> / <code>Delete</code></strong>（サポートされている項目の<em>削除</em>、または変更履歴の拒否確認）。</li>
+</ul>
+</li>
+</ul>
+<h3>インフラストラクチャと技術メカニズム</h3>
 <h4>コマンドプレフィックスモード</h4>
-<p>他のNVDAプラグインとのキー割り当ての衝突を防ぐため、BOAは<strong>コマンドプレフィックスモード</strong>を使用します：
-1. 起動ホットキーを押してコマンドモードに入ります。高音のビープ音が聞こえます。デフォルトは <code>NVDA+E</code> です。
-2. セカンダリキーを押して特定の機能をトリガーします。
-3. 無効なキーを押すと、エラーのビープ音が鳴ります。</p>
+<p>他の NVDA プラグインとのキー入力の競合を防ぐため、BOA は<strong>コマンドプレフィックスモード</strong>を使用しています:</p>
+<ol>
+<li>アクティベーションホットキーを押してコマンドモードに入ります。高いビープ音が鳴ります。デフォルトは NVDA プラス E です。</li>
+<li>2番目のキーを押して特定の機能をトリガーします。</li>
+<li>無効なキーを押すと、エラービープ音が鳴ります。</li>
+</ol>
 <h4>カスタマイズと設定パネル</h4>
 <ul>
-<li>BOAの機能は完全にモジュール化されており、いつでも有効または無効にできます。<code>NVDAメニュー -&gt; 設定 -&gt; 設定 -&gt; BOA Office Enhancements</code> に移動して、個々の機能をオンまたはオフに切り替えます。</li>
-<li><strong>インテリジェントアクセラレータキー:</strong> パネル内のすべての設定には、数学的に一意の <code>Alt+Key</code> アクセラレータショートカットが割り当てられています。たとえば、<code>Alt+E</code> を押すと即座にExcelグループにジャンプし、<code>Alt+P</code> はPowerPoint、<code>Alt+W</code> はWordにジャンプします。</li>
-<li>設定は独立したJSONファイル（<code>boa_settings.json</code>）に安全に保存されるため、NVDAのコア構成が破損することはありません。</li>
-<li>将来的にMicrosoft Officeが公式にアクセシビリティのバグを修正した場合、アドオンの他の機能を損なうことなく、BOAの特定のオーバーライドフックのみを安全に無効にすることができます。</li>
-<li><strong>入力ジェスチャーのカスタマイズ:</strong> すべてのOfficeアプリのすべての機能がNVDA標準の「入力ジェスチャー」ダイアログに明示的に公開されており、すべてのキーボードショートカットを完全に自由にカスタマイズできます。</li>
+<li>BOA の機能は完全にモジュール化されており、いつでも有効または無効にできます。<code>NVDA メニュー -&gt; 設定 -&gt; 設定 -&gt; BOA Office Enhancements</code> に移動して、個々の機能のオン/オフを切り替えます。</li>
+<li><strong>インテリジェントなアクセスキー:</strong> パネル内のすべての設定には、数学的に一意な <code>Alt+キー</code> のアクセスキーショートカットが割り当てられています。たとえば、<code>Alt+E</code> を押すと Excel グループへ、<code>Alt+P</code> で PowerPoint へ、<code>Alt+W</code> で Word へ即座にジャンプします。</li>
+<li>設定は独立した JSON ファイル（<code>boa_settings.json</code>）に安全に保存されるため、NVDA のコア設定が破損することはありません。</li>
+<li>将来 Microsoft Office がアクセシビリティのバグを公式に修正した場合でも、アドオンの他の機能を失うことなく、BOA の特定のオーバーライドフックを安全に無効化できます。</li>
+<li><strong>入力ジェスチャーのカスタマイズ:</strong> すべての Office アプリのすべての機能が、NVDA 標準の「入力ジェスチャー」ダイアログに明示的に公開されており、すべてのキーボードショートカットを自由にカスタマイズできます。</li>
 </ul>
-<h4>セキュリティと統合境界</h4>
+<h4>セキュリティと統合の境界</h4>
 <ul>
-<li>クリップボードの挿入では、ウィンドウのフォアグラウンドプロセスIDを厳密に検証し、他のアプリケーションへのデータ漏洩を防ぎます。</li>
-<li>一部のカスタムホットキーは、NVDAの「入力ジェスチャー」ダイアログの「Better Office Accessibility」カテゴリの下に完全に公開されています。</li>
+<li>クリップボードへの挿入では、他のアプリケーションへのデータ漏洩を防ぐため、フォアグラウンドウィンドウのプロセス ID を厳密に検証します。</li>
+<li>Excel、Word、PowerPoint のカスタムホットキーは、NVDA の「入力ジェスチャー」ダイアログの <code>"BOA (Better Office Accessibility)"</code> カテゴリに公開されています。</li>
 </ul>
 <hr />
-<h2>📋 必要条件</h2>
+<h2>📋 動作要件</h2>
 <ul>
-<li><strong>NVDA:</strong> バージョン 2026.1.0 以降。</li>
-<li><strong>アプリケーション:</strong> Microsoft Excel および Microsoft PowerPoint。</li>
+<li><strong>NVDA:</strong> バージョン 2026.1.0 以降（2026.3.1 までテスト済み）。</li>
+<li><strong>アプリケーション:</strong> Microsoft Excel、Microsoft Word、および Microsoft PowerPoint。</li>
 </ul>
 <hr />
 <h2>💾 インストール</h2>
 <ol>
-<li>最新の <code>.nvda-addon</code> リリースファイルをダウンロードするか、NVDAの標準の「アドオンストア」内で見つけます。</li>
-<li>ファイルからインストールする場合は、ファイルを開くか、<code>NVDAのメニュー -&gt; ツール -&gt; アドオンストア -&gt; 外部ファイルからインストール</code> を使用します。</li>
-<li>NVDAを再起動します。</li>
+<li>最新の <code>.nvda-addon</code> リリースファイルをダウンロードするか、NVDA 標準の「アドオンストア」内で見つけます。</li>
+<li>ファイルからインストールする場合は、ファイルを開くか、<code>NVDA のアドオンストア -&gt; 外部ファイルからインストール</code> を使用します。</li>
+<li>NVDA を再起動します。</li>
 </ol>
 <hr />
-<h2>🛠️ 変更履歴</h2>
-<h3>Version 2.0.1</h3>
-<h4>UX/UI の改善</h4>
-<ul>
-<li><strong>タブ付き設定ダイアログ:</strong> <code>wx.Notebook</code> を使用して BOA 設定パネルをアクセス可能なタブ（&amp;Excel、&amp;Word、&amp;PowerPoint）に再構成し、スクリーンリーダーのナビゲーションを大幅に改善し、長いスクロールリストを排除しました。<code>Alt+E</code>、<code>Alt+W</code>、<code>Alt+P</code> または標準の <code>Ctrl+PageDown</code>/<code>Ctrl+PageUp</code> を使用してタブ間を素早く切り替えることができます。</li>
-<li><strong>NVDA 2026.2 互換性:</strong> NVDA 2026.2 での動作をテストし認定しました。</li>
-</ul>
-<h3>Version 2.0.0</h3>
+<h2>🛠️ 更新履歴</h2>
+<h3>バージョン 3.0.0</h3>
 <h4>新機能</h4>
 <ul>
-<li><strong>PowerPoint: 完全なドキュメント分析 (実験的機能) (<code>NVDA+E</code>, then <code>D</code>):</strong> NVDAの音声エンジンをフリーズさせることなく、プレゼンテーション全体をマッピングする、高度なバックグラウンド処理アクセシビリティツールです。詳細なナビゲーションが可能な「仮想目次」を提供し、閲覧順序の不整合（表示順序とZ順序の不一致）を検出し、「テキストの壁」スライドにフラグを立て、SmartArtやデータテーブルなどの複雑なオブジェクトをマッピングします。</li>
-<li><strong>PowerPoint: スライドレイアウト分析 (実験的機能) (<code>NVDA+E</code>, then <code>L</code>):</strong> 現在アクティブなスライドを即座にスキャンして、その空間的レイアウトとアクセシビリティの制限を把握し、完全にスムーズで応答性の高いスクリーンリーダー体験を保証します。つまり、Excelのシートレイアウト分析と同様に、現在のスライドに関する詳細情報を取得できます。</li>
-<li><strong>PowerPoint: 一括スライドオーガナイザー (実験的機能) (<code>NVDA+E</code>, then <code>X</code>):</strong> Excelの機能と同様に、完全にアクセシブルなダイアログを使用して、複数のPowerPointスライドを一度に再配置、移動、整理できるようになりました。</li>
-<li><strong>PowerPoint: 図形移動のオーディオモード (実験的機能):</strong> PowerPointキャンバスに3D立体音響の手がかりを導入します。オブジェクトを移動するときにその方向と境界制限を示す音響フィードバックを提供し、空間認識を大幅に向上させます。上述の通り、これは実験的機能であり、改善のためのフィードバックをお待ちしております。</li>
-<li><strong>Word: 書式監査 (<code>NVDA+E</code>, then <code>F</code>):</strong> Wordドキュメントの書式の不整合をスキャンし、視覚的な標準を満たしているか確認します。</li>
-<li><strong>Word: ドキュメント分析 (<code>NVDA+E</code>, then <code>D</code>):</strong> Wordドキュメントの構造概要を即座に表示します。<em>(Paul氏への感謝と敬意の特別なメモ: この機能は、彼の素晴らしい「Word Access」アドオンから直接インスピレーションを得たものです。この分野における彼の先駆的な取り組みに深く感謝いたします！)</em></li>
-<li><strong>Word: 自動脚注アナウンサー:</strong> カスタムのBOA設定に基づき、読書中に行内で脚注が自動的に読み上げられるようになります。<em>(注意: 文末脚注およびコメントのサポートは将来のリリースで予定されています)。</em></li>
-<li><strong>Excel: パワーエディター（アクセシブルな数式エディター）:</strong> 巨大な数式を変更するための革新的な機能です。</li>
-<li><strong><code>NVDA+E</code> の後に <code>F2</code> を1回押す:</strong> アクティブなセルの未加工の数式文字列を即座に読み上げます（数式がない場合は「数式なし」と読み上げます）。</li>
-<li><strong><code>NVDA+E</code> の後に <code>F2</code> を2回連続で押す:</strong> 巨大な入れ子（ネスト）構造の数式を安全に変更できる、完全にアクセシブルな複数行エディターを開きます。通常の <code>Enter</code> キーで改行を挿入して読みやすくし、<code>Ctrl+Enter</code> でExcelに保存します。</li>
-<li><em>安全性のチェック:</em> 数式がシートを破損する前に構文エラーを安全に検出し、計算後のエラー（<code>#NAME?</code> や <code>#DIV/0!</code> など）を検出して、数式が破損している場合に即座に警告します。</li>
-<li><strong>Excel: 数式監査および評価:</strong> 参照元および参照先を確実に追跡するためのカスタムショートカット（<code>NVDA+E</code> の後に <code>Shift+P</code>、および <code>NVDA+E</code> の後に <code>Shift+D</code>）を追加しました。さらに、Excel標準の「数式の評価」ダイアログが完全にアクセシブルになりました。計算をステップ実行するたびに、NVDAが評価結果を自動的に読み上げます！</li>
-<li><strong>Excel: セルモニターProアップグレード:</strong></li>
-<li><strong>スロットマネージャーダイアログ (<code>NVDA+E</code>, then <code>Alt+M</code>):</strong> アクティブに監視しているすべてのセルを一覧表示するダイアログを開きます。<code>Enter</code> を押すと即座にそのセルにジャンプします。</li>
-<li><strong>ワープバック (<code>NVDA+E</code>, then <code>\</code>):</strong> スロットを確認した後、直前に作業していたセルに瞬時にテレポートして戻ります。</li>
-<li><strong>直接スロットジャンプ (<code>Alt</code> + <code>Slot Number</code>):</strong> プレフィックスを完全にバイパスして、割り当てられたセルスロットに即座にジャンプします。</li>
-<li><strong>入力ジェスチャーのカスタマイズ:</strong> すべてのOfficeアプリのすべての機能がNVDA標準の「入力ジェスチャー」ダイアログに明示的に公開されており、すべてのキーボードショートカットを完全に自由にカスタマイズできます。</li>
+<li><strong>Word: 文書要素アナライザ（<code>NVDA+E</code> の後に <code>E</code>）:</strong> コメント、変更履歴、脚注、文末脚注、ブックマーク、見出し、表、ハイパーリンク、フィールド、フォームフィールド、コンテンツコントロール、フローティングおよび行内図形、レイアウト枠、セクション、スペルミス、文章校正エラー、数式、引用文献と参考文献、図表番号を含む <strong>20種類の Word 文書要素</strong>をスキャン、ブラウズ、編集するための高速で応答性の高いワークステーションです。5つの検索範囲、バッチ読み込み（<strong>さらに読み込む</strong>、<code>Alt+L</code>）、リッチプレビュー、その場でのアクション（要素へのジャンプ、リンクを開く、ブックマーク名の変更、スペル修正の適用、代替テキストの編集、コメントへの返信/編集、変更履歴の承諾/拒否）が含まれます。</li>
+<li><strong>Word: 脚注、文末脚注、コメントエンジン（<code>NVDA+E</code> の後に <code>N</code>、<code>Shift+N</code>、<code>C</code>、<code>\</code>）:</strong><ul>
+<li><strong>文字ナビゲーションと連続読み上げの分離:</strong> 文字/単語ナビゲーション中、全文読み上げ（Say All）/ 行 / 段落読み上げ中、またはその両方で脚注、文末脚注、コメントを読み上げるかどうかを選択できます。オプションの控えめなフレーミングトーン（開始 <strong>600 Hz</strong> / 終了 <strong>400 Hz</strong>）や解決済みコメントを無視するコントロールも備えています。</li>
+<li><strong>オンデマンド読み上げとスマートビューア:</strong> <code>N</code>（脚注）、<code>Shift+N</code>（文末脚注）、または <code>C</code>（コメント）を1回押すとカーソル位置の詳細を完全に読み上げ、2回押すとプレーンノートの編集、コメントスレッドの管理、または NVDA 2026.3 以降のアクセシブルな<strong>ブラウズモード</strong>ビューアでのリッチノート（表、画像、数式、リスト、リンク付き）のブラウズができます。</li>
+<li><strong>ページオーバーフローと安全な編集:</strong> 脚注や文末脚注がページ上のどこにあるか、またはページをまたいでオーバーフローしているかを示し、複雑な注釈が誤ってプレーンテキストで上書きされるのを防ぎ、Word にジャンプ（<strong>Word で編集</strong>、<code>Alt+W</code>）して <code>NVDA+E</code> の後に <code>\</code> で元の正確な読み上げ位置にすぐ戻ることができます。</li>
+<li><strong>カスタマイズ可能なジェスチャー:</strong> すべてのコマンドは、NVDA の「入力ジェスチャー」ダイアログ内の <code>BOA (Better Office Accessibility)</code> でカスタムショートカットを割り当てることができます。</li>
 </ul>
-<h4>UX/UIの向上</h4>
-<ul>
-<li><strong>統合された閲覧可能レポート:</strong> アドオン全体で統一されたHTMLレポートシステムを採用しました。Excel의条件付き書式アナウンサー、レイアウト分析、ドキュメント分析などの機能は、大量のテキストブロックをただ読み上げるだけではなくなりました。その結果がネイティブの移動可能なHTMLウィンドウで開くようになり、自分のペースでデータを確認できます。</li>
-<li><strong>Excel: 参照先/参照元の追跡の強化:</strong> Excel標準の数式トレースショートカット（直接の参照元は <code>Ctrl+[</code>、直接の参照先は <code>Ctrl+]</code>）の音声出力を大幅に強化しました。NVDAは選択されたセルを明示的に読み上げるようになりました。</li>
-<li><strong>Excel: 結合セルのサポート:</strong> 空白スキップセル追跡機能によって、結合セルが正しく検出され、明示的に読み上げられるようになりました。</li>
+</li>
+<li><strong>リストビューとツリービュー表示（<code>Alt+V</code>）:</strong> 要素アナライザ、ノートエディタ（<code>ページ X</code> フォルダ）、コメントエディタ（コメント返信スレッド）に記憶される<strong>リストビュー / ツリービュー</strong>の切り替えを追加しました。<code>Ctrl+Tab</code> / <code>F6</code> によるペイン切り替えに対応し、ビュー更新時にフォーカスが飛ぶことはありません。</li>
 </ul>
-<h4>Bug Fixes</h4>
+<h4>UX/UI および互換性の改善</h4>
 <ul>
-<li><strong>Word: リスト項目の重複読み上げ:</strong> 一部のWord表示でNVDAが段落のリスト項目を重複して読み上げるバグを修正するため、一時的なパッチを適用しました。</li>
-<li><strong>Excel: セルモニターのローカライズバグ:</strong> 最近の翻訳ローカライズアップデートによって発生した潜在的な追跡バグを解決しました。</li>
+<li><strong>拡張された Word 設定タブ:</strong> 従来の単一の脚注ドロップダウンを、要素アナライザ、タイプ別の文字/単語ナビゲーション、全文読み上げ（Say All）の連続読み上げ、コメントフィルタリング、オンデマンドホットキーの個別設定に置き換えました。以前の BOA 設定は自動的に保持されます。</li>
+<li><strong>Word 365 および従来の Word での信頼性向上:</strong> 最新の Microsoft 365 と従来の Word の両方で機能が一貫して動作するよう、<strong>ドキュメントアナライザ</strong>および注釈読み上げ全体での Word 文書へのアクセスを強化しました。</li>
+<li><strong>NVDA 2026.3.1 サポート:</strong> NVDA 2026.3.1 での互換性をテストし、更新しました。</li>
 </ul>
-<h3>What's New in v1.6.1</h3>
+<h3>バージョン 2.0.1</h3>
+<h4>UX/UI 拡張機能</h4>
 <ul>
-<li><strong>ファイル深部のローカライズ</strong>: 100%のローカライズカバー率を確保するため、Excel機能向上モジュール（シートレイアウト分析やクイックシートムーバーなど）の深部で欠落していた文字列の翻訳を修正しました。</li>
-<li><strong>翻訳サポートの拡大</strong>: システムに7つの新しい言語を追加しました（トルコ語、ポーランド語、韓国語、ウクライナ語、チェコ語、ウルドゥー語、パンジャブ語）。
-  <em>(注意: これらの翻訳はAIによって生成されたものであるため、一部に軽微な翻訳エラーや不正確な表現が含まれている場合があります。)</em></li>
+<li><strong>タブ付き設定ダイアログ: [Vision Assistant Pro に着想]</strong> <code>wx.Notebook</code> を使用して BOA 設定パネルをアクセシブルなタブ（&amp;Excel、&amp;Word、&amp;PowerPoint）に再編成し、スクリーンリーダーでのナビゲーションを大幅に改善して長いスクロールリストを解消しました。</li>
+<li><strong>NVDA 2026.2 互換性:</strong> NVDA 2026.2 での互換性をテストし、確保しました。</li>
+</ul>
+<h3>バージョン 2.0.0</h3>
+<h4>新機能</h4>
+<ul>
+<li><strong>PowerPoint: 完全ドキュメントアナライザ（実験的）（<code>NVDA+E</code> の後に <code>D</code>）:</strong> NVDA の音声エンジンをフリーズさせることなくプレゼンテーション全体をマッピングする、バックグラウンド処理による高度なアクセシビリティツールです。詳細にナビゲート可能な仮想目次を提供し、読み上げ順序の不一致（視覚的順序と Z オーダー）を検出し、「文字だらけ（Wall of Text）」のスライドにフラグを立て、SmartArt やデータテーブルなどの複雑なオブジェクトをマッピングします。</li>
+<li><strong>PowerPoint: スライドレイアウトアナライザ（実験的）（<code>NVDA+E</code> の後に <code>L</code>）:</strong> 現在アクティブなスライドを即座にスキャンして空間レイアウトとアクセシビリティの制約を把握し、完全にスムーズで応答性の高いスクリーンリーダー体験を保証します。つまり、Excel のシートレイアウトアナライザと同様に、現在のスライドに関する詳細情報を取得できます。</li>
+<li><strong>PowerPoint: 一括スライド整理（実験的）（<code>NVDA+E</code> の後に <code>X</code>）:</strong> Excel の機能と同様に、完全にアクセシブルなダイアログを使用して、複数の PowerPoint スライドの順序を一度に即座に並べ替え、移動、整理できます。</li>
+<li><strong>PowerPoint: 図形移動オーディオモード（実験的）:</strong> PowerPoint のキャンバスに 3D 空間オーディオキューを導入します。オブジェクトを移動する際に方向と境界の限界を示す聴覚フィードバックを提供し、空間認識を大幅に向上させます。前述の通り実験的な機能であり、改善のためのフィードバックをお待ちしています。</li>
+<li><strong>Word: 書式監査（<code>NVDA+E</code> の後に <code>F</code>）:</strong> Word 文書をスキャンして書式の不整合を検出し、視覚的な基準を確保します。</li>
+<li><strong>Word: ドキュメントアナライザ（<code>NVDA+E</code> の後に <code>D</code>）:</strong> Word 文書の構造概要を即座に表示します。<em>(Paul 氏への特別な謝辞とクレジット: この機能は、同氏の素晴らしい「Word Access」アドオンから直接着想を得ています。この分野における同氏の基礎的な業績に深く感謝いたします！)</em></li>
+<li><strong>Word: 自動脚注アナウンサー:</strong> カスタム BOA 設定に応じて、読み上げ中に脚注が自動的にインラインで読み上げられるようになりました。<em>(注: 文末脚注とコメントのサポートは今後のリリースで予定されています。)</em></li>
+<li><strong>Excel: パワーエディタ（アクセシブルな数式エディタ）:</strong> 巨大な数式を修正するための画期的な機能です。<ul>
+<li><strong><code>NVDA+E</code> の後に <code>F2</code> を1回押し:</strong> アクティブセルの生の数式文字列を即座に読み上げます（数式がない場合は「数式なし」と読み上げます）。</li>
+<li><strong><code>NVDA+E</code> の後に <code>F2</code> を2回押し:</strong> 巨大でネストされた数式を安全に修正するための、完全にアクセシブルな複数行エディタを開きます。標準の <code>Enter</code> で読みやすいように改行を追加し、<code>Ctrl+Enter</code> で Excel に保存して戻します。</li>
+<li><em>安全チェック:</em> シートが破損する前に構文エラーを安全に捕捉し、数式が壊れた場合に即座に警告できるよう計算後のエラー（<code>#NAME?</code> や <code>#DIV/0!</code> など）を検出します。</li>
+</ul>
+</li>
+<li><strong>Excel: 数式の監査と評価:</strong> 参照元と参照先を確実にトレースするためのカスタムショートカット（<code>NVDA+E</code> の後に <code>Shift+P</code>、および <code>NVDA+E</code> の後に <code>Shift+D</code>）を追加しました。さらに、Excel 標準の「数式の検証」ダイアログが完全にアクセシブルになり、計算をステップ実行するたびに NVDA が評価結果を自動的に読み上げます！</li>
+<li><strong>Excel: セルモニター Pro のアップグレード:</strong> <ul>
+<li><strong>スロットマネージャダイアログ（<code>NVDA+E</code> の後に <code>Alt+M</code>）:</strong> アクティブに監視されているすべてのセルを一覧表示するダイアログを開きます。<code>Enter</code> を押すとそのセルへ即座にジャンプします。</li>
+<li><strong>元の位置へ戻る（<code>NVDA+E</code> の後に <code>\</code>）:</strong> スロットを確認した後、前の作業セルへ即座に戻ります。</li>
+<li><strong>スロットへ直接ジャンプ（<code>Alt</code> + <code>スロット番号</code>）:</strong> プレフィックスを完全に省略して、割り当てられたセルスロットへ即座にジャンプします。</li>
+</ul>
+</li>
+<li><strong>入力ジェスチャーのカスタマイズ:</strong> すべての Office アプリのすべての機能が、NVDA 標準の「入力ジェスチャー」ダイアログに明示的に公開されており、すべてのキーボードショートカットを自由にカスタマイズできます。</li>
+</ul>
+<h4>UX/UI 拡張機能</h4>
+<ul>
+<li><strong>統合されたブラウズ可能なレポート:</strong> アドオン全体で統合 HTML レポートシステムを採用しました。Excel の条件付き書式アナウンサー、レイアウトアナライザ、ドキュメントアナライザなどの機能は、巨大なテキストブロックを単に読み上げるだけでなく、結果が標準のナビゲート可能な HTML ウィンドウで開くようになり、自分のペースでデータを確認できるようになりました。</li>
+<li><strong>Excel: 参照先/参照元の追跡強化:</strong> Excel 標準の数式トレースショートカット（直接の参照元は <code>Ctrl+[</code>、直接の参照先は <code>Ctrl+]</code>）の音声出力を大幅に強化しました。選択された正確なセルを NVDA が明示的に読み上げるようになりました。</li>
+<li><strong>Excel: 結合セルのサポート:</strong> 結合セルが正しく検出され、空白スキップセル追跡機能によって明示的に読み上げられるようになりました。</li>
+</ul>
+<h4>バグ修正</h4>
+<ul>
+<li><strong>Word: リスト項目の二重読み上げ:</strong> 特定の Word ビューで NVDA が段落リスト項目を二重に読み上げるバグを修正するための一時的なパッチを実装しました。</li>
+<li><strong>Excel: セルモニターのローカライズバグ:</strong> 最近の翻訳ローカライズ更新によって発生した基礎的な追跡バグを解決しました。</li>
+</ul>
+<h3>v1.6.1 の新機能</h3>
+<ul>
+<li><strong>深いファイルのローカライズ</strong>: 100% のローカライズカバレッジを確保するため、Excel 拡張モジュール（シートレイアウトアナライザやクイックシート移動など）の深部で欠落していた文字列翻訳を修正しました。</li>
+<li><strong>翻訳サポートの拡大</strong>: システムに7つの新しい言語（トルコ語、ポーランド語、韓国語、ウクライナ語、チェコ語、ウルドゥー語、パンジャブ語）を追加しました。 
+  <em>(注: これらの翻訳は AI によって生成されたため、軽微な翻訳エラーや不正確な点が含まれている場合があります。)</em></li>
 </ul>
 <h3>v1.6.0</h3>
 <ul>
-<li><strong>包括的な翻訳サポート</strong>: アドオンは17のグローバル言語をサポートし、完全にローカライズされました。
-  <em>(注意: これらの翻訳はAIによって生成されたものであるため、一部に軽微な翻訳エラーや不正確な表現が含まれている場合があります。)</em></li>
-<li><strong>厳格なコードガバナンス</strong>: コードベース全体にGPL-2.0著作権ヘッダーを適用しました。""",</li>
+<li><strong>包括的な翻訳サポート</strong>: アドオンは完全にローカライズされ、世界17言語をサポートするようになりました。 
+  <em>(注: これらの翻訳は AI によって生成されたため、軽微な翻訳エラーや不正確な点が含まれている場合があります。)</em></li>
+<li><strong>厳格なコードガバナンス</strong>: コードベース全体に GPL-2.0 著作権ヘッダーを適用しました。</li>
 </ul>
-<h3>Version 1.5.0</h3>
+<h3>バージョン 1.5.0</h3>
 <h4>新機能</h4>
-<h5>データ末尾レーダー</h5>
-<p>大きなスプレッドシートを移動しているとき、空のセルがリストの末尾を意味しているのか、それとも単にデータにギャップがあるだけなのかを判断するのは難しい場合があります。<strong>データ末尾レーダー</strong>は、空のスペースを盲目的に矢印キーで移動するのを防ぐためのスマートな周囲確認として機能します。
-空のセルに移動するたびに、BOAは移動方向の残りのセルを即座にスキャンします。データが全く残っていない場合は、事前に以下のようにアナウンスします：
-* <em>"これより下にはデータはありません"</em>
-* <em>"これより上にはデータはありません"</em>
-* <em>"これより右にはデータはありません"</em>
-* <em>"これより左にはデータはありません"</em>
-<strong>設定オプション:</strong>
-この機能は、<code>NVDAのメニュー -&gt; 設定 -&gt; 設定 -&gt; BOA Office Enhancements</code> から設定できます。スプレッドシートには非表示の複雑さ（非表示の数式や折りたたまれた行など）が含まれている場合があるため、レーダーは3つの動作モードを提供します：
-1. <strong>オフ</strong>: レーダーを完全に無効にします。
-2. <strong>厳密なメモリチェック (CountA) [デフォルト]</strong>: 最も安全で高速なアプローチです。スプレッドシートの生メモリをチェックします。足元に<em>何か</em>（非表示の行、テキスト、数値、または非表示の数式を含む）を検出した場合、誤報を防ぐために完全に無音のままになります。シートの残りの部分が数学的に100%空白である場合にのみ「データはありません」と読み上げます。
-3. <strong>表示データのみ (Math Engine)</strong>: 複雑なシート向けに設計された高度なエンジンです。非表示の行や非表示の数式（例：<code>=""</code>）をインテリジェントに除外します。進行方向に実際の表示可能な数値またはテキストが残っている場合にのみ、無音になります。</p>
-<h3>Version 1.4 - 2026-06-12</h3>
+<h5>データ終端レーダー</h5>
+<p>大きなスプレッドシートを移動する際、空白セルがリストの終端に到達したことを意味するのか、単なるデータの隙間なのかを判断するのが難しい場合があります。<strong>データ終端レーダー</strong>はスマートな境界チェックとして機能し、空白スペースを闇雲に矢印キーで移動する手間を省きます。
+空白セルに移動するたびに、BOA は進行方向に残っているセルを即座にスキャンします。データがまったく残っていない場合、次のように積極的に読み上げます:</p>
+<ul>
+<li><em>「下にこれ以上データはありません」</em></li>
+<li><em>「上にこれ以上データはありません」</em></li>
+<li><em>「右にこれ以上データはありません」</em></li>
+<li><em>「左にこれ以上データはありません」</em></li>
+</ul>
+<p><strong>設定オプション:</strong>
+この機能は <code>NVDA 設定 -&gt; 設定 -&gt; BOA Office Enhancements</code> から設定できます。スプレッドシートには隠れた複雑さ（見えない数式や折りたたまれた行など）が含まれる場合があるため、レーダーには3つの動作モードが用意されています:</p>
+<ol>
+<li><strong>オフ</strong>: レーダーを完全に無効にします。</li>
+<li><strong>厳密なメモリチェック（CountA）[デフォルト]</strong>: 最も安全で高速なアプローチです。スプレッドシートの生メモリをチェックします。現在位置より下に<em>何か</em>（非表示の行、テキスト、数値、見えない数式を含む）を検出した場合、誤報を防ぐために完全に無音のままになります。シートの残りの部分が数学的に 100% 空白である場合にのみ「これ以上データはありません」と読み上げます。</li>
+<li><strong>可視データのみ（数式エンジン）</strong>: 複雑なシート向けに設計された高度なエンジンです。非表示の行や見えない数式（例：<code>=""</code>）をインテリジェントに除外します。進行方向に実際に表示されている数値やテキストが残っている場合にのみ無音のままになります。</li>
+</ol>
+<h3>バージョン 1.4 - 2026-06-12</h3>
 <h4>新機能</h4>
 <ul>
-<li><strong>セルモニター:</strong> コマンドパスを使用して、特定のセルをメモリスロットに割り当てます。割り当てられた数字のスロットを使用して、いつでも戻って値を読み上げることができます。</li>
-<li><strong>継続的な監視:</strong> スロットに登録されたセルはバックグラウンドで自動的に監視されます。Excelが再計算またはセルの編集を実行すると、BOAは即座に新しい値を読み上げます。手動で切り替えるか、コマンドスロットを介してすべてクリアできます。</li>
+<li><strong>セルモニター:</strong> コマンドパスを使用して特定のセルをメモリスロットに割り当てます。割り当てられた番号のスロットを使用して、いつでも戻って読み上げることができます。</li>
+<li><strong>継続的監視:</strong> スロットに割り当てられたセルはバックグラウンドで自動的に監視されます。Excel で再計算やセルの編集が行われると、BOA が新しい値を即座に読み上げます。コマンドスロットから手動で切り替えたり、すべてクリアしたりできます。</li>
 </ul>
-<h4>Bug Fixes</h4>
-<h3>Version 1.3.0 — 2026-06-05</h3>
-<p><em>ファイナルリリース</em></p>
+<h4>バグ修正</h4>
+<h3>バージョン 1.3.0 — 2026-06-05</h3>
+<p><em>最終リリース。</em></p>
 <h4>新機能</h4>
 <ul>
-<li><strong>シートレイアウト分析:</strong> 強力なレイアウトスキャンインフラを追加しました。検出されたデータブロックをキャッシュしながら、ワークシート保護、アクティブな列フィルター、非表示のワークシートタブ、および非表示の絶対境界を即座に検出します。</li>
-<li><strong>ガイド付きデータブロックナビゲーション:</strong> 分析後のナビゲーションにより、データの主要なクラスター間を即座にカーソル移動し、空のセルをシームレスにバイパスできます。</li>
-<li><strong>条件付き書式アナウンサー:</strong> Excelの条件付き書式ルールによって変更されたセルの動的な色、フォントスタイル、および背景の陰影を自動的に検出して読み上げます。</li>
-<li><strong>明示的な設定アクセラレータ:</strong> NVDAのアーキテクチャに厳密に準拠するように、BOA設定GUIを全面的に刷新しました。すべての機能チェックボックスがグローバルに一意の <code>Alt+Letter</code> ショートカットを持つようになり、キーボードサイクリングを防ぎ、最初の文字によるナビゲーションエラーを排除しました。</li>
+<li><strong>シートレイアウトアナライザ:</strong> 強力なレイアウトスキャンインフラストラクチャを追加しました。検出されたデータブロックをキャッシュしながら、ワークシートの保護、有効な列フィルター、非表示のワークシートタブ、非表示の絶対境界を即座に検出します。</li>
+<li><strong>ガイド付きデータブロックナビゲーション:</strong> 分析後のナビゲーションにより、空白セルをシームレスにバイパスして主要なデータクラスター間を即座にカーソル移動できます。</li>
+<li><strong>条件付き書式アナウンサー:</strong> Excel の条件付き書式ルールによって変更されたセルの動的な色、フォントスタイル、背景の網掛けを自動的に検出して読み上げます。</li>
+<li><strong>明示的な設定アクセスキー:</strong> NVDA アーキテクチャに厳密に準拠するよう BOA 設定 GUI を全面的に刷新しました。すべての機能チェックボックスにグローバルに一意な <code>Alt+文字</code> ショートカットが割り当てられ、キーボードの循環を防ぎ、頭文字ナビゲーションの失敗を解消しました。</li>
 </ul>
 <h4>バグ修正</h4>
 <ul>
-<li><strong>絶対的な端の境界検出:</strong> ネイティブのCOM <code>UsedRange</code> 端チェックを、絶対的な1次元の数学的境界チェック（<code>Row 1048576</code> および <code>Column 16384</code>）に置き換え、非表示の行/列がアクティブデータブロックの遥か外側にある場合でも確実に検出できるようにしました。</li>
-<li><strong>LazyなCOMプロパティの安全な脱出:</strong> 数百万の連続した非表示構造を評価する際のNVDAスレッドのフリーズを防ぐため、COMプロパティループを堅牢化しました。</li>
+<li><strong>絶対端境界の検出:</strong> アクティブなデータブロックの遥か外側にある場合でも非表示の行/列の検出を保証するため、標準の COM <code>UsedRange</code> 端チェックを絶対 1D 数学的境界チェック（<code>行 1048576</code> および <code>列 16384</code>）に置き換えました。</li>
+<li><strong>遅延 COM プロパティの安全な離脱処理:</strong> 数百万の連続した非表示構造を評価する際に NVDA スレッドがフリーズするのを防ぐため、COM プロパティループを強化しました。</li>
 </ul>
-<h3>Version 1.2.0 — 2026-06-03</h3>
-<p><em>ファイナルリリース</em></p>
+<h3>バージョン 1.2.0 — 2026-06-03</h3>
+<p><em>最終リリース。</em></p>
 <h4>新機能</h4>
 <ul>
-<li><strong>アプリ起動時のキャッシュ化:</strong> 主要なアーキテクチャの刷新です。Officeアプリケーションにフォーカスしたときにのみコアモジュールが遅延読み込みされるようになり、起動ラグを解消し、名前変更ダイアログでの「不明」オブジェクトフォーカスの不具合を完全に解決し、複数ファイル構成のコードベース構造を維持します。</li>
-<li><strong>強化されたセル追跡 (1D COM Math):</strong> 非表示セルのギャップ検出ロジックを書き換え、1次元の断面（<code>current_col</code> または <code>current_row</code>）のみを評価するようにしました。これにより、COM計算の負荷が1,600万セル以上削減され、非表示範囲を飛び越える際のナビゲーションのフリーズが即座に解消されます。</li>
-<li><strong>プロセスメモリの消去:</strong> ユーザーがExcelを閉じて再度開いたことを検出するため、Excelウィンドウハンドル（<code>Hwnd</code>）の追跡を実装しました。これにより、古いグローバル状態のメモリが能動的に消去され、新しく「Book1」を開いたときに誤って「シートが非表示」とアナウンスされる問題が完全に解決されます。</li>
+<li><strong>アプリ起動時キャッシュ:</strong> 大規模なアーキテクチャの刷新を行いました。Office アプリケーションにフォーカスした瞬間にコアモジュールが遅延読み込みされるようになり、起動時の遅延を解消し、名前変更ダイアログでの「不明」オブジェクトフォーカス不具合を完全に解決し、複数ファイルのコードベース構造を維持します。</li>
+<li><strong>強化されたセルトラッカー（1D COM 演算）:</strong> 1次元の断面（<code>current_col</code> または <code>current_row</code>）のみを評価するように非表示セルギャップ検出ロジックを書き直しました。これにより COM 計算の負荷が 1,600 万セル以上削減され、非表示範囲をジャンプする際のナビゲーションフリーズが即座に解消されます。</li>
+<li><strong>プロセスメモリの消去:</strong> ユーザーが Excel を閉じて再度開いたことを検出するため、Excel ウィンドウハンドル（<code>Hwnd</code>）の追跡を実装しました。これにより古いグローバル状態メモリが積極的に消去され、新しい「Book1」を開いた際の誤った「シートが非表示」という読み上げが完全に解決されます。</li>
 </ul>
 <h4>バグ修正</h4>
 <ul>
-<li><strong>選択の二重読み上げ:</strong> 信頼性の低い非同期の <code>winUser.getKeyState</code> から移行し、<code>api.getLastInputGesture()</code> を実装して、Shift+矢印キーを使用する際の二重アナウンスを完全に抑制しました。</li>
-<li><strong>境界検出器の無効化:</strong> NVDAネイティブのナビゲーション安定性を保護するため、事前に動作する境界検出器を無効化し、全面的にギャップスキップトラッカーにフォールバックするようにしました。</li>
+<li><strong>二重選択読み上げ:</strong> 信頼性の低い非同期の <code>winUser.getKeyState</code> から移行し、<code>api.getLastInputGesture()</code> を実装して Shift+矢印キー使用時の二重読み上げを完全に抑制しました。</li>
+<li><strong>境界検出器の無効化:</strong> NVDA 標準のナビゲーションの安定性を保護するため、プロアクティブ境界検出器を無効化し、完全にギャップスキップトラッカーにフォールバックするようにしました。</li>
 </ul>
-<h3>Version 1.1.0 — 2026-05-30</h3>
-<p><em>ファイナルリリース</em></p>
+<h3>バージョン 1.1.0 — 2026-05-30</h3>
+<p><em>最終リリース。</em></p>
 <h4>新機能</h4>
 <ul>
-<li><strong>設定GUI:</strong> <code>NVDAメニュー -&gt; 設定 -&gt; 設定</code> 内にネイティブの「BOA Office Enhancements」パネルを追加し、簡単に機能をオンまたはオフに切り替えられるようにしました。</li>
-<li><strong>SafeRichEditフック:</strong> Office 2024でRichEditコントロールを操作する際、NVDAがサイレントクラッシュするのを防ぎます。</li>
-<li><strong>カスタマイズ可能なホットキー:</strong> すべてのBOAホットキーが、NVDAの「入力ジェスチャー」ダイアログの「Better Office Accessibility」カテゴリの下に完全に公開されるようになりました。</li>
-<li><strong>Excel: 非表示の行/列スキップ検出:</strong> 非表示の行または列を通り過ぎて移動するときに事前にアナウンスし、フィルター処理されたデータを見落とさないようにします。設定で切り替え可能です。</li>
+<li><strong>設定 GUI:</strong> 機能のオン/オフを簡単に切り替えられるよう、<code>NVDA -&gt; 設定 -&gt; 設定</code> 内に標準の BOA Office Enhancements パネルを追加しました。</li>
+<li><strong>SafeRichEdit フック:</strong> Office 2024 で RichEdit コントロールを操作する際の NVDA のサイレントクラッシュを防ぎます。</li>
+<li><strong>カスタマイズ可能なホットキー:</strong> すべての BOA ホットキーが、NVDA の「入力ジェスチャー」ダイアログの「Better Office Accessibility」カテゴリに完全に公開されるようになりました。</li>
+<li><strong>Excel: 非表示の行/列スキップ検出:</strong> 非表示の行または列を通過して移動する際に積極的に読み上げ、フィルターされたデータの見落としを防ぎます。設定で切り替え可能です。</li>
 </ul>
 <h4>バグ修正</h4>
 <ul>
-<li><strong>スレッドの安全性:</strong> すべてのブロッキング遅延（<code>time.sleep</code>）を削除し、ノンブロッキングのNVDA非同期コールバックに置き換えることで、バックグラウンド操作中にスクリーンリーダーが途切れないようにしました。</li>
+<li><strong>スレッドの安全性:</strong> バックグラウンド処理中にスクリーンリーダーが途切れることのないよう、すべてのブロッキング遅延（<code>time.sleep</code>）を削除し、ノンブロッキングの NVDA 非同期コールバックに置き換えました。</li>
 </ul>
-<h3>Version 1.0.0 — 2026-05-24</h3>
-<p><em>初期パブリックリリース</em></p>
+<h3>バージョン 1.0.0 — 2026-05-24</h3>
+<p><em>初回公開リリース。</em></p>
 <h4>新機能</h4>
 <ul>
-<li><strong>Excel: 一括シートオーガナイザー:</strong> 完全にアクセシブルなダイアログを使用して、複数のシートを一度に即座に並べ替えます。</li>
-<li><strong>Excel: クイックシートムーバー:</strong> キーボードコマンドを介して、アクティブなシートを左、右、最初、または最後に移動します。</li>
-<li><strong>Excel: アクセシブルなシート名の変更:</strong> アクセスできないネイティブの名前変更フィールドをインターセプトし、信頼性の高いアクセシブルなダイアログに置き換えます。</li>
-<li><strong>Excel: スマートな選択追跡:</strong> 複数セルの範囲選択および選択解除を正確にアナウンスします。</li>
-<li><strong>PowerPoint: アクセシブルなカラーピッカー:</strong> NVDAが「色の設定」ダイアログ内でRGBおよびHex値を正確に読み上げられるようにします。</li>
-<li><strong>PowerPoint: 標準の色グリッドのサポート:</strong> 矢印キーナビゲーションをインターセプトし、アクセスできない色の六角形グリッドから非表示のHexコードを読み取ります。</li>
+<li><strong>Excel: 一括シート整理:</strong> 完全にアクセシブルなダイアログを使用して、複数のシートの順序を一度に即座に並べ替えます。</li>
+<li><strong>Excel: クイックシート移動:</strong> キーボードコマンドでアクティブなシートを左、右、先頭、または末尾へ移動します。</li>
+<li><strong>Excel: アクセシブルなシート名の変更:</strong> アクセシブルでない標準の名前変更フィールドをインターセプトし、信頼性の高いアクセシブルなダイアログに置き換えます。</li>
+<li><strong>Excel: スマート選択追跡:</strong> 複数セル範囲の選択および選択解除を正確に読み上げます。</li>
+<li><strong>PowerPoint: アクセシブルなカラーピッカー:</strong> 「色の設定」ダイアログ内で NVDA が RGB 値と 16 進数値を正確に読み上げられるようにします。</li>
+<li><strong>PowerPoint: 標準カラーグリッドのサポート:</strong> 矢印キーナビゲーションをインターセプトし、アクセシブルでない六角形カラーグリッドから隠された 16 進数コードを読み上げます。</li>
+</ul>
+<hr />
+<h2>🙏 クレジットと謝辞</h2>
+<ul>
+<li><strong>Paul (<code>paulber19</code>) — <em>Word Access</em> (<code>wordAccessEnhancement</code>, GPL-2.0):</strong> BOA の <strong>Word ドキュメントアナライザ</strong> および <strong>Word 文書要素アナライザ</strong> の着想元となった、基礎的な Word オブジェクトプロパティおよび列挙の概念に対する特別な感謝を捧げます。</li>
+<li><strong>Vision Assistant Pro:</strong> BOA の設定パネル（<code>&amp;Excel</code>、<code>&amp;Word</code>、<code>&amp;PowerPoint</code>）におけるアクセシブルなタブ付きノートブックレイアウトの着想を得たことに感謝いたします。</li>
+<li><strong>テスターおよびフィードバック貢献者:</strong> 実際の使用に基づくフィードバック、バグ報告、提案</li>
 </ul>
 </body>
 </html>

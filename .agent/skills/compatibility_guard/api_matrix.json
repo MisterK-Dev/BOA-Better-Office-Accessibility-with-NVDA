@@ -88,5 +88,41 @@
     "version": "2026.2",
     "alternative": "speechDictHandler.types.EntryType.WILDCARDS",
     "citation": "https://www.nvaccess.org/files/nvda/releases/2026.2/nvda_2026.2_changes.html"
+  },
+  "ui.URL_MK_UNIFORM": {
+    "status": "deprecated",
+    "version": "2026.3",
+    "alternative": "gui.message.HtmlMessageDialog",
+    "citation": "https://www.nvaccess.org/files/nvda/releases/2026.3/nvda_2026.3_changes.html"
+  },
+  "ui.DIALOG_OPTIONS": {
+    "status": "deprecated",
+    "version": "2026.3",
+    "alternative": "gui.message.HtmlMessageDialog",
+    "citation": "https://www.nvaccess.org/files/nvda/releases/2026.3/nvda_2026.3_changes.html"
+  },
+  "braille.BrailleDisplayGesture.routingIndex": {
+    "status": "deprecated",
+    "version": "2026.3",
+    "alternative": "braille.BrailleDisplayGesture.cellIndexes",
+    "citation": "https://www.nvaccess.org/files/nvda/releases/2026.3/nvda_2026.3_changes.html"
+  },
+  "braille.wordWrap": {
+    "status": "deprecated",
+    "version": "2026.3",
+    "alternative": "braille.textWrap",
+    "citation": "https://www.nvaccess.org/files/nvda/releases/2026.3/nvda_2026.3_changes.html"
+  },
+  "languageHandler.LCIDS_TO_TRANSLATED_LOCALES": {
+    "status": "deprecated",
+    "version": "2026.3",
+    "alternative": "languageHandler.windowsLCIDToLocaleName",
+    "citation": "https://www.nvaccess.org/files/nvda/releases/2026.3/nvda_2026.3_changes.html"
+  },
+  "brailleInput.LOUIS_DOTS_IO_START": {
+    "status": "deprecated",
+    "version": "2026.3",
+    "alternative": "None (deprecated without replacement)",
+    "citation": "https://www.nvaccess.org/files/nvda/releases/2026.3/nvda_2026.3_changes.html"
   }
 }

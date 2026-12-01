@@ -19,7 +19,8 @@ This strictly adheres to `rules.mdc` modular isolation constraints.
 from appModules.boa_enhancements import boa_config  # noqa: E402
 from appModules.boa_enhancements.safe_rich_edit import SafeRichEdit  # noqa: E402
 from logHandler import log  # noqa: E402
-from appModules.boa_enhancements.word_enhancements.document_analyzer import WordDocumentAnalyzer  # noqa: E402
+from appModules.boa_enhancements.word_enhancements.document_analyzer import WordDocumentAnalyzer
+from appModules.boa_enhancements.word_enhancements.elements_dissector import WordElementsDissector  # noqa: E402
 
 def inject_word_safe_rich_edit(clsList):
 	"""
@@ -35,13 +36,11 @@ def inject_word_safe_rich_edit(clsList):
 		# Insert at the very front of the Method Resolution Order (MRO) to guarantee our overrides hit first
 		clsList.insert(0, SafeRichEdit)
 
-def handle_prefix_command(command_key, obj):
+def handle_prefix_command(command_key, obj, isDoubleTap=False):
 	"""
 	Routes a secondary key (pressed after NVDA+E) to the appropriate Word feature.
 	Architectural Why: This maintains a uniform API contract across all three Office apps 
-	(Excel, PowerPoint, Word) called by office_bridge.py. Even though Word currently has 
-	no prefix commands, implementing this interface prevents the bridge from crashing 
-	when the user accidentally presses NVDA+E inside Word.
+	(Excel, PowerPoint, Word) called by office_bridge.py.
 	Returns True if handled, False if invalid.
 	"""
 	if command_key == "d":
@@ -52,6 +51,30 @@ def handle_prefix_command(command_key, obj):
 		if boa_config.get_feature_state("word", "format_auditor"):
 			from appModules.boa_enhancements.word_enhancements.format_auditor import WordFormatAuditor
 			WordFormatAuditor.audit(obj)
+		return True
+	elif command_key == "e":
+		if boa_config.get_feature_state("word", "elements_dissector"):
+			WordElementsDissector.show(obj)
+		return True
+	elif command_key == "n":
+		if boa_config.get_feature_state("word", "on_demand_notes_inspection"):
+			from appModules.boa_enhancements.word_enhancements.notes_and_comments import handleFootnoteInspection
+			handleFootnoteInspection(obj, isDoubleTap=isDoubleTap)
+		return True
+	elif command_key == "shift+n":
+		if boa_config.get_feature_state("word", "on_demand_notes_inspection"):
+			from appModules.boa_enhancements.word_enhancements.notes_and_comments import handleEndnoteInspection
+			handleEndnoteInspection(obj, isDoubleTap=isDoubleTap)
+		return True
+	elif command_key == "c":
+		if boa_config.get_feature_state("word", "on_demand_notes_inspection"):
+			from appModules.boa_enhancements.word_enhancements.notes_and_comments import handleCommentInspection
+			handleCommentInspection(obj, isDoubleTap=isDoubleTap)
+		return True
+	elif command_key == "\\":
+		if boa_config.get_feature_state("word", "on_demand_notes_inspection"):
+			from appModules.boa_enhancements.word_enhancements.notes_and_comments import jumpBackFromNotePane
+			jumpBackFromNotePane(obj)
 		return True
 	return False
 

@@ -4,13 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="../style.css" media="screen">
-<title>BOA: Better Office Accessibility 2.0.1</title>
+<title>BOA: Better Office Accessibility 3.0.0</title>
 </head>
 <body>
 <h1>BOA: Better Office Accessibility</h1>
-<p>BOA, NVDA kullanıcıları için ekran okuyucu deneyimini büyük ölçüde geliştirmek üzere tasarlanmış, Microsoft Office için güçlü bir erişilebilirlik geliştirmeleri paketidir. Erişilemeyen kullanıcı arayüzü bileşenlerini doğrudan yamalar ve Excel ile PowerPoint için hızlı gezinti araçları sunar.</p>
+<p>BOA, Microsoft Office için yapay zeka destekli geliştirmenin bir ürünü olan ve NVDA kullanıcıları için ekran okuyucu deneyimini büyük ölçüde iyileştirmek üzere tasarlanmış güçlü bir erişilebilirlik iyileştirmeleri paketidir. Kod tabanının tamamı Anti Gravity 2.0 kullanılarak oluşturulmuştur. Erişilemeyen kullanıcı arayüzü (UI) bileşenlerini doğrudan yamalar ve Excel, Word ile PowerPoint için hızlı gezinme araçları sunar.</p>
 <hr />
-<h2>⌨️ Kısayol Başvurusu</h2>
+<h2>⌨️ Kısayol Tuşu Başvurusu (Hotkey Reference)</h2>
+<ul>
+<li>Ön ek (Prefix), varsayılan olarak NVDA artı E tuşlarını ifade eder; bunu girdi hareketleri (input gestures) altından değiştirebilirsiniz.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -23,27 +26,27 @@
 <tr>
 <td style="text-align: left;"><strong>Komut Moduna Gir</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code> (Varsayılan: <code>NVDA+E</code>)</td>
-<td style="text-align: left;">Komut Öneki Modunu etkinleştirir (tiz bir sinyal sesi tetikler)</td>
+<td style="text-align: left;">Komut Ön Eki Modunu etkinleştirir (tiz bir bip sesi çıkarır)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Komut Modunu İptal Et</strong></td>
 <td style="text-align: left;"><code>Escape</code></td>
-<td style="text-align: left;">Komut Öneki Modundan çıkar</td>
+<td style="text-align: left;">Komut Ön Eki Modundan çıkar</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>EXCEL GELİŞTİRMELERİ</strong></td>
+<td style="text-align: left;"><strong>EXCEL İYİLEŞTİRMELERİ</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Sayfa Düzenini Çözümle</strong></td>
+<td style="text-align: left;"><strong>Sayfa Düzenini Analiz Et</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>L</code></td>
 <td style="text-align: left;">Veri blokları arasında gezinmeden önce Excel içinde çalıştırın</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>En Yakın Veri Bloğuna Atla</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>J</code></td>
-<td style="text-align: left;">Önce Düzen Çözümlemesi gerektirir</td>
+<td style="text-align: left;">Önce Düzen Analizi yapılmasını gerektirir</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Toplu Sayfa Düzenleyiciyi Aç</strong></td>
@@ -51,29 +54,29 @@
 <td style="text-align: left;">Erişilebilir sayfa yeniden sıralama iletişim kutusunu açar</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Ham Formül Duyurucu</strong></td>
+<td style="text-align: left;"><strong>Ham Formül Seslendirici</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>F2</code></td>
-<td style="text-align: left;">Ham formül dizesini duymak için tek dokunuş</td>
+<td style="text-align: left;">Ham formül dizesini duymak için tek dokunun</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Güçlü Formül Düzenleyici</strong></td>
+<td style="text-align: left;"><strong>Gelişmiş Formül Düzenleyici</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından iki kez <code>F2</code></td>
-<td style="text-align: left;">Erişilebilir çok satırlı formül düzenleyiciyi açmak için çift dokunuş</td>
+<td style="text-align: left;">Erişilebilir çok satırlı formül düzenleyiciyi açmak için çift dokunun</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Etkileyenleri İzle</strong></td>
+<td style="text-align: left;"><strong>Etkileyenleri İzle (Trace Precedents)</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>Shift+P</code></td>
 <td style="text-align: left;">Etkileyenleri İzle özelliğinin aynısını erişilebilir bir şekilde sunar.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Etkilenenleri İzle</strong></td>
+<td style="text-align: left;"><strong>Etkilenenleri İzle (Trace Dependents)</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>Shift+D</code></td>
-<td style="text-align: left;">Etkilenenleri İzle özelliğinin aynısını erişilebilir bir şekilde sunar; bir hücre üzerinde Enter tuşuna basmak sizi o hücreye ışınlar.</td>
+<td style="text-align: left;">Etkilenenleri İzle özelliğinin aynısını erişilebilir bir şekilde sunar; bir hücre üzerinde Enter tuşuna basmak sizi doğrudan oraya ışınlar.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Ayrıntılı Koşullu Biçimlendirme</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>F</code></td>
-<td style="text-align: left;">Odaklanılan hücrenin tüm biçimlendirme ayrıntılarını duyurur</td>
+<td style="text-align: left;">Odaklanılan hücrenin tüm biçimlendirme ayrıntılarını seslendirir</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Etkin Sayfayı Sola Taşı</strong></td>
@@ -86,42 +89,42 @@
 <td style="text-align: left;">Etkin çalışma sayfasını bir konum aşağı kaydırır</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Sayfayı Başlangıca/Sona Taşı</strong></td>
+<td style="text-align: left;"><strong>Sayfayı Başa/Sona Taşı</strong></td>
 <td style="text-align: left;"><code>NVDA+Shift+Home</code> / <code>End</code></td>
-<td style="text-align: left;">Çalışma sayfasını mutlak sınırlara gönderir</td>
+<td style="text-align: left;">Çalışma sayfasını en baştaki veya en sondaki sınırlara gönderir</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Satırı Gizle / Göster</strong></td>
 <td style="text-align: left;"><code>Ctrl+9</code> / <code>Ctrl+Shift+9</code></td>
-<td style="text-align: left;">Yerel kısayol; BOA görünürlük değişikliğini açıkça duyurur</td>
+<td style="text-align: left;">Yerel kısayol; BOA görünürlük değişikliğini açıkça seslendirir</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Sütunu Gizle / Göster</strong></td>
 <td style="text-align: left;"><code>Ctrl+0</code> / <code>Ctrl+Shift+0</code></td>
-<td style="text-align: left;">Yerel kısayol; BOA görünürlük değişikliğini açıkça duyurur</td>
+<td style="text-align: left;">Yerel kısayol; BOA görünürlük değişikliğini açıkça seslendirir</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Sütunu Göster (Alternatif)</strong></td>
+<td style="text-align: left;"><strong>Sütunu Göster (Yedek)</strong></td>
 <td style="text-align: left;"><code>NVDA+Ctrl+Shift+0</code></td>
-<td style="text-align: left;">Windows giriş dili kısayol çakışmalarını baypas eder</td>
+<td style="text-align: left;">Windows giriş dili kısayol tuşu çakışmalarını atlar</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Hücreyi Bellek Yuvasına Eşle</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, ardından <code>Shift+1</code> ila <code>Shift+9</code></td>
-<td style="text-align: left;">Geçerli hücreyi arka plan izleme yuvasına atar</td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından <code>Shift+1</code> ile <code>Shift+9</code> arası</td>
+<td style="text-align: left;">Geçerli hücreyi bir arka plan izleme yuvasına atar</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>İzlenen Hücre Yuvasını Oku</strong></td>
-<td style="text-align: left;"><code>[Prefix]</code>, ardından <code>1</code> ila <code>9</code></td>
-<td style="text-align: left;">Atanmış yuvanın değerini geri çağırır ve okur</td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından <code>1</code> ile <code>9</code> arası</td>
+<td style="text-align: left;">Atanan yuvanın değerini geri çağırır ve okur</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Doğrudan Yuvaya Atlama</strong></td>
-<td style="text-align: left;"><code>Alt</code> + <code>1</code> ila <code>9</code></td>
+<td style="text-align: left;"><strong>Doğrudan Yuvaya Atla</strong></td>
+<td style="text-align: left;"><code>Alt</code> + <code>1</code> ile <code>9</code> arası</td>
 <td style="text-align: left;">İmlecinizi anında izlenen bir yuvaya atlatır</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Önceki Hücreye Geri Işınlan</strong></td>
+<td style="text-align: left;"><strong>Önceki Hücreye Geri Dön</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>\</code></td>
 <td style="text-align: left;">Bir yuvayı kontrol ettikten sonra sizi anında geri ışınlar</td>
 </tr>
@@ -133,7 +136,7 @@
 <tr>
 <td style="text-align: left;"><strong>Arka Plan İzlemeyi Aç/Kapat</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>M</code></td>
-<td style="text-align: left;">Arka plan hesaplama takibini manuel olarak açıp kapatır</td>
+<td style="text-align: left;">Arka plan hesaplama takibini manuel olarak açar veya kapatır</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Tüm Bellek Yuvalarını Temizle</strong></td>
@@ -141,27 +144,27 @@
 <td style="text-align: left;">Kaydedilmiş tüm arka plan hücre izleyicilerini temizler</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>POWERPOINT GELİŞTİRMELERİ</strong></td>
+<td style="text-align: left;"><strong>POWERPOINT İYİLEŞTİRMELERİ</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Slayt Düzen Çözümleyici</strong></td>
+<td style="text-align: left;"><strong>Slayt Düzeni Analizörü</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>L</code></td>
-<td style="text-align: left;">Geçerli slaydın uzamsal düzenini analiz eder ve duyurur</td>
+<td style="text-align: left;">Geçerli slaydın uzamsal düzenini analiz eder ve seslendirir</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Belge Çözümleyici</strong></td>
+<td style="text-align: left;"><strong>Belge Analizörü</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>D</code></td>
 <td style="text-align: left;">Kapsamlı bir İçindekiler Tablosu ve sağlık raporu oluşturur</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Toplu Slayt Düzenleyici</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>X</code></td>
-<td style="text-align: left;">Birden çok slaydı yeniden sıralamak için erişilebilir iletişim kutusunu açar</td>
+<td style="text-align: left;">Birden çok slaydın sırasını değiştirmek için erişilebilir iletişim kutusunu açar</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>WORD GELİŞTİRMELERİ</strong></td>
+<td style="text-align: left;"><strong>WORD İYİLEŞTİRMELERİ</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
@@ -171,257 +174,371 @@
 <td style="text-align: left;">Geçerli belgeyi biçimlendirme tutarsızlıkları açısından denetler</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Belge Çözümleyici</strong></td>
+<td style="text-align: left;"><strong>Belge Analizörü</strong></td>
 <td style="text-align: left;"><code>[Prefix]</code>, ardından <code>D</code></td>
 <td style="text-align: left;">Geçerli Word belgesinin düzenini ve yapısını analiz eder</td>
 </tr>
+<tr>
+<td style="text-align: left;"><strong>Belge Öğeleri Ayrıştırıcı (Elements Dissector)</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından <code>E</code></td>
+<td style="text-align: left;">20 Word belge öğesi türünü incelemek, gezinmek ve düzenlemek için Öğeler Ayrıştırıcı iletişim kutusunu açar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>İmleçteki Dipnotu (Footnote) Oku</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından <code>N</code></td>
+<td style="text-align: left;">Tek dokunuş imleçteki dipnotu biçimlendirmesi ve gömülü nesneleriyle birlikte okur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dipnot Görüntüleyici / Düzenleyici</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından iki kez <code>N</code></td>
+<td style="text-align: left;">Hızlı çift dokunuş biçimlendirilmiş Zengin Not Tarayıcısını (karmaşık notlar için) veya Not Düzenleyiciyi açar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>İmleçteki Sonnotu (Endnote) Oku</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından <code>Shift+N</code></td>
+<td style="text-align: left;">Tek dokunuş imleçteki sonnotu biçimlendirmesi ve gömülü nesneleriyle birlikte okur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sonnot Görüntüleyici / Düzenleyici</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından iki kez <code>Shift+N</code></td>
+<td style="text-align: left;">Hızlı çift dokunuş biçimlendirilmiş Zengin Not Tarayıcısını (karmaşık notlar için) veya Not Düzenleyiciyi açar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Açıklamayı (Comment) ve Yanıtları Oku</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından <code>C</code></td>
+<td style="text-align: left;">Tek dokunuş imleçteki açıklamayı, yazarını, çözümlenme durumunu, yanıt sayısını ve en son yanıtı seslendirir</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Açıklama Düzenleyici ve Yanıtlar</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından iki kez <code>C</code></td>
+<td style="text-align: left;">Hızlı çift dokunuş Açıklama Düzenleyiciyi ve Konu Yanıtları Görüntüleyiciyi açar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Not Bölmesinden Geri Atla</strong></td>
+<td style="text-align: left;"><code>[Prefix]</code>, ardından <code>\</code></td>
+<td style="text-align: left;">Word'ün dipnot veya sonnot bölmesinde düzenleme yaptıktan sonra imlecinizi ana belgedeki kayıtlı konumuna geri yükler</td>
+</tr>
 </tbody>
 </table>
+<p><em>(Tüm bu komutlara NVDA'nın Girdi Hareketleri iletişim kutusunda <code>BOA (Better Office Accessibility)</code> altında doğrudan bağımsız kısayollar da atanabilir.)</em></p>
 <hr />
 <h2>🚀 Özellikler</h2>
-<h3>Excel Geliştirmeleri</h3>
-<h4>1. Çalışma Sayfası Düzen Çözümleyici ve Önbelleğe Alma</h4>
-<p>Herhangi bir Excel çalışma sayfasını, yapısını, gizli öğelerini ve veri bloklarını anlamak için anında tarayın.
-* <strong>Nasıl çalışır:</strong> BOA sayfayı hızlıca tarar ve etkin veri bloklarını duyurur. Ayrıca sizi <strong>Gizli Çalışma Sayfası Sekmeleri</strong>, etkin <strong>Filtreler</strong>, <strong>Korumalı Modlar</strong> ve <strong>Gizli Dış Sınırlar</strong> (örneğin, sayfanın sağ kenarına yakın sütunlar gizlenmişse, ekran dışındaki verileri kaçırmanızı önlemek amacıyla) hakkında uyarır.
-* <strong>Veri Gezintisi:</strong> Taramadan sonra, bulunan veri blokları arasında imlecinizi anında ışınlamak için veri bloğu atlama kısayollarını kullanabilir, binlerce boş hücreyi zahmetsizce atlayabilirsiniz.</p>
-<h4>2. Toplu Sayfa Düzenleyici</h4>
-<p>Tamamen erişilebilir bir iletişim kutusunu kullanarak birden fazla sayfayı aynı anda anında yeniden sıralayın ve düzenleyin.
-* <strong>Nasıl çalışır:</strong> Bir sayfa seçip yeni bir konuma eşleyebileceğiniz bir iletişim kutusu açar. Planlanan taşımalar bir veri tablosunda listelenir (hatayı kaldırmak için <code>Del</code> tuşuna basın). <code>OK</code> düğmesine tıklayın ve çalışma kitabınız anında yeniden düzenlensin.</p>
-<h4>3. Hızlı Sayfa Taşıyıcı</h4>
-<p>Etkin sayfayı klavye kısayollarınızı kullanarak sola, sağa, en başa veya en sona anında taşıyın.</p>
-<h4>4. Erişilebilir Sayfa Yeniden Adlandırma</h4>
+<h3>Excel İyileştirmeleri</h3>
+<h4>1. Sayfa Düzeni Analizörü ve Önbelleğe Alma (Sheet Layout Analyzer &amp; Caching)</h4>
+<p>Yapısını, gizli öğelerini ve veri bloklarını anlamak için herhangi bir Excel çalışma sayfasını anında tarayın.</p>
 <ul>
-<li>Bir sayfayı yeniden adlandırırken, NVDA doğal olarak yazdığınız karakterleri okumakta zorlanır.</li>
-<li>BOA, <code>SafeRichEdit</code> motorunu kullanan özel bir <code>ExcelSheetRenameEdit</code> sınıfı enjekte eder; bu sayede yeniden adlandırırken karakter, sözcük veya satır bazında hassas bir şekilde okuma yapabilirsiniz. Bu özellik, mevcut varsayılan yeniden adlandırma davranışına bir geliştirme olarak hizmet eder.</li>
+<li><strong>Nasıl çalışır:</strong> BOA sayfayı hızla tarar ve etkin veri bloklarını seslendirir. Ayrıca <strong>Gizli Çalışma Sayfası Sekmeleri</strong>, etkin <strong>Filtreler</strong>, <strong>Korumalı Modlar</strong> ve <strong>Gizli Dış Sınırlar</strong> hakkında sizi uyarır (örneğin, sayfanın sağ kenarına yakın sütunlar gizlenmişse ekran dışındaki verileri kaçırmanızı önler).</li>
+<li><strong>Veri Gezinmesi:</strong> Taramadan sonra, binlerce boş hücreyi zahmetsizce atlayarak keşfedilen veri blokları arasında imlecinizi anında ışınlamak için veri bloğu atlama kısayol tuşlarını kullanabilirsiniz.</li>
 </ul>
-<h4>5. Gizli Satır/Sütun Takipçisi</h4>
+<h4>2. Toplu Sayfa Düzenleyici (Bulk Sheet Organizer)</h4>
+<p>Tamamen erişilebilir bir iletişim kutusu kullanarak birden çok sayfanın sırasını ve düzenini tek seferde anında değiştirin.</p>
 <ul>
-<li>Gizli veya filtrelenmiş verileri kaçırmanızı önlemek için ızgara üzerindeki hareketinizi proaktif olarak takip eder.</li>
-<li><strong>Parçalanmış Hücreleri Geçme:</strong> Izgaranın yoğun şekilde parçalanmış veya gizlenmiş bir bölümünün üzerinden atlarsanız (örneğin, Satır 4-9 gizlendiği için Satır 3'ten Satır 10'a geçmek), BOA açıkça "4 ile 9 arasındaki satırlar gizli" ("Rows 4 through 9 hidden") diye duyurur. Bu, yapıda ne zaman veri atlandığını her zaman bilmenizi sağlar.</li>
+<li><strong>Nasıl çalışır:</strong> Bir sayfa seçebileceğiniz ve onu yeni bir konuma eşleyebileceğiniz bir iletişim kutusu açar. Planlanan taşımalar bir veri tablosunda listelenir (bir hatayı kaldırmak için <code>Del</code> tuşuna basın). <code>OK</code> düğmesine tıkladığınızda çalışma kitabınız anında yeniden düzenlenir.</li>
 </ul>
-<h4>6. Koşullu Biçimlendirme Duyurucusu</h4>
+<h4>3. Hızlı Sayfa Taşıyıcı (Quick Sheet Mover)</h4>
+<p>Klavye kısayollarınızı kullanarak etkin sayfayı anında sola, sağa, en başa veya en sona taşıyın.</p>
+<h4>4. Erişilebilir Sayfa Yeniden Adlandırma (Accessible Sheet Renaming)</h4>
 <ul>
-<li>Excel'in Koşullu Biçimlendirme kuralları tarafından dinamik olarak değiştirilen hücrelerin rengini, yazı tipi stilini ve arka plan gölgesini otomatik olarak okur.</li>
-<li>Sadece alttaki ham değeri vermek yerine size hücrenin gerçek görsel durumunu sunar. Başlangıçta, hücreye odaklanıldığında "koşullu biçimlendirme var ve diğer bazı küçük ayrıntılar" şeklinde duyuru yapar. Kapsamlı bilgi için, <code>NVDA+E</code> ve <code>F</code> olan ayrıntılı kısayol yapılandırmasını kullanın.</li>
+<li>Bir sayfayı yeniden adlandırırken NVDA yerel olarak yazdığınız karakterleri okumakta zorlanır.</li>
+<li>BOA, <code>SafeRichEdit</code> motorunu kullanan özel bir <code>ExcelSheetRenameEdit</code> sınıfı enjekte eder; bu da yeniden adlandırma sırasında karakter, sözcük veya satır bazında hassas bir şekilde okuma yapabileceğiniz anlamına gelir. Bu, mevcut varsayılan yeniden adlandırma davranışına bir iyileştirme olarak hizmet eder.</li>
+</ul>
+<h4>5. Gizli Satır/Sütun İzleyici (Hidden Row/Column Tracker)</h4>
+<ul>
+<li>Gizli veya filtrelenmiş verileri kaçırmamanızı önlemek için ızgara üzerindeki hareketlerinizi proaktif olarak izler.</li>
+<li><strong>Geçilen Parçalı Hücreler:</strong> Izgaranın yoğun şekilde parçalanmış veya gizli bir bölümünün üzerinden atlarsanız (örneğin, 4–9. satırlar gizli olduğu için 3. satırdan 10. satıra geçmek), BOA açıkça "Rows 4 through 9 hidden" duyurusunu yapar. Bu, yapıda verilerin ne zaman atlandığını her zaman bilmenizi sağlar.</li>
+</ul>
+<h4>6. Koşullu Biçimlendirme Seslendirici (Conditional Formatting Announcer)</h4>
+<ul>
+<li>Excel'in Koşullu Biçimlendirme (Conditional Formatting) kuralları tarafından dinamik olarak değiştirilen hücrelerin rengini, yazı tipi stilini ve arka plan gölgesini otomatik olarak okur.</li>
+<li>Yalnızca ham temel değer yerine size hücrenin gerçek görsel durumunu verir. Başlangıçta, hücreye odaklanıldığında "has conditional formatting, and some other minor details" duyurusunu yapar. Kapsamlı bilgi için NVDA E ve F olan ayrıntılı kısayol tuşu yapılandırmasını kullanın.</li>
 </ul>
 <h4>7. Daha iyi seçim duyurusu</h4>
-<p>hücre veya aralığın seçildiğini veya seçiminin kaldırıldığını okur.</p>
-<h4>8 Hücre izleyici:</h4>
+<p>Hücre veya aralığın seçilip seçilmediğini okur.</p>
+<h4>8 Hücre izleyicisi:</h4>
 <ul>
-<li><strong>Hücre İzleyici:</strong> Belirli hücreleri bellek yuvalarına eşlemek için komut yollarını kullanın. Atanmış sayısal yuvayı kullanarak istediğiniz zaman geri atlayabilir ve bunları okuyabilirsiniz.</li>
-<li><strong>Sürekli İzleme:</strong> Yuvalara atanan hücreler arka planda otomatik olarak izlenir. Excel bir yeniden hesaplama or hücre düzenleme tetiklerse, BOA yeni değeri anında duyurur. Komut yuvaları aracılığıyla manuel olarak açıp kapatın veya tümünü temizleyin.</li>
-<li><strong>Excel: Hücre İzleyici Pro Yükseltmeleri:</strong></li>
+<li><strong>Hücre İzleyicisi:</strong> Belirli hücreleri bellek yuvalarına eşlemek için komut yollarını kullanın. Atanan sayısal yuvayı kullanarak istediğiniz zaman geri dönebilir ve bunları okuyabilirsiniz.</li>
+<li><strong>Sürekli İzleme:</strong> Yuvalara atanan hücreler arka planda otomatik olarak izlenir. Excel yeniden hesaplama veya hücre düzenlemesi tetiklerse BOA yeni değeri anında seslendirir. Komut yuvaları aracılığıyla manuel olarak açıp kapatın veya tümünü temizleyin.</li>
+<li><strong>Excel: Hücre İzleyicisi Pro Yükseltmeleri:</strong> <ul>
 <li><strong>Yuva Yöneticisi İletişim Kutusu (<code>NVDA+E</code>, ardından <code>Alt+M</code>):</strong> Etkin olarak izlenen tüm hücrelerinizi listeleyen bir iletişim kutusu açar. Birine anında atlamak için <code>Enter</code> tuşuna basın.</li>
-<li><strong>Geri Atla (<code>NVDA+E</code>, ardından <code>\</code>):</strong> Bir yuvayı kontrol ettikten sonra sizi anında önceki çalışma hücrenize geri ışınlar.</li>
-<li><strong>Doğrudan Yuvaya Atlama (<code>Prefix + Alt</code> + <code>Yuva Numarası</code>):</strong> Öneki tamamen atlayıp atanmış bir hücre yuvasına anında atlayın.</li>
+<li><strong>Geri Dön (<code>NVDA+E</code>, ardından <code>\</code>):</strong> Bir yuvayı kontrol ettikten sonra sizi anında önceki çalışma hücrenize geri ışınlar.</li>
+<li><strong>Doğrudan Yuvaya Atla (<code>Prefix + Alt</code> + <code>Slot Number</code>):</strong> Atanan bir hücre yuvasına anında atlar.</li>
 </ul>
-<h4>9 Güçlü Düzenleyici</h4>
-<ul>
-<li><strong>Excel: Güçlü Düzenleyici (Erişilebilir Formül Düzenleyici):</strong> Devasa formülleri değiştirmek için kuralları tamamen değiştiren bir özellik.</li>
-<li><strong>Tek Dokunuş <code>NVDA+E</code>, ardından <code>F2</code>:</strong> Etkin hücrenin ham formül dizesini anında duyurur (veya "Formül yok" diye duyurur).</li>
-<li><strong>Çift Dokunuş <code>NVDA+E</code>, ardından <code>F2</code>:</strong> Devasa, iç içe geçmiş formülleri güvenle değiştirmek için tam erişilebilir, çok satırlı bir düzenleyici açar. Yerel <code>Enter</code> kolay okuma için satır sonları ekler ve <code>Ctrl+Enter</code> bunu Excel'e geri kaydeder.</li>
-<li><em>Güvenlik Denetimleri:</em> Sayfanızı bozmadan önce sözdizimi hatalarını güvenle yakalar ve bir formül bozulduğunda sizi anında uyarmak için hesaplama sonrası hataları (<code>#NAME?</code> veya <code>#DIV/0!</code>) saptar.</li>
+</li>
 </ul>
-<h4>10 Formül denetimi ve değerlendirme geliştirmeleri:</h4>
+<h4>9 Gelişmiş düzenleyici</h4>
 <ul>
-<li><strong>Excel: Formül Denetimi ve Değerlendirme:</strong> Etkileyenleri (Precedents) ve Etkilenenleri (Dependents) güvenilir bir şekilde izlemek için özel kısayollar (<code>NVDA+E</code>, ardından <code>Shift+P</code> ve <code>NVDA+E</code>, ardından <code>Shift+D</code>) eklendi. Ayrıca, Excel'in yerel "Formülü Değerlendir" iletişim kutusu artık tamamen erişilebilirdir; siz hesaplama adımlarında ilerlerken NVDA değerlendirilen sonuçları otomatik olarak okur!</li>
+<li><strong>Excel: Gelişmiş Düzenleyici (Erişilebilir Formül Düzenleyici):</strong> Devasa formülleri değiştirmek için tam anlamıyla ezber bozan bir araç.<ul>
+<li><strong>Tek Dokunuş <code>NVDA+E</code>, ardından <code>F2</code>:</strong> Etkin hücrenin ham formül dizesini anında seslendirir (veya "No formula" duyurusunu yapar).</li>
+<li><strong>Çift Dokunuş <code>NVDA+E</code>, ardından <code>F2</code>:</strong> Devasa, iç içe geçmiş formülleri güvenle değiştirmek için tamamen erişilebilir, çok satırlı bir düzenleyici açar. Yerel <code>Enter</code> tuşu kolay okuma için satır sonları ekler ve <code>Ctrl+Enter</code> formülü Excel'e geri kaydeder.</li>
+<li><em>Güvenlik Kontrolleri:</em> Sayfanızı bozmadan önce sözdizimi hatalarını güvenle yakalar ve bir formül bozulursa sizi anında uyarmak için hesaplama sonrası hataları (<code>#NAME?</code> veya <code>#DIV/0!</code> gibi) algılar.</li>
 </ul>
-<h3>PowerPoint Geliştirmeleri</h3>
-<h4>1. Erişilebilir Renk Seçiciler</h4>
+</li>
+</ul>
+<h4>10 Formül denetimi ve değerlendirme iyileştirmeleri:</h4>
 <ul>
-<li>PowerPoint'teki Özel Renk iletişim kutusunun kilidini açar.</li>
-<li>"Kırmızı", "Yeşil" ve "Mavi" düzenleme kutularını doğru bir şekilde tanımlar ve açıkça okur (<code>PowerPointRGBEdit</code> sınıfını geçersiz kılarak).</li>
-<li>Daha önce görünmeyen Hex giriş alanını eşler, böylece NVDA tam Hex renk değerini temiz bir şekilde okuyabilir.</li>
+<li><strong>Excel: Formül Denetimi ve Değerlendirme:</strong> Etkileyenleri (Precedents) ve Etkilenenleri (Dependents) güvenilir bir şekilde izlemek için özel kısayollar (<code>NVDA+E</code>, ardından <code>Shift+P</code> ve <code>NVDA+E</code>, ardından <code>Shift+D</code>) eklendi. Dahası, Excel'in yerel "Formülü Değerlendir" (Evaluate Formula) iletişim kutusu artık tamamen erişilebilir durumda; hesaplama adımlarında ilerledikçe NVDA değerlendirilen sonuçları otomatik olarak okur!</li>
+</ul>
+<h3>PowerPoint İyileştirmeleri</h3>
+<h4>1. Erişilebilir Renk Seçiciler (Accessible Color Pickers)</h4>
+<ul>
+<li>PowerPoint'teki Özel Renk (Custom Color) iletişim kutusunun kilidini açar.</li>
+<li>"Red", "Green" ve "Blue" düzenleme kutularını doğru şekilde tanımlar ve açıkça okur (<code>PowerPointRGBEdit</code> sınıfını geçersiz kılarak).</li>
+<li>NVDA'nın tam Hex renk değerini net bir şekilde okuyabilmesi için daha önce görünmez olan Hex giriş alanını eşler.</li>
 </ul>
 <h4>2. Standart Renk Izgarası Desteği</h4>
 <ul>
-<li>PowerPoint "Standart" renk altıgen ızgarasında gezinmek normalde "Grafik" veya sessizlik olarak okunur.</li>
-<li>BOA, altıgen üzerindeki yön tuşlarınızı takip eder ve gizli renk değerini sessizce alıp size gerçek zamanlı olarak duyurur (örneğin, "Renk #FF0000").</li>
+<li>PowerPoint "Standard" renk altıgen ızgarasında gezinmek normalde "Grafik" olarak okunur veya sessiz kalır.</li>
+<li>BOA altıgen üzerindeki ok tuşlarınızı izler, gizli renk değerini sessizce alır ve gerçek zamanlı olarak size seslendirir (örneğin, "Color #FF0000").</li>
 </ul>
 <h4>3 Toplu Slayt Düzenleyici:</h4>
 <ul>
-<li><strong>PowerPoint: Toplu Slayt Düzenleyici (Deneysel) (<code>NVDA+E</code>, ardından <code>X</code>):</strong> Excel özelliğine benzer şekilde, artık tamamen erişilebilir bir iletişim kutusu kullanarak birden fazla PowerPoint slaydını aynı anda anında yeniden sıralayabilir, taşıyabilir ve düzenleyebilirsiniz.</li>
+<li><strong>PowerPoint: Toplu Slayt Düzenleyici (Deneysel) (<code>NVDA+E</code>, ardından <code>X</code>):</strong> Excel özelliğine benzer şekilde, artık tamamen erişilebilir bir iletişim kutusu kullanarak birden çok PowerPoint slaydını tek seferde anında yeniden sıralayabilir, taşıyabilir ve düzenleyebilirsiniz.</li>
 </ul>
-<h4>4 Slayt düzen çözümleyici</h4>
+<h4>4 Slayt düzeni analizörü</h4>
 <ul>
-<li><strong>PowerPoint: Slayt Düzen Çözümleyici (Deneysel) (<code>NVDA+E</code>, ardından <code>L</code>):</strong> Tamamen sorunsuz ve duyarlı bir ekran okuyucu deneyimi sağlamak amacıyla, uzamsal düzenini ve erişilebilirlik kısıtlamalarını anlamak için şu anda etkin olan slaydınızı anında tarar. Yani burada, Excel'in sayfa düzen çözümleyicisine benzer şekilde geçerli slayt hakkında ayrıntılar alacaksınız.</li>
+<li><strong>PowerPoint: Slayt Düzeni Analizörü (Deneysel) (<code>NVDA+E</code>, ardından <code>L</code>):</strong> Tamamen sorunsuz ve duyarlı bir ekran okuyucu deneyimi sağlamak amacıyla uzamsal düzenini ve erişilebilirlik kısıtlamalarını anlamak için o anda etkin olan slaydınızı anında tarar. Yani burada, Excel'in sayfa düzeni analizörüne benzer şekilde geçerli slayt hakkında ayrıntılar alırsınız.</li>
 </ul>
-<h4>5 Tam Belge [PPT] Çözümleyici</h4>
+<h4>5 Tam Belge [PPT] analizörü</h4>
 <ul>
-<li><strong>PowerPoint: Tam Belge Çözümleyici (Deneysel) (<code>NVDA+E</code>, ardından <code>D</code>):</strong> NVDA'nın konuşma motorunu dondurmadan tüm bir sununun haritasını çıkaran son derece gelişmiş, arka planda işlenen bir erişilebilirlik aracıdır. Derinlemesine gezilebilir bir Sanal İçindekiler Tablosu sağlar, Okuma Sırası Uyuşmazlıklarını (Görsel Sıraya Karşı Z Sırası) saptar, "Metin Duvarı" slaytlarını işaretler ve SmartArt ile Veri Tabloları gibi karmaşık nesnelerin haritasını çıkarır.</li>
+<li><strong>PowerPoint: Tam Belge Analizörü (Deneysel) (<code>NVDA+E</code>, ardından <code>D</code>):</strong> NVDA'nın konuşma motorunu dondurmadan tüm sunumu haritalayan son derece gelişmiş, arka planda işlenen bir erişilebilirlik aracıdır. Derinlemesine gezilebilir bir Sanal İçindekiler Tablosu sağlar, Okuma Sırası Uyuşmazlıklarını (Görsel Sıra ile Z-Sırası karşılaştırması) algılar, "Metin Duvarı" (Wall of Text) slaytlarını işaretler ve SmartArt ile Veri Tabloları gibi karmaşık nesneleri haritalar.</li>
 </ul>
-<h4>6 Şekil hareketi [ayarlama] geliştirmeleri:</h4>
+<h4>6 şekil hareketi [ayarlama] iyileştirmeleri:</h4>
 <ul>
-<li><strong>PowerPoint: Şekil Hareketi Ses Modu (Deneysel):</strong> PowerPoint tuvaline 3B Uzamsal Ses ipuçları getirir. Bir nesneyi hareket ettirirken yönünü ve sınır limitlerini gösteren işitsel geri bildirim sağlayarak uzamsal farkındalığı büyük ölçüde artırır.</li>
+<li><strong>PowerPoint: Şekil Hareketi Ses Modu (Deneysel):</strong> PowerPoint tuvaline 3B Uzamsal Ses ipuçları getirir. Bir nesneyi hareket ettirirken yönünü ve sınır limitlerini belirten işitsel geri bildirim sağlayarak uzamsal farkındalığı büyük ölçüde artırır.</li>
 </ul>
-<h3>Word Geliştirmeleri:</h3>
-<h4>1. Paul'un word access eklentisinden esinlenen ve türetilen Belge Çözümleyici:</h4>
+<h3>Word İyileştirmeleri:</h3>
+<h4>1. Paul'ün word access eklentisinden ilham alan ve türetilen Belge Analizörü:</h4>
 <ul>
-<li><strong>Word: Belge Çözümleyici (<code>NVDA+E</code>, ardından <code>D</code>):</strong> Word belgenizin yapısal genel bakışını anında ekrana getirin. <em>(Paul'e özel bir teşekkür ve kredi notu: Bu özellik, onun harika "Word Access" eklentisinden doğrudan ilham almıştır. Bu alandaki temel çalışması için ona derinden minnettarız!)</em></li>
+<li><strong>Word: Belge Analizörü (<code>NVDA+E</code>, ardından <code>D</code>):</strong> Word belgenizin yapısal genel görünümünü anında açın. <em>(Paul'e özel bir takdir ve teşekkür notu: Bu özellik doğrudan onun harika "Word Access" eklentisinden ilham almıştır. Bu alandaki temel çalışmaları için kendisine derinden minnettarız!)</em></li>
 </ul>
-<h4>2 Biçimlendirme Denetçisi</h4>
+<h4>2. Biçimlendirme Denetçisi</h4>
 <ul>
-<li><strong>Word: Biçimlendirme Denetçisi (<code>NVDA+E</code>, ardından <code>F</code>):</strong> Görsel standartları sağlamak için Word belgenizi biçimlendirme tutarsızlıkları açısından denetler.</li>
+<li><strong>Word: Biçimlendirme Denetçisi (<code>NVDA+E</code>, ardından <code>F</code>):</strong> Görsel standartları sağlamak için Word belgenizi biçimlendirme tutarsızlıklarına karşı tarar.</li>
 </ul>
-<h4>3 Dipnot okuyucu:</h4>
+<h4>3. Dipnotlar, Sonnotlar ve Açıklamalar Motoru (Footnotes, Endnotes &amp; Comments Engine)</h4>
+<p>Hem modern Microsoft 365 (UIA) hem de klasik Word genelinde Word açıklamaları için birleşik bir okuma, göz atma ve düzenleme sistemi.</p>
 <ul>
-<li><strong>Word: Otomatik Dipnot Duyurucusu:</strong> Özel BOA ayarlarınıza bağlı olarak dipnotlar artık okurken satır içi olarak otomatik olarak duyurulacaktır. <em>(Not: Sonnotlar ve açıklamalar için destek gelecekteki bir sürümde planlanmaktadır).</em></li>
+<li><strong>Karakter ve Sözcük Gezinme Modu:</strong> BOA Ayarlarında <strong>Dipnotları</strong>, <strong>Sonnotları</strong> ve <strong>Açıklamaları</strong> bağımsız olarak yapılandırın (<code>Default NVDA behavior</code>, <code>Announce content (speech only)</code> veya <code>Announce content with acoustic earcons (beeps)</code>). Dipnotlar varsayılan olarak satır içi okunur; isteğe bağlı hafif tonlar (<strong>600 Hz</strong> açılış / <strong>400 Hz</strong> kapanış) ek açıklama içeriğini ana metinden ayırır ve açıklama eklenmiş bir ifade içinde hareket etmek tekrarlayan duyuruları önler.</li>
+<li><strong>Sürekli Okuma ve Tümünü Oku (Say All) Modu:</strong> <strong>Tümünü Oku (Say All)</strong>, satır, paragraf ve bölüm okuma sırasında isteğe bağlı olarak dipnotları, sonnotları ve açıklamaları satır içi seslendirin (varsayılan olarak <code>Off</code> veya dipnotlar, sonnotlar, etkin açıklamalar ve çözümlenmiş açıklamaları yoksayma için ayrı onay kutularıyla <code>Speech only</code> ya da <code>Speech with acoustic earcons</code> seçeneğine geçin). Zengin notlar iç içe geçmiş listeleri, köprüleri, tabloları, resimleri, grafikleri, gömülü nesneleri ve denklemleri sırayla sorunsuz bir şekilde okur.</li>
+<li><strong>İsteğe Bağlı İnceleme ve Akıllı Yönlendirme (<code>NVDA+E</code>, ardından <code>N</code>, <code>Shift+N</code>, <code>C</code>):</strong><ul>
+<li><strong>Tek Dokunuş:</strong> İmlecinizdeki dipnotu (<code>N</code>), sonnotu (<code>Shift+N</code>) veya açıklamayı (<code>C</code>) seslendirir—açıklamalar için yazar, çözümlenme durumu, yanıt sayısı ve en son yanıt dahil.</li>
+<li><strong>Çift Dokunuş (<code>&lt; 0.5 s</code>):</strong><ul>
+<li><strong>Düz Metin Notlar:</strong> 4 sütunlu genel bakış (<code>Mark / Index</code>, <code>Contents</code>, <code>Page</code>, <code>Preview</code>) veya <strong><code>Page X</code> Klasör Ağacı Görünümü</strong> (<code>Alt+V</code>) ile <strong>Not Düzenleyiciyi</strong> açar ve düz metni düzenleyip kaydetmenize (<code>Alt+S</code> / <code>Ctrl+S</code>) olanak tanır.</li>
+<li><strong>Karmaşık Notlar (Zengin Not Tarayıcısı):</strong> Tablolar, resimler, grafikler, denklemler, listeler, bağlantılar veya alanlar içeren notlar, tıklanabilir bağlantıları ve yapılandırılmış tabloları koruyarak gezilebilir bir <strong>Tarama Modu görüntüleyicisinde</strong> (NVDA 2026.3+ sürümünde; eski sürümlerde sorunsuz bir şekilde Not Düzenleyiciye geri döner) açılır. <strong><code>Alt+W</code></strong> (<em>Edit in Word</em>), <strong><code>Alt+P</code> / <code>Alt+N</code></strong> (<em>Previous / Next Note</em>, 2+ not olduğunda), <strong><code>Alt+L</code></strong> (<em>All Notes List</em>), <strong><code>Alt+E</code></strong> (<em>Edit Plain Text</em>, yalnızca düz notlar için), <strong><code>Alt+C</code></strong> (<em>Copy</em>) veya <strong><code>Escape</code></strong> (<em>Close</em>) tuşlarını kullanın.</li>
+<li><strong>Açıklamalar:</strong> 3 sütunlu bir liste (<code>Author</code>, <code>Status</code>, <code>Comment Preview</code>) veya <strong>Açıklama ve Yanıtlar Ağacı Görünümü</strong> (<code>Alt+V</code>), düzenlenebilir açıklama kutusu (<code>Alt+S</code> / <code>Ctrl+S</code>) ve salt okunur yanıtlar paneli ile <strong>Açıklama Düzenleyici ve Konu Görüntüleyiciyi</strong> açar.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Sayfa ve Taşma Raporlaması + Güvenlik Koruması:</strong> Hem ana metin başvuru sayfasını hem de bir dipnotun başka bir sayfaya taşıp taşmadığını veya bir sonnot gövdesinin nerede göründüğünü gösterir. Gömülü tabloların, resimlerin, bağlantıların veya denklemlerin yanlışlıkla silinmesini önlemek için zengin notlarda düz metin düzenleme güvenli bir şekilde engellenmiştir—bunun yerine sizi <strong>Edit in Word (<code>Alt+W</code>)</strong> seçeneğine yönlendirir.</li>
+<li><strong>Word'de Düzenle ve Dönüş Çapası (<code>NVDA+E</code>, ardından <code>\</code>):</strong> Not Tarayıcısında veya Not Düzenleyicide <strong>Edit in Word (<code>Alt+W</code>)</strong> seçeneğini belirlemek doğrudan Word'ün dipnot/sonnot bölmesine atlar ve satırı net bir şekilde okur. Düzenleme bittiğinde, ana belgedeki tam kayıtlı yerinize doğrudan dönmek ve geri yüklenen satırı duymak için <strong><code>NVDA+E</code>, ardından <code>\</code></strong> tuşlarına basın.</li>
+<li><strong>İletişim Kutusu Klavye Kısayolları:</strong> Not ve Açıklama Düzenleyicilerinin içinde, Sunum Görünümüne (<code>List view</code> / <code>Tree view</code>) atlamak için <strong><code>Alt+V</code></strong>, Notlar/Açıklamalar listesi veya ağacı ile metin düzenleyici arasında geçiş yapmak için <strong><code>Ctrl+Tab</code> veya <code>F6</code></strong>, Biçimlendirilmiş Göz Atmayı (Browse Formatted) açmak için <strong><code>Alt+B</code></strong>, kaydetmek için <strong><code>Alt+S</code> veya <code>Ctrl+S</code></strong> ve iptal etmek/kapatmak için <strong><code>Escape</code></strong> tuşuna basın.</li>
+<li><strong>Özelleştirilebilir Hareketler:</strong> Tüm isteğe bağlı komut dosyaları NVDA'nın Girdi Hareketleri iletişim kutusunda <code>BOA (Better Office Accessibility)</code> altında doğrudan atanabilir.</li>
+</ul>
+<h4>4. Belge Öğeleri Ayrıştırıcı (<code>NVDA+E</code>, ardından <code>E</code>)</h4>
+<p>NVDA'yı dondurmadan belge öğelerini taramak, keşfetmek, gezinmek ve değiştirmek için engellemesiz bir Word çalışma istasyonu.</p>
+<ul>
+<li><strong>20 Öğe Türü (<code>Alt+E</code>):</strong> <strong>Açıklamalar</strong>, <strong>Düzeltmeler (Değişiklikleri İzle)</strong>, <strong>Dipnotlar</strong>, <strong>Sonnotlar</strong>, <strong>Yer İşaretleri</strong>, <strong>Başlıklar / Üst Başlıklar</strong>, <strong>Tablolar</strong>, <strong>Köprüler</strong>, <strong>Alanlar</strong>, <strong>Form Alanları</strong>, <strong>İçerik Denetimleri</strong>, <strong>Çizim Şekilleri (Kayan)</strong>, <strong>Satır İçi Şekiller (Metin Katmanı)</strong>, <strong>Çerçeveler</strong>, <strong>Bölümler</strong>, <strong>Yazım Hataları</strong>, <strong>Dilbilgisi Hataları</strong>, <strong>Matematik Denklemleri</strong>, <strong>Alıntılar ve Kaynakça</strong> ile <strong>Resim Yazıları (Şekiller ve Tablolar)</strong> öğelerini inceleyin.</li>
+<li><strong>5 Arama Kapsamı (<code>Alt+S</code>) ve Artımlı Yükleme:</strong> <strong>Seçim / İmleç Alanı</strong> (veya çevreleyen paragraf), <strong>Tüm Belge</strong>, <strong>Geçerli Sayfa</strong>, <strong>İmleçten Belgenin Sonuna</strong> veya <strong>Belgenin Başından İmlece</strong> kapsamlarını tarayın. Büyük belgeler duyarlı gruplar halinde taranır ve isteğe bağlı olarak ek öğeleri getirmek için <strong>Load More (<code>Alt+L</code>)</strong> düğmesi sunar.</li>
+<li><strong>Liste Görünümü ve Akıllı Ağaç Görünümü (<code>Alt+V</code>):</strong> Word'ü yeniden taramadan düz <strong>List view</strong> ve türe duyarlı <strong>Tree view</strong> arasında anında geçiş yapın—Başlıklar için iç içe H1–H9 anahat düzeyleri, Dipnotlar/Sonnotlar için taşma rozetli <code>Page X</code> çapa klasörleri, Açıklamalar için genişletilebilir yanıtlara sahip Etkin ve Çözümlenmiş klasörleri, Alıntılar için Doğrulanmış ve Çözümlenmemiş kaynakça durumu, Şekiller için Eksik Alternatif Metin ve Alternatif Metni Var / Metin Kutuları, Tablolar için Düzenli ve Düzensiz yapı ile Düzeltmeler, Köprüler, Yer İşaretleri, Resim Yazıları, Alanlar, İçerik Denetimleri ve Denklemler için gruplandırılmış kategoriler dahil.</li>
+<li><strong>Zengin Meta Veri Önizlemesi (<code>Alt+P</code>):</strong> Öğeye özgü ayrıntıları bir bakışta okuyun—doğrusal Matematik Denklemleri ve çevreleyen bağlam, Alıntılar için kaynakça kaynağı doğrulaması ve cümle bağlamı, Resim Yazıları için bitişik şekil/tablo kontrolleri, Bölüm sayfa yapısı (cm cinsinden kenar boşlukları, kağıt boyutu, yönlendirme, kesme türü), Form Alanı durumu/yardım istemleri, İçerik Denetimi türleri ve işaretli durumları, Şekil/Çerçeve boyutları, yazım önerileri ve dilbilgisi hataları için Microsoft Düzenleyici inceleme rehberliği gibi.</li>
+<li><strong>Yerinde Eylemler ve Kısayollar:</strong><ul>
+<li><strong>Gezinme ve Okuma:</strong> <strong><code>Enter</code></strong> veya <strong><code>Alt+G</code></strong> (Word'deki öğeye <em>Go To</em> veya Ağaç Görünümünde klasörü aç/kapat), <strong><code>Ctrl+Tab</code> / <code>F6</code></strong> (filtreler ve sonuçlar arasında geçiş yap), <strong><code>Space</code></strong> (tam metni/klasör durumunu seslendir), <strong><code>Ctrl+Space</code></strong> (en son açıklama yanıtını seslendir), <strong><code>Alt+C</code></strong> (<em>Copy All</em> özeti), <strong><code>Escape</code></strong> (<em>Close</em>).</li>
+<li><strong>Düzenleme ve Eylemler:</strong> <strong><code>Alt+O</code> / <code>Ctrl+O</code></strong> (<em>Open Link</em>), <strong><code>Alt+N</code> / <code>F2</code></strong> (<em>Rename Bookmark</em>), <strong><code>Alt+A</code></strong> (yazım düzeltmesini <em>Apply</em> veya düzeltmeyi <em>Accept</em>), <strong><code>Alt+J</code></strong> (düzeltmeyi <em>Reject</em>), <strong><code>Alt+T</code> / <code>Ctrl+T</code></strong> (şekillerde <em>Edit Alt Text</em>), <strong><code>Alt+R</code></strong> (açıklamaya <em>Reply</em>), <strong><code>Alt+M</code> / <code>Ctrl+M</code></strong> (açıklamalarda veya düz dipnotlarda/sonnotlarda <em>Modify Text</em>), <strong><code>Alt+U</code> / <code>Ctrl+U</code></strong> (açıklamalarda <em>Modify Author</em>) ve <strong><code>Alt+D</code> / <code>Delete</code></strong> (desteklenen öğeleri <em>Delete</em> veya düzeltmeler için reddetme onayı).</li>
+</ul>
+</li>
 </ul>
 <h3>Altyapı ve Teknik Mekanizmalar</h3>
-<h4>Komut Öneki Modu</h4>
-<p>Diğer NVDA eklentileriyle tuş vuruşu çakışmalarını önlemek için BOA, bir <strong>Komut Öneki Modu</strong> kullanır:
-1. Komut Moduna girmek için etkinleştirme kısayoluna basın. Tiz bir sinyal sesi duyacaksınız. Varsayılan değer NVDA artı E'dir.
-2. Belirli bir özelliği tetiklemek için ikincil bir tuşa basın.
-3. Geçersiz bir tuşa basarsanız bir hata sinyal sesi duyarsınız.</p>
+<h4>Komut Ön Eki Modu (The Command Prefix Mode)</h4>
+<p>Diğer NVDA eklentileriyle tuş vuruşu çakışmalarını önlemek için BOA bir <strong>Komut Ön Eki Modu</strong> kullanır:</p>
+<ol>
+<li>Komut Moduna girmek için etkinleştirme kısayol tuşuna basın. Tiz bir bip sesi duyacaksınız. Varsayılan NVDA artı E'dir.</li>
+<li>Belirli bir özelliği tetiklemek için ikincil bir tuşa basın.</li>
+<li>Geçersiz bir tuşa basarsanız bir hata bip sesi duyacaksınız.</li>
+</ol>
 <h4>Özelleştirme ve Ayarlar Paneli</h4>
 <ul>
-<li>BOA özellikleri tamamen modülerdir ve istendiği zaman etkinleştirilebilir veya devre dışı bırakılabilir. Ayrı özellikleri açıp kapatmak için <code>NVDA Menüsü -&gt; Tercihler -&gt; Ayarlar -&gt; BOA Office Enhancements</code> yoluna gidin.</li>
-<li><strong>Akıllı Hızlandırıcı Tuşlar:</strong> Paneldeki her bir ayar, matematiksel olarak benzersiz bir <code>Alt+Tuş</code> hızlandırıcı kısayoluna sahiptir. Örneğin, Excel grubuna anında geçmek için <code>Alt+E</code>, PowerPoint için <code>Alt+P</code> ve Word için <code>Alt+W</code> tuşlarına basın.</li>
-<li>Ayarlar, bağımsız bir JSON dosyasına (<code>boa_settings.json</code>) güvenli bir şekilde kaydedilir, böylece ana NVDA yapılandırmanızın asla bozulmaması sağlanır.</li>
-<li>Gelecekte Microsoft Office resmi olarak bir erişilebilirlik hatasını düzeltirse, eklentinin geri kalan işlevlerini kaybetmeden BOA'nın ilgili geçersiz kılma kancasını (override hook) güvenle devre dışı bırakabilirsiniz.</li>
-<li><strong>Girdi Hareketleri Özelleştirmesi:</strong> Tüm Office uygulamalarındaki tüm özellikler, yerel NVDA Girdi Hareketleri iletişim kutusuna açıkça sunulmuştur; bu da size her klavye kısayolunu özelleştirme konusunda tam özgürlük sağlar.</li>
+<li>BOA özellikleri tamamen modülerdir ve istendiği zaman etkinleştirilebilir veya devre dışı bırakılabilir. Tek tek özellikleri açmak veya kapatmak için <code>NVDA Menu -&gt; Preferences -&gt; Settings -&gt; BOA Office Enhancements</code> yoluna gidin.</li>
+<li><strong>Akıllı Hızlandırıcı Tuşlar:</strong> Paneldeki her bir ayar, matematiksel olarak benzersiz bir <code>Alt+Key</code> hızlandırıcı kısayoluna sahiptir. Örneğin, Excel grubuna anında atlamak için <code>Alt+E</code>, PowerPoint için <code>Alt+P</code> ve Word için <code>Alt+W</code> tuşlarına basın.</li>
+<li>Ayarlar bağımsız bir JSON dosyasına (<code>boa_settings.json</code>) güvenli bir şekilde kaydedilir, böylece temel NVDA yapılandırmanızın asla bozulmaması sağlanır.</li>
+<li>Microsoft Office gelecekte bir erişilebilirlik hatasını resmi olarak düzeltirse, eklentinin geri kalan işlevselliğini kaybetmeden BOA'nın belirli geçersiz kılma kancasını güvenli bir şekilde devre dışı bırakabilirsiniz.</li>
+<li><strong>Girdi Hareketleri Özelleştirmesi:</strong> Tüm Office uygulamalarındaki tüm özellikler yerel NVDA Girdi Hareketleri iletişim kutusunda açıkça kullanıma sunulmuştur ve her klavye kısayolunu özelleştirmeniz için size tam özgürlük tanır.</li>
 </ul>
 <h4>Güvenlik ve Entegrasyon Sınırları</h4>
 <ul>
-<li>Pano enjeksiyonları, diğer uygulamalara veri sızmasını önlemek amacıyla pencere ön plan işlem kimliklerini (PID) kesin bir şekilde doğrular.</li>
-<li>Bazı özel kısayol tuşları, NVDA'nın Girdi Hareketleri iletişim kutusunda "Better Office Accessibility" kategorisi altında tamamen sunulmuştur.</li>
+<li>Pano enjeksiyonları, verilerin diğer uygulamalara sızmasını önlemek için pencere ön plan işlem kimliklerini (process IDs) sıkı bir şekilde doğrular.</li>
+<li>Excel, Word ve PowerPoint genelindeki özel kısayol tuşları, NVDA'nın Girdi Hareketleri iletişim kutusunda <code>"BOA (Better Office Accessibility)"</code> kategorisi altında sunulur.</li>
 </ul>
 <hr />
 <h2>📋 Gereksinimler</h2>
 <ul>
-<li><strong>NVDA:</strong> Sürüm 2026.1.0 veya üzeri.</li>
-<li><strong>Uygulamalar:</strong> Microsoft Excel ve Microsoft PowerPoint.</li>
+<li><strong>NVDA:</strong> Sürüm 2026.1.0 veya üzeri (2026.3.1 sürümüne kadar test edilmiştir).</li>
+<li><strong>Uygulamalar:</strong> Microsoft Excel, Microsoft Word ve Microsoft PowerPoint.</li>
 </ul>
 <hr />
 <h2>💾 Kurulum</h2>
 <ol>
-<li>En son <code>.nvda-addon</code> sürüm dosyasını indirin veya yerel NVDA Eklenti Mağazası'nda bulun.</li>
-<li>Dosyadan yüklüyorsanız, dosyayı açın veya <code>NVDA Eklenti Mağazası -&gt; Harici dosyadan yükle</code> seçeneğini kullanın.</li>
+<li>En son <code>.nvda-addon</code> sürüm dosyasını indirin veya yerel NVDA Eklenti Mağazası içinde bulun.</li>
+<li>Dosyadan kurulum yapıyorsanız dosyayı açın veya <code>NVDA's Add-on Store -&gt; Install from external file</code> seçeneğini kullanın.</li>
 <li>NVDA'yı yeniden başlatın.</li>
 </ol>
 <hr />
-<h2>🛠️ Değişiklik Günlüğü</h2>
-<h3>Version 2.0.1</h3>
-<h4>Kullanıcı Deneyimi/Arayüz İyileştirmeleri</h4>
+<h2>🛠️ Değişiklik Günlüğü (Changelog)</h2>
+<h3>Sürüm 3.0.0</h3>
+<h4>Yeni Özellikler</h4>
 <ul>
-<li><strong>Sekmeli Ayarlar İletişim Kutusu:</strong> BOA Ayarlar Paneli, <code>wx.Notebook</code> kullanılarak erişilebilir sekmeler (&amp;Excel, &amp;Word ve &amp;PowerPoint) halinde yeniden düzenlendi; bu sayede ekran okuyucu gezintisi büyük ölçüde kolaylaştı ve uzun kaydırma listeleri ortadan kalktı. <code>Alt+E</code>, <code>Alt+W</code>, <code>Alt+P</code> veya standart <code>Ctrl+PageDown</code>/<code>Ctrl+PageUp</code> kısayollarını kullanarak sekmeler arasında hızlıca geçiş yapabilirsiniz.</li>
-<li><strong>NVDA 2026.2 Uyumluluğu:</strong> NVDA 2026.2 için test edildi ve onaylandı.</li>
+<li><strong>Word: Belge Öğeleri Ayrıştırıcı (<code>NVDA+E</code>, ardından <code>E</code>):</strong> Açıklamalar, İzlenen Düzeltmeler, Dipnotlar, Sonnotlar, Yer İşaretleri, Başlıklar, Tablolar, Köprüler, Alanlar, Form Alanları, İçerik Denetimleri, Kayan ve Satır İçi Şekiller, Çerçeveler, Bölümler, Yazım Hataları, Dilbilgisi Hataları, Matematik Denklemleri, Alıntılar ve Kaynakça ile Resim Yazıları dahil olmak üzere <strong>20 Word belge öğesi türünü</strong> taramak, göz atmak ve düzenlemek için hızlı, duyarlı bir çalışma istasyonu. 5 arama kapsamı, toplu yükleme (<strong>Load More</strong>, <code>Alt+L</code>), zengin önizlemeler ve yerinde eylemler (öğeye atlama, bağlantıları açma, yer işaretlerini yeniden adlandırma, yazım düzeltmelerini uygulama, alternatif metni düzenleme, açıklamaları yanıtlama/düzenleme ve düzeltmeleri kabul etme/reddetme) içerir.</li>
+<li><strong>Word: Dipnotlar, Sonnotlar ve Açıklamalar Motoru (<code>NVDA+E</code>, ardından <code>N</code>, <code>Shift+N</code>, <code>C</code>, <code>\</code>):</strong><ul>
+<li><strong>Ayrı Karakter ve Sürekli Okuma:</strong> Dipnotların, Sonnotların ve Açıklamaların karakter/sözcük gezinmesi sırasında mı, Tümünü Oku (Say All) / satır / paragraf okuma sırasında mı yoksa her ikisinde de mi okunacağını seçin—isteğe bağlı hafif çerçeveleme tonları (<strong>600 Hz</strong> başlangıç / <strong>400 Hz</strong> bitiş) ve çözümlenmiş açıklamaları yoksayma denetimleriyle birlikte.</li>
+<li><strong>İsteğe Bağlı Okuma ve Akıllı Görüntüleyiciler:</strong> İmlecinizdeki tüm ayrıntıları duymak için <code>N</code> (dipnot), <code>Shift+N</code> (sonnot) veya <code>C</code> (açıklama) tuşuna tek dokunun; düz notları düzenlemek, açıklama konularını yönetmek veya NVDA 2026.3+ sürümünde erişilebilir <strong>Browse Mode</strong> görüntüleyicisinde zengin notlara (tablolar, resimler, denklemler, listeler ve bağlantılar içeren) göz atmak için çift dokunun.</li>
+<li><strong>Sayfa Taşması ve Güvenli Düzenleme:</strong> Dipnotların ve sonnotların sayfalar arasında nerede durduğunu veya taştığını gösterir, karmaşık notları yanlışlıkla düz metin üzerine yazmalardan korur ve Word'e atlamanıza (<strong>Edit in Word</strong>, <code>Alt+W</code>) ve <code>NVDA+E</code>, ardından <code>\</code> ile doğrudan tam okuma noktanıza geri dönmenize olanak tanır.</li>
+<li><strong>Özelleştirilebilir Hareketler:</strong> Tüm komutlara NVDA'nın Girdi Hareketleri iletişim kutusunda <code>BOA (Better Office Accessibility)</code> altında özel kısayollar atanabilir.</li>
+</ul>
+</li>
+<li><strong>Liste Görünümü ve Ağaç Görünümü Sunumları (<code>Alt+V</code>):</strong> Öğeler Ayrıştırıcı, Not Düzenleyici (<code>Page X</code> klasörleri) ve Açıklama Düzenleyici (açıklama yanıt konuları) genelinde hatırlanan bir <strong>List view / Tree view</strong> geçişi eklendi; <code>Ctrl+Tab</code> / <code>F6</code> bölme geçişi ve görünümler güncellendiğinde sıfır odak atlaması ile birlikte.</li>
+</ul>
+<h4>UX/UI ve Uyumluluk İyileştirmeleri</h4>
+<ul>
+<li><strong>Genişletilmiş Word Ayarlar Sekmesi:</strong> Eski tek dipnot açılır menüsü; Öğeler Ayrıştırıcı, türe göre karakter/sözcük gezinmesi, Say All sürekli okuma, açıklama filtreleme ve isteğe bağlı kısayol tuşları için ayrı ayarlarla değiştirildi—önceki BOA ayarlarınızı otomatik olarak korur.</li>
+<li><strong>Geliştirilmiş Word 365 ve Klasik Word Güvenilirliği:</strong> Özelliklerin hem Modern Microsoft 365 hem de Klasik Word'de tutarlı bir şekilde çalışması için <strong>Belge Analizörü</strong> ve açıklama okuma genelinde Word belge erişimi güçlendirildi.</li>
+<li><strong>NVDA 2026.3.1 Desteği:</strong> NVDA 2026.3.1 için uyumluluk test edildi ve güncellendi.</li>
+</ul>
+<h3>Sürüm 2.0.1</h3>
+<h4>UX/UI İyileştirmeleri</h4>
+<ul>
+<li><strong>Sekmeli Ayarlar İletişim Kutusu: [Vision Assistant Pro'dan ilham alınmıştır]</strong> BOA Ayarlar Paneli, <code>wx.Notebook</code> kullanılarak erişilebilir sekmeler (&amp;Excel, &amp;Word ve &amp;PowerPoint) halinde yeniden düzenlendi; bu da ekran okuyucu gezinmesini büyük ölçüde iyileştirdi ve uzun kaydırma listelerini ortadan kaldırdı.</li>
+<li><strong>NVDA 2026.2 Uyumluluğu:</strong> NVDA 2026.2 için uyumluluk test edildi ve sağlandı.</li>
 </ul>
 <h3>Sürüm 2.0.0</h3>
 <h4>Yeni Özellikler</h4>
 <ul>
-<li><strong>PowerPoint: Tam Belge Çözümleyici (Deneysel) (<code>NVDA+E</code>, ardından <code>D</code>):</strong> NVDA'nın konuşma motorunu dondurmadan tüm bir sununun haritasını çıkaran son derece gelişmiş, arka planda işlenen bir erişilebilirlik aracıdır. Derinlemesine gezilebilir bir Sanal İçindekiler Tablosu sağlar, Okuma Sırası Uyuşmazlıklarını (Görsel Sıraya Karşı Z Sırası) saptar, "Metin Duvarı" slaytlarını işaretler ve SmartArt ile Veri Tabloları gibi karmaşık nesnelerin haritasını çıkarır.</li>
-<li><strong>PowerPoint: Slayt Düzen Çözümleyici (Deneysel) (<code>NVDA+E</code>, ardından <code>L</code>):</strong> Tamamen sorunsuz ve duyarlı bir ekran okuyucu deneyimi sağlamak amacıyla, uzamsal düzenini ve erişilebilirlik kısıtlamalarını anlamak için şu anda etkin olan slaydınızı anında tarar. Yani burada, Excel'in sayfa düzen çözümleyicisine benzer şekilde geçerli slayt hakkında ayrıntılar alacaksınız.</li>
-<li><strong>PowerPoint: Toplu Slayt Düzenleyici (Deneysel) (<code>NVDA+E</code>, ardından <code>X</code>):</strong> Excel özelliğine benzer şekilde, artık tamamen erişilebilir bir iletişim kutusu kullanarak birden fazla PowerPoint slaydını aynı anda anında yeniden sıralayabilir, taşıyabilir ve düzenleyebilirsiniz.</li>
-<li><strong>PowerPoint: Şekil Hareketi Ses Modu (Deneysel):</strong> PowerPoint tuvaline 3B Uzamsal Ses ipuçları getirir. Bir nesneyi hareket ettirirken yönünü ve sınır limitlerini gösteren işitsel geri bildirim sağlayarak uzamsal farkındalığı büyük ölçüde artırır. Belirtildiği gibi bu özellik deneyseldir; iyileştirilmesi için geri bildirimler beklenmektedir.</li>
-<li><strong>Word: Biçimlendirme Denetçisi (<code>NVDA+E</code>, ardından <code>F</code>):</strong> Görsel standartları sağlamak için Word belgenizi biçimlendirme tutarsızlıkları açısından denetler.</li>
-<li><strong>Word: Belge Çözümleyici (<code>NVDA+E</code>, ardından <code>D</code>):</strong> Word belgenizin yapısal genel bakışını anında ekrana getirin. <em>(Paul'e özel bir teşekkür ve kredi notu: Bu özellik, onun harika "Word Access" eklentisinden doğrudan ilham almıştır. Bu alandaki temel çalışması için ona derinden minnettarız!)</em></li>
-<li><strong>Word: Otomatik Dipnot Duyurucusu:</strong> Özel BOA ayarlarınıza bağlı olarak dipnotlar artık okurken satır içi olarak otomatik olarak duyurulacaktır. <em>(Not: Sonnotlar ve açıklamalar için destek gelecekteki bir sürümde planlanmaktadır).</em></li>
-<li><strong>Excel: Güçlü Düzenleyici (Erişilebilir Formül Düzenleyici):</strong> Devasa formülleri değiştirmek için kuralları tamamen değiştiren bir özellik.</li>
-<li><strong>Tek Dokunuş <code>NVDA+E</code>, ardından <code>F2</code>:</strong> Etkin hücrenin ham formül dizesini anında duyurur (veya "Formül yok" diye duyurur).</li>
-<li><strong>Çift Dokunuş <code>NVDA+E</code>, ardından <code>F2</code>:</strong> Devasa, iç içe geçmiş formülleri güvenle değiştirmek için tam erişilebilir, çok satırlı bir düzenleyici açar. Yerel <code>Enter</code> kolay okuma için satır sonları ekler ve <code>Ctrl+Enter</code> bunu Excel'e geri kaydeder.</li>
-<li><em>Güvenlik Denetimleri:</em> Sayfanızı bozmadan önce sözdizimi hatalarını güvenle yakalar ve bir formül bozulduğunda sizi anında uyarmak için hesaplama sonrası hataları (<code>#NAME?</code> veya <code>#DIV/0!</code>) saptar.</li>
-<li><strong>Excel: Formül Denetimi ve Değerlendirme:</strong> Etkileyenleri (Precedents) ve Etkilenenleri (Dependents) güvenilir bir şekilde izlemek için özel kısayollar (<code>NVDA+E</code>, ardından <code>Shift+P</code> ve <code>NVDA+E</code>, ardından <code>Shift+D</code>) eklendi. Ayrıca, Excel'in yerel "Formülü Değerlendir" iletişim kutusu artık tamamen erişilebilirdir; siz hesaplama adımlarında ilerlerken NVDA değerlendirilen sonuçları otomatik olarak okur!</li>
-<li><strong>Excel: Hücre İzleyici Pro Yükseltmeleri:</strong></li>
-<li><strong>Yuva Yöneticisi İletişim Kutusu (<code>NVDA+E</code>, ardından <code>Alt+M</code>):</strong> Etkin olarak izlenen tüm hücrelerinizi listeleyen bir iletişim kutusu açar. Birine anında atlamak için <code>Enter</code> tuşuna basın.</li>
-<li><strong>Geri Atla (<code>NVDA+E</code>, ardından <code>\</code>):</strong> Bir yuvayı kontrol ettikten sonra sizi anında önceki çalışma hücrenize geri ışınlar.</li>
-<li><strong>Doğrudan Yuvaya Atlama (<code>Alt</code> + <code>Yuva Numarası</code>):</strong> Öneki tamamen atlayıp atanmış bir hücre yuvasına anında atlayın.</li>
-<li><strong>Girdi Hareketleri Özelleştirmesi:</strong> Tüm Office uygulamalarındaki tüm özellikler, yerel NVDA Girdi Hareketleri iletişim kutusuna açıkça sunulmuştur; bu da size her klavye kısayolunu özelleştirme konusunda tam özgürlük sağlar.</li>
+<li><strong>PowerPoint: Tam Belge Analizörü (Deneysel) (<code>NVDA+E</code>, ardından <code>D</code>):</strong> NVDA'nın konuşma motorunu dondurmadan tüm sunumu haritalayan son derece gelişmiş, arka planda işlenen bir erişilebilirlik aracıdır. Derinlemesine gezilebilir bir Sanal İçindekiler Tablosu sağlar, Okuma Sırası Uyuşmazlıklarını (Görsel Sıra ile Z-Sırası karşılaştırması) algılar, "Metin Duvarı" (Wall of Text) slaytlarını işaretler ve SmartArt ile Veri Tabloları gibi karmaşık nesneleri haritalar.</li>
+<li><strong>PowerPoint: Slayt Düzeni Analizörü (Deneysel) (<code>NVDA+E</code>, ardından <code>L</code>):</strong> Tamamen sorunsuz ve duyarlı bir ekran okuyucu deneyimi sağlamak amacıyla uzamsal düzenini ve erişilebilirlik kısıtlamalarını anlamak için o anda etkin olan slaydınızı anında tarar. Yani burada, Excel'in sayfa düzeni analizörüne benzer şekilde geçerli slayt hakkında ayrıntılar alırsınız.</li>
+<li><strong>PowerPoint: Toplu Slayt Düzenleyici (Deneysel) (<code>NVDA+E</code>, ardından <code>X</code>):</strong> Excel özelliğine benzer şekilde, artık tamamen erişilebilir bir iletişim kutusu kullanarak birden çok PowerPoint slaydını tek seferde anında yeniden sıralayabilir, taşıyabilir ve düzenleyebilirsiniz.</li>
+<li><strong>PowerPoint: Şekil Hareketi Ses Modu (Deneysel):</strong> PowerPoint tuvaline 3B Uzamsal Ses ipuçları getirir. Bir nesneyi hareket ettirirken yönünü ve sınır limitlerini belirten işitsel geri bildirim sağlayarak uzamsal farkındalığı büyük ölçüde artırır. Belirtildiği gibi bu deneyseldir ve iyileştirmek için geri bildirimler beklenmektedir.</li>
+<li><strong>Word: Biçimlendirme Denetçisi (<code>NVDA+E</code>, ardından <code>F</code>):</strong> Görsel standartları sağlamak için Word belgenizi biçimlendirme tutarsızlıklarına karşı tarar.</li>
+<li><strong>Word: Belge Analizörü (<code>NVDA+E</code>, ardından <code>D</code>):</strong> Word belgenizin yapısal genel görünümünü anında açın. <em>(Paul'e özel bir takdir ve teşekkür notu: Bu özellik doğrudan onun harika "Word Access" eklentisinden ilham almıştır. Bu alandaki temel çalışmaları için kendisine derinden minnettarız!)</em></li>
+<li><strong>Word: Otomatik Dipnot Seslendirici:</strong> Özel BOA ayarlarınıza bağlı olarak, siz okurken dipnotlar artık otomatik olarak satır içi seslendirilecektir. <em>(Not: Sonnotlar ve açıklamalar için destek gelecekteki bir sürümde planlanmaktadır).</em></li>
+<li><strong>Excel: Gelişmiş Düzenleyici (Erişilebilir Formül Düzenleyici):</strong> Devasa formülleri değiştirmek için tam anlamıyla ezber bozan bir araç.<ul>
+<li><strong>Tek Dokunuş <code>NVDA+E</code>, ardından <code>F2</code>:</strong> Etkin hücrenin ham formül dizesini anında seslendirir (veya "No formula" duyurusunu yapar).</li>
+<li><strong>Çift Dokunuş <code>NVDA+E</code>, ardından <code>F2</code>:</strong> Devasa, iç içe geçmiş formülleri güvenle değiştirmek için tamamen erişilebilir, çok satırlı bir düzenleyici açar. Yerel <code>Enter</code> tuşu kolay okuma için satır sonları ekler ve <code>Ctrl+Enter</code> formülü Excel'e geri kaydeder.</li>
+<li><em>Güvenlik Kontrolleri:</em> Sayfanızı bozmadan önce sözdizimi hatalarını güvenle yakalar ve bir formül bozulursa sizi anında uyarmak için hesaplama sonrası hataları (<code>#NAME?</code> veya <code>#DIV/0!</code> gibi) algılar.</li>
 </ul>
-<h4>UX/UI Geliştirmeleri</h4>
+</li>
+<li><strong>Excel: Formül Denetimi ve Değerlendirme:</strong> Etkileyenleri (Precedents) ve Etkilenenleri (Dependents) güvenilir bir şekilde izlemek için özel kısayollar (<code>NVDA+E</code>, ardından <code>Shift+P</code> ve <code>NVDA+E</code>, ardından <code>Shift+D</code>) eklendi. Dahası, Excel'in yerel "Formülü Değerlendir" (Evaluate Formula) iletişim kutusu artık tamamen erişilebilir durumda; hesaplama adımlarında ilerledikçe NVDA değerlendirilen sonuçları otomatik olarak okur!</li>
+<li><strong>Excel: Hücre İzleyicisi Pro Yükseltmeleri:</strong> <ul>
+<li><strong>Yuva Yöneticisi İletişim Kutusu (<code>NVDA+E</code>, ardından <code>Alt+M</code>):</strong> Etkin olarak izlenen tüm hücrelerinizi listeleyen bir iletişim kutusu açar. Birine anında atlamak için <code>Enter</code> tuşuna basın.</li>
+<li><strong>Geri Dön (<code>NVDA+E</code>, ardından <code>\</code>):</strong> Bir yuvayı kontrol ettikten sonra sizi anında önceki çalışma hücrenize geri ışınlar.</li>
+<li><strong>Doğrudan Yuvaya Atla (<code>Alt</code> + <code>Slot Number</code>):</strong> Ön eki tamamen atlayın ve atanan bir hücre yuvasına anında atlayın.</li>
+</ul>
+</li>
+<li><strong>Girdi Hareketleri Özelleştirmesi:</strong> Tüm Office uygulamalarındaki tüm özellikler yerel NVDA Girdi Hareketleri iletişim kutusunda açıkça kullanıma sunulmuştur ve her klavye kısayolunu özelleştirmeniz için size tam özgürlük tanır.</li>
+</ul>
+<h4>UX/UI İyileştirmeleri</h4>
 <ul>
-<li><strong>Birleşik Gözatılabilir Raporlar:</strong> Eklenti genelinde birleşik bir HTML raporlama sistemi benimsedik. Excel Koşullu Biçimlendirme Duyurucusu, Düzen Çözümleyiciler ve Belge Çözümleyiciler gibi özellikler artık sadece devasa metin blokları konuşmuyor; sonuçları artık verileri kendi hızınızda incelemenize olanak tanıyan yerel, gezilebilir bir HTML penceresinde açılıyor.</li>
-<li><strong>Excel: Geliştirilmiş Etkilenenler/Etkileyenler İzlemesi:</strong> Excel'in yerel formül izleme kısayolları için konuşma çıktısı büyük ölçüde geliştirildi (Doğrudan Etkileyenler için <code>Ctrl+[</code> ve Doğrudan Etkilenenler için <code>Ctrl+]</code>). NVDA artık tam olarak hangi hücrelerin seçildiğini açıkça duyuracaktır.</li>
-<li><strong>Excel: Birleştirilmiş Hücre Desteği:</strong> Birleştirilmiş hücreler artık boşluk atlayan hücre izleyici tarafından doğru bir şekilde saptanıyor ve açıkça duyuruluyor.</li>
+<li><strong>Birleşik Göz Atılabilir Raporlar:</strong> Eklenti genelinde birleşik bir HTML raporlama sistemi benimsedik. Excel Koşullu Biçimlendirme Seslendirici, Düzen Analizörleri ve Belge Analizörleri gibi özellikler artık yalnızca devasa metin bloklarını konuşmakla kalmıyor; sonuçları artık yerel, gezilebilir bir HTML penceresinde açılıyor ve verileri kendi hızınızda incelemenize olanak tanıyor.</li>
+<li><strong>Excel: Geliştirilmiş Etkilenenler/Etkileyenler İzleme:</strong> Excel'in yerel formül izleme kısayolları (Doğrudan Etkileyenler için <code>Ctrl+[</code> ve Doğrudan Etkilenenler için <code>Ctrl+]</code>) için konuşma çıktısı büyük ölçüde iyileştirildi. NVDA artık tam olarak hangi hücrelerin seçildiğini açıkça seslendirecektir.</li>
+<li><strong>Excel: Birleştirilmiş Hücre Desteği:</strong> Birleştirilmiş hücreler artık boşluk atlayan hücre izleyici tarafından doğru şekilde algılanıyor ve açıkça seslendiriliyor.</li>
 </ul>
 <h4>Hata Düzeltmeleri</h4>
 <ul>
-<li><strong>Word: Liste Öğelerinin Çift Okunması:</strong> Belirli Word görünümlerinde NVDA'nın paragraf liste öğelerini çift okuması hatasını düzeltmek için geçici bir yama uygulandı.</li>
-<li><strong>Excel: Hücre İzleyici Yerelleştirme Hatası:</strong> Son çeviri yerelleştirme güncellemelerinin neden olduğu altta yatan izleme hataları giderildi.</li>
+<li><strong>Word: Liste Öğesi Çift Okuma:</strong> NVDA'nın belirli Word görünümlerinde paragraf liste öğelerini çift okuması hatasını düzeltmek için geçici bir yama uygulandı.</li>
+<li><strong>Excel: Hücre İzleyicisi Yerelleştirme Hatası:</strong> Son çeviri yerelleştirme güncellemelerinin neden olduğu temel izleme hataları çözüldü.</li>
 </ul>
-<h3>v1.6.1 sürümündeki Yenilikler</h3>
+<h3>v1.6.1 Sürümündeki Yenilikler</h3>
 <ul>
-<li><strong>Derin Dosya Yerelleştirmesi</strong>: %100 yerelleştirme kapsamı sağlamak için Excel geliştirme modüllerinin (Sayfa Düzeni Çözümleyici ve Hızlı Sayfa Taşıyıcı gibi) derinlerindeki eksik dize çevirileri düzeltildi.</li>
-<li><strong>Genişletilmiş Çeviri Desteği</strong>: Sisteme 7 yeni dil eklendi (Türkçe, Lehçe, Korece, Ukraynaca, Çekçe, Urduca ve Pencapça).
-  <em>(Not: Bu çeviriler yapay zeka tarafından oluşturulduğundan bazı küçük çeviri hataları veya yanlışlıklar olabilir.)</em></li>
+<li><strong>Derinlemesine Dosya Yerelleştirmesi</strong>: %100 yerelleştirme kapsamı sağlamak için Excel iyileştirme modüllerinin (Sayfa Düzeni Analizörü ve Hızlı Sayfa Taşıyıcı gibi) derinliklerindeki eksik dize çevirileri düzeltildi.</li>
+<li><strong>Genişletilmiş Çeviri Desteği</strong>: Sisteme 7 yeni dil eklendi (Türkçe, Lehçe, Korece, Ukraynaca, Çekçe, Urduca ve Pencapça). 
+  <em>(Not: Bu çeviriler yapay zeka tarafından oluşturulmuştur, bu nedenle bazı küçük çeviri hataları veya yanlışlıklar bulunabilir.)</em></li>
 </ul>
 <h3>v1.6.0</h3>
 <ul>
-<li><strong>Kapsamlı Çeviri Desteği</strong>: Eklenti artık 17 küresel dil desteğiyle tamamen yerelleştirildi.
-  <em>(Not: Bu çeviriler yapay zeka tarafından oluşturulduğundan bazı küçük çeviri hataları veya yanlışlıklar olabilir.)</em></li>
-<li><strong>Sıkı Kod Yönetimi</strong>: Tüm kod tabanında GPL-2.0 telif hakkı üst bilgileri uygulandı."""),</li>
+<li><strong>Kapsamlı Çeviri Desteği</strong>: Eklenti artık 17 küresel dil desteğiyle tamamen yerelleştirilmiştir. 
+  <em>(Not: Bu çeviriler yapay zeka tarafından oluşturulmuştur, bu nedenle bazı küçük çeviri hataları veya yanlışlıklar bulunabilir.)</em></li>
+<li><strong>Sıkı Kod Yönetişimi</strong>: Kod tabanının tamamına GPL-2.0 telif hakkı üstbilgileri uygulandı.</li>
 </ul>
 <h3>Sürüm 1.5.0</h3>
 <h4>Yeni Özellikler</h4>
-<h5>Veri Sonu Radarı</h5>
-<p>Büyük elektronik tablolarda gezinirken, boş bir hücrenin listenin sonuna geldiğiniz anlamına mı geldiğini yoksa verilerde sadece bir boşluk mu olduğunu söylemek zor olabilir. <strong>Veri Sonu Radarı</strong>, sizi boşlukta körüöküne ilerlemekten kurtarmak için akıllı bir çevre kontrolü görevi görür.
-Boş bir hücreye her girdiğinizde BOA, hareket yönünüzdeki kalan hücreleri anında tarar. Kesinlikle hiç veri kalmamışsa, proaktif olarak şu duyuruları yapar:
-* <em>"Aşağıda başka veri yok" ("No more data below")</em>
-* <em>"Yukarıda başka veri yok" ("No more data above")</em>
-* <em>"Sağda başka veri yok" ("No more data to the right")</em>
-* <em>"Solda başka veri yok" ("No more data to the left")</em>
-<strong>Yapılandırma Seçenekleri:</strong>
-Bu özelliği <code>NVDA Tercihleri -&gt; Ayarlar -&gt; BOA Office Enhancements</code> aracılığıyla yapılandırabilirsiniz. Elektronik tablolar gizli karmaşıklıklar içerebileceğinden (görünmez formüller veya daraltılmış satırlar gibi), radar üç çalışma modu sunar:
-1. <strong>Kapalı (Off)</strong>: Radarı tamamen devre dışı bırakır.
-2. <strong>Katı Bellek Denetimi (CountA) [Varsayılan]</strong>: En güvenli ve en hızlı yaklaşım. Elektronik tablonun ham belleğini kontrol eder. Altınızda herhangi bir şey saptarsa (gizli satırlar, metin, sayılar veya görünmez formüller dahil), yanlış alarmları önlemek için tamamen sessiz kalır. Yalnızca sayfanın geri kalanı matematiksel olarak %100 boş olduğunda "Başka veri yok" duyurusunu yapar.
-3. <strong>Yalnızca Görünür Veriler (Matematik Motoru)</strong>: Karmaşık sayfalar için tasarlanmış son derece gelişmiş bir motor. Gizli satırları ve görünmez formülleri (örneğin, <code>=""</code>) akıllıca filtreler. Yalnızca yolunuzda gerçek, görünür sayılar veya metinler kalmışsa sessiz kalır.</p>
+<h5>Veri Sonu Radarı (End of Data Radar)</h5>
+<p>Büyük elektronik tablolarda gezinirken boş bir hücrenin bir listenin sonuna ulaştığınız anlamına mı geldiğini yoksa verilerde yalnızca bir boşluk mu olduğunu anlamak zor olabilir. <strong>Veri Sonu Radarı</strong>, boş alanda körü körüne ok tuşlarıyla gezinmekten sizi kurtarmak için akıllı bir çevre kontrolü görevi görür.
+Boş bir hücreye her geçtiğinizde BOA, hareket yönünüzdeki kalan hücreleri anında tarar. Kesinlikle hiç veri kalmamışsa proaktif olarak şunu seslendirir:</p>
+<ul>
+<li><em>"No more data below"</em></li>
+<li><em>"No more data above"</em></li>
+<li><em>"No more data to the right"</em></li>
+<li><em>"No more data to the left"</em></li>
+</ul>
+<p><strong>Yapılandırma Seçenekleri:</strong>
+Bu özelliği <code>NVDA Preferences -&gt; Settings -&gt; BOA Office Enhancements</code> aracılığıyla yapılandırabilirsiniz. Elektronik tablolar gizli karmaşıklıklar (görünmez formüller veya daraltılmış satırlar gibi) içerebileceğinden radar üç çalışma modu sunar:</p>
+<ol>
+<li><strong>Off</strong>: Radarı tamamen devre dışı bırakır.</li>
+<li><strong>Strict Memory Check (CountA) [Default]</strong>: En güvenli ve en hızlı yaklaşımdır. Elektronik tablonun ham belleğini kontrol eder. Altınızda <em>herhangi bir şey</em> algılarsa (gizli satırlar, metin, sayılar veya görünmez formüller dahil), yanlış alarmları önlemek için tamamen sessiz kalır. Yalnızca sayfanın geri kalanı matematiksel olarak %100 boş olduğunda "No more data" duyurusunu yapar.</li>
+<li><strong>Visible Data Only (Math Engine)</strong>: Karmaşık sayfalar için tasarlanmış son derece gelişmiş bir motordur. Gizli satırları ve görünmez formülleri (ör. <code>=""</code>) akıllıca filtreler. Yalnızca yolunuzda gerçek, görünür sayılar veya metinler kalmışsa sessiz kalır.</li>
+</ol>
 <h3>Sürüm 1.4 - 2026-06-12</h3>
 <h4>Yeni Özellikler</h4>
 <ul>
-<li><strong>Hücre İzleyici:</strong> Belirli hücreleri bellek yuvalarına eşlemek için komut yollarını kullanın. Atanmış sayısal yuvayı kullanarak istediğiniz zaman geri atlayabilir ve bunları okuyabilirsiniz.</li>
-<li><strong>Sürekli İzleme:</strong> Yuvalara atanan hücreler arka planda otomatik olarak izlenir. Excel bir yeniden hesaplama veya hücre düzenleme tetiklerse, BOA yeni değeri anında duyurur. Komut yuvaları aracılığıyla manuel olarak açıp kapatın veya tümünü temizleyin.</li>
+<li><strong>Hücre İzleyicisi:</strong> Belirli hücreleri bellek yuvalarına eşlemek için komut yollarını kullanın. Atanan sayısal yuvayı kullanarak istediğiniz zaman geri dönebilir ve bunları okuyabilirsiniz.</li>
+<li><strong>Sürekli İzleme:</strong> Yuvalara atanan hücreler arka planda otomatik olarak izlenir. Excel yeniden hesaplama veya hücre düzenlemesi tetiklerse BOA yeni değeri anında seslendirir. Komut yuvaları aracılığıyla manuel olarak açıp kapatın veya tümünü temizleyin.</li>
 </ul>
 <h4>Hata Düzeltmeleri</h4>
 <h3>Sürüm 1.3.0 — 2026-06-05</h3>
-<p><em>Final sürümü.</em></p>
+<p><em>Nihai sürüm.</em></p>
 <h4>Yeni Özellikler</h4>
 <ul>
-<li><strong>Çalışma Sayfası Düzen Çözümleyici:</strong> Güçlü düzen tarama altyapısı eklendi. Sayfa Korumasını, etkin Sütun Filtrelerini, Gizli Çalışma Sayfası Sekmelerini ve gizli mutlak sınırları anında saptarken, bulunan veri bloklarını önbelleğe alır.</li>
-<li><strong>Kılavuzlu Veri Bloğu Gezintisi:</strong> Çözümleme sonrası gezinti, boş hücreleri sorunsuz bir şekilde atlayarak imlecin ana veri kümeleri arasında anında ışınlanmasını sağlar.</li>
-<li><strong>Koşullu Biçimlendirme Duyurucusu:</strong> Excel'in Koşullu Biçimlendirme kuralları tarafından değiştirilen hücrelerin dinamik rengini, yazı tipi stilini ve arka plan gölgesini otomatik olarak saptar ve okur.</li>
-<li><strong>Belirgin Ayar Hızlandırıcıları:</strong> NVDA mimarisine kesin olarak uymak için BOA Ayarları GUI'si tamamen elden geçirildi. Her özellik onay kutusu artık küresel olarak benzersiz bir <code>Alt+Harf</code> kısayoluna sahiptir, bu da klavye döngüsünü önler ve ilk harfle gezinti hatalarını ortadan kaldırır.</li>
+<li><strong>Sayfa Düzeni Analizörü:</strong> Güçlü düzen tarama altyapısı eklendi. Keşfedilen veri bloklarını önbelleğe alırken Çalışma Sayfası Korumasını, etkin Sütun Filtrelerini, Gizli Çalışma Sayfası Sekmelerini ve gizli mutlak sınırları anında algılar.</li>
+<li><strong>Rehberli Veri Bloğu Gezinmesi:</strong> Analiz sonrası gezinme, boş hücreleri sorunsuz bir şekilde atlayarak ana veri kümeleri arasında anında imleç ışınlamalarına olanak tanır.</li>
+<li><strong>Koşullu Biçimlendirme Seslendirici:</strong> Excel'in Koşullu Biçimlendirme kuralları tarafından değiştirilen hücrelerin dinamik rengini, yazı tipi stilini ve arka plan gölgesini otomatik olarak algılar ve okur.</li>
+<li><strong>Açık Ayar Hızlandırıcıları:</strong> NVDA mimarisine sıkı sıkıya uymak için BOA Ayarları GUI'si tamamen yenilendi. Artık her özellik onay kutusu küresel olarak benzersiz bir <code>Alt+Harf</code> kısayoluna sahiptir; bu da klavye döngüsünü önler ve ilk harfle gezinme hatalarını ortadan kaldırır.</li>
 </ul>
 <h4>Hata Düzeltmeleri</h4>
 <ul>
-<li><strong>Mutlak Kenar Sınırı Algılama:</strong> Etkin veri bloğunun çok dışında kalsalar bile gizli satırların/sütunların saptanmasını garanti etmek için yerel COM <code>UsedRange</code> kenar kontrolleri yerine mutlak 1D matematiksel sınır kontrolleri (<code>Row 1048576</code> ve <code>Column 16384</code>) getirildi.</li>
-<li><strong>Lazy COM Property Safe Bailouts:</strong> Milyonlarca bitişik gizli yapıyı değerlendirirken NVDA iş parçacığının dondurulmasını önlemek için COM özellik döngüleri güçlendirildi.</li>
+<li><strong>Mutlak Kenar Sınırı Algılama:</strong> Etkin veri bloğunun çok uzağında olsalar bile gizli satırların/sütunların algılanmasını garanti etmek için yerel COM <code>UsedRange</code> kenar kontrolleri mutlak 1B matematiksel sınır kontrolleriyle (<code>Row 1048576</code> ve <code>Column 16384</code>) değiştirildi.</li>
+<li><strong>Tembel COM Özelliği Güvenli Çıkışları:</strong> Milyonlarca bitişik gizli yapıyı değerlendirirken NVDA iş parçacığı donmalarını önlemek için COM özellik döngüleri sağlamlaştırıldı.</li>
 </ul>
 <h3>Sürüm 1.2.0 — 2026-06-03</h3>
-<p><em>Final sürümü.</em></p>
+<p><em>Nihai sürüm.</em></p>
 <h4>Yeni Özellikler</h4>
 <ul>
-<li><strong>App-Launch Caching:</strong> Büyük mimari revizyon. Çekirdek modüller artık tam olarak Office uygulamalarına odaklandığınızda geç yüklenir (lazy-load), bu da başlatma gecikmesini ortadan kaldırır, yeniden adlandırma iletişim kutularındaki 'bilinmeyen' (unknown) nesne odak hatasını tamamen çözer ve çoklu dosya kod tabanı yapısını korur.</li>
-<li><strong>Geliştirilmiş Hücre Takipçisi (1D COM Matematiği):</strong> Gizli hücre boşluğu algılama mantığı, yalnızca tek boyutlu kesitleri (<code>current_col</code> veya <code>current_row</code>) değerlendirecek şekilde yeniden yazıldı. Bu, COM hesaplama yükünü 16 milyondan fazla hücre kadar azaltarak gizli aralıkları atlarken oluşan gezinti donmalarını anında ortadan kaldırır.</li>
-<li><strong>İşlem Belleği Temizleme:</strong> Kullanıcının Excel'i ne zaman kapatıp yeniden açtığını saptamak için Excel Pencere Tanıtıcısı (<code>Hwnd</code>) takibi uygulandı. Bu, eski genel durum belleklerini aktif olarak siler ve yeni bir "Book1" açıldığında oluşan yanlış "Sayfa gizli" duyurusunu tamamen çözer.</li>
+<li><strong>Uygulama Başlatma Önbelleğe Alma:</strong> Büyük mimari yenileme. Çekirdek modüller artık tam olarak Office uygulamalarına odaklandığınızda gecikmeli yükleniyor (lazy-loaded); bu da önyükleme gecikmesini ortadan kaldırıyor, yeniden adlandırma iletişim kutularındaki 'unknown' nesne odaklanma aksaklığını tamamen çözüyor ve çok dosyalı kod tabanı yapısını koruyor.</li>
+<li><strong>Geliştirilmiş Hücre İzleyici (1B COM Matematiği):</strong> Gizli hücre boşluğu algılama mantığı yalnızca tek boyutlu kesitleri (<code>current_col</code> veya <code>current_row</code>) değerlendirecek şekilde yeniden yazıldı. Bu, COM hesaplama yükünü 16 milyondan fazla hücre azaltarak gizli aralıkların üzerinden atlarken oluşan gezinme donmalarını anında ortadan kaldırır.</li>
+<li><strong>İşlem Belleği Silme:</strong> Kullanıcının Excel'i kapatıp yeniden açtığını algılamak için Excel Pencere Tanıtıcısı (<code>Hwnd</code>) izleme uygulandı. Bu, eski genel durum belleğini etkin bir şekilde siler ve yeni bir "Book1" açarken oluşan yanlış "Sheet hidden" duyurusunu tamamen çözer.</li>
 </ul>
 <h4>Hata Düzeltmeleri</h4>
 <ul>
-<li><strong>Çift Seçim Duyurusu:</strong> Güvenilmez eşzamansız <code>winUser.getKeyState</code> kullanımından vazgeçilerek Shift+Yön tuşları kullanılırken çift duyuruları mükemmel şekilde bastırmak için <code>api.getLastInputGesture()</code> uygulandı.</li>
-<li><strong>Sınır Algılayıcıyı Devre Dışı Bırakma:</strong> Proaktif Sınır Algılayıcı, NVDA yerel gezinti kararlılığını korumak için devre dışı bırakıldı ve tamamen boşluk atlayan takipçiye geri dönüldü.</li>
+<li><strong>Çift Seçim Duyurusu:</strong> Güvenilmez eşzamansız <code>winUser.getKeyState</code> işlevinden uzaklaşıldı ve Shift+Ok tuşlarını kullanırken çift duyuruları mükemmel şekilde bastırmak için <code>api.getLastInputGesture()</code> uygulandı.</li>
+<li><strong>Sınır Algılayıcı Devre Dışı Bırakma:</strong> NVDA yerel gezinme kararlılığını korumak için Proaktif Sınır Algılayıcı devre dışı bırakıldı ve tamamen boşluk atlayan izleyiciye geri dönüldü.</li>
 </ul>
 <h3>Sürüm 1.1.0 — 2026-05-30</h3>
-<p><em>Final sürümü.</em></p>
+<p><em>Nihai sürüm.</em></p>
 <h4>Yeni Özellikler</h4>
 <ul>
-<li><strong>Ayarlar GUI'si:</strong> Özellikleri kolayca açıp kapatmak için <code>NVDA -&gt; Tercihler -&gt; Ayarlar</code> içine yerel bir BOA Office Enhancements paneli eklendi.</li>
-<li><strong>SafeRichEdit Kancası:</strong> Office 2024'teki RichEdit kontrolleriyle etkileşim kurarken sessiz NVDA çökmelerini önler.</li>
-<li><strong>Özelleştirilebilir Kısayollar:</strong> Tüm BOA kısayol tuşları artık NVDA'nın Girdi Hareketleri iletişim kutusunda "Better Office Accessibility" kategorisi altında tamamen sunulmuştur.</li>
-<li><strong>Excel: Gizli Satır/Sütun Atlamayı Algılama:</strong> Gizli satırları veya sütunları geçerken proaktif olarak duyuru yaparak filtrelenmiş verileri asla kaçırmamanızı sağlar. Ayarlardan açılıp kapatılabilir.</li>
+<li><strong>Ayarlar GUI'si:</strong> Özellikleri kolayca açıp kapatmak için <code>NVDA -&gt; Preferences -&gt; Settings</code> içine yerel bir BOA Office Enhancements paneli eklendi.</li>
+<li><strong>SafeRichEdit Kancası:</strong> Office 2024'teki RichEdit denetimleriyle etkileşime girerken sessiz NVDA çökmelerini önler.</li>
+<li><strong>Özelleştirilebilir Kısayol Tuşları:</strong> Tüm BOA kısayol tuşları artık "Better Office Accessibility" kategorisi altında NVDA'nın Girdi Hareketleri iletişim kutusunda tamamen kullanıma sunuldu.</li>
+<li><strong>Excel: Gizli Satır/Sütun Atlama Algılama:</strong> Gizli satırların veya sütunların üzerinden geçerken proaktif olarak seslendirir, filtrelenmiş verileri asla kaçırmamanızı sağlar. Ayarlardan açılıp kapatılabilir.</li>
 </ul>
 <h4>Hata Düzeltmeleri</h4>
 <ul>
-<li><strong>İş Parçacığı Güvenliği (Thread Safety):</strong> Tüm engelleyici gecikmeler (<code>time.sleep</code>) kaldırıldı ve arka plan işlemleri sırasında ekran okuyucunun asla teklememesini sağlamak amacıyla engelleyici olmayan NVDA eşzamansız geri çağırmalarıyla değiştirildi.</li>
+<li><strong>İş Parçacığı Güvenliği (Thread Safety):</strong> Arka plan işlemleri sırasında ekran okuyucunun asla takılmamasını sağlamak için tüm engelleyici gecikmeler (<code>time.sleep</code>) kaldırıldı ve engellemesiz NVDA eşzamansız geri çağırmalarıyla değiştirildi.</li>
 </ul>
 <h3>Sürüm 1.0.0 — 2026-05-24</h3>
 <p><em>İlk genel sürüm.</em></p>
 <h4>Yeni Özellikler</h4>
 <ul>
-<li><strong>Excel: Toplu Sayfa Düzenleyici:</strong> Tamamen erişilebilir bir iletişim kutunu kullanarak birden fazla sayfayı aynı anda anında yeniden sıralayın.</li>
-<li><strong>Excel: Hızlı Sayfa Taşıyıcı:</strong> Klavye komutlarıyla etkin sayfayı sola, sağa, başlangıca veya sona taşıyın.</li>
-<li><strong>Excel: Erişilebilir Sayfa Yeniden Adlandırma:</strong> Erişilemeyen yerel yeniden adlandırma alanını yakalar ve bunu güvenilir, erişilebilir bir iletişim kutusuyla değiştirir.</li>
-<li><strong>Excel: Akıllı Seçim Takibi:</strong> Çoklu hücre aralığı seçimlerini ve seçim kaldırmalarını doğru bir şekilde duyurur.</li>
-<li><strong>PowerPoint: Erişilebilir Renk Seçiciler:</strong> NVDA'nın Özel Renk iletişim kutusundaki RGB ve Hex değerlerini doğru bir şekilde okumasını sağlar.</li>
-<li><strong>PowerPoint: Standart Renk Izgarası Desteği:</strong> Erişilemeyen renk altıgen ızgarasındaki gizli Hex kodlarını okumak için yön tuşu gezintisini yakalar.</li>
+<li><strong>Excel: Toplu Sayfa Düzenleyici:</strong> Tamamen erişilebilir bir iletişim kutusu kullanarak birden çok sayfanın sırasını tek seferde anında değiştirin.</li>
+<li><strong>Excel: Hızlı Sayfa Taşıyıcı:</strong> Klavye komutları aracılığıyla etkin sayfayı sola, sağa, başa veya sona taşıyın.</li>
+<li><strong>Excel: Erişilebilir Sayfa Yeniden Adlandırma:</strong> Erişilemeyen yerel yeniden adlandırma alanını yakalar ve güvenilir erişilebilir bir iletişim kutusuyla değiştirir.</li>
+<li><strong>Excel: Akıllı Seçim İzleme:</strong> Çok hücreli aralık seçimlerini ve seçim kaldırmalarını doğru şekilde seslendirir.</li>
+<li><strong>PowerPoint: Erişilebilir Renk Seçiciler:</strong> NVDA'nın Özel Renk iletişim kutusu içindeki RGB ve Hex değerlerini doğru şekilde okumasını sağlar.</li>
+<li><strong>PowerPoint: Standart Renk Izgarası Desteği:</strong> Erişilemeyen renk altıgen ızgarasından gizli Hex kodlarını okumak için ok tuşu gezinmesini yakalar.</li>
+</ul>
+<hr />
+<h2>🙏 Emeği Geçenler ve Teşekkürler (Credits &amp; Acknowledgments)</h2>
+<ul>
+<li><strong>Paul (<code>paulber19</code>) — <em>Word Access</em> (<code>wordAccessEnhancement</code>, GPL-2.0):</strong> BOA'nın <strong>Word Belge Analizörü</strong> ve <strong>Word Belge Öğeleri Ayrıştırıcı</strong> özelliklerine ilham veren temel Word nesne özelliği ve numaralandırma kavramları için özel teşekkürler.</li>
+<li><strong>Vision Assistant Pro:</strong> BOA'nın Ayarlar panelindeki (<code>&amp;Excel</code>, <code>&amp;Word</code>, <code>&amp;PowerPoint</code>) erişilebilir sekmeli Not Defteri düzenine ilham verdiği için teşekkür ederiz.</li>
+<li><strong>Test Kullanıcıları ve Geri Bildirim Katkıda Bulunanlar:</strong> Gerçek dünya geri bildirimleri, hata raporları ve önerileriyle BOA'yı şekillendirmeye ve geliştirmeye yardımcı olan NVDA kullanıcılarına ve topluluk test uzmanlarına içten teşekkürler.</li>
 </ul>
 </body>
 </html>
