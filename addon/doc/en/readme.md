@@ -1,6 +1,6 @@
 # BOA: Better Office Accessibility
 
-BOA is a powerful suite of accessibility enhancements for Microsoft Office, outcome of AI assisted development; designed to vastly improve the screen reader experience for NVDA users. The Entire code base has been generated using Anti Gravity 2.0. It directly patches inaccessible UI components and introduces rapid navigation tools for Excel and PowerPoint.
+BOA is a powerful suite of accessibility enhancements for Microsoft Office, outcome of AI assisted development; designed to vastly improve the screen reader experience for NVDA users. The Entire code base has been generated using Anti Gravity 2.0. It directly patches inaccessible UI components and introduces rapid navigation tools for Excel, Word, and PowerPoint.
 
 ---
 
@@ -40,6 +40,16 @@ BOA is a powerful suite of accessibility enhancements for Microsoft Office, outc
 | **WORD ENHANCEMENTS** | | |
 | **Formatting Auditor** | `[Prefix]`, then `F` | Audits the current document for formatting inconsistencies |
 | **Document Analyzer** | `[Prefix]`, then `D` | Analyzes the current Word document layout and structure |
+| **Document Elements Dissector** | `[Prefix]`, then `E` | Opens the Elements Dissector dialog to inspect, navigate, and edit 20 Word document element types |
+| **Read Footnote at Cursor** | `[Prefix]`, then `N` | Single tap reads the footnote at the cursor with its formatting and embedded objects |
+| **Footnote Viewer / Editor** | `[Prefix]`, then `N` twice | Quick double-tap opens the formatted Rich Note Browser (for complex notes) or the Note Editor |
+| **Read Endnote at Cursor** | `[Prefix]`, then `Shift+N` | Single tap reads the endnote at the cursor with its formatting and embedded objects |
+| **Endnote Viewer / Editor** | `[Prefix]`, then `Shift+N` twice | Quick double-tap opens the formatted Rich Note Browser (for complex notes) or the Note Editor |
+| **Read Comment & Replies** | `[Prefix]`, then `C` | Single tap speaks the comment at the cursor, author, resolved state, reply count, and latest reply |
+| **Comment Editor & Replies** | `[Prefix]`, then `C` twice | Quick double-tap opens the Comment Editor and Thread Replies Viewer |
+| **Jump Back from Note Pane** | `[Prefix]`, then `\` | Restores your cursor to the saved main-document position after editing in Word's footnote or endnote pane |
+
+*(All of these commands can also be assigned direct standalone shortcuts in NVDA's Input Gestures dialog under `BOA (Better Office Accessibility)`.)*
 
 ---
 
@@ -49,11 +59,13 @@ BOA is a powerful suite of accessibility enhancements for Microsoft Office, outc
 
 #### 1. Sheet Layout Analyzer & Caching
 Instantly scan any Excel worksheet to understand its structure, hidden elements, and data blocks.
+
 * **How it works:** BOA quickly scans the sheet and announces active data blocks. It also warns you about **Hidden Worksheet Tabs**, active **Filters**, **Protected Modes**, and **Hidden Outer Boundaries** (e.g., if columns near the right edge of the sheet are hidden, preventing you from missing off-screen data).
 * **Data Navigation:** After scanning, you can use the data block jump hotkeys to instantly warp your cursor between discovered data blocks, effortlessly bypassing thousands of empty cells.
 
 #### 2. Bulk Sheet Organizer
 Instantly reorder and arrange multiple sheets at once using a fully accessible dialog .
+
 * **How it works:** Opens a dialog where you can select a sheet and map it to a new position. Scheduled moves are listed in a data table (press `Del` to remove a mistake). Click `OK` and your workbook is rearranged instantly.
 
 #### 3. Quick Sheet Mover
@@ -78,15 +90,15 @@ reads if cell or range selected or unselected.
 * **Cell Monitor:** Use command paths to map specific cells to memory slots. You can jump back and read them anytime using the assigned numerical slot.
 * **Continuous Monitoring:** Slotted cells are automatically monitored in the background. If Excel triggers a recalculation or cell edit, BOA instantly announces the new value. Toggle manually or clear all via command slots.
 * **Excel: Cell Monitor Pro Upgrades:** 
-  - **Slot Manager Dialog (`NVDA+E`, then `Alt+M`):** Opens a dialog listing all your actively monitored cells. Press `Enter` to instantly jump to one.
-  - **Warp Back (`NVDA+E`, then `\`):** Instantly teleports you back to your previous working cell after checking a slot.
-  - **Direct Slot Jump (`Prefix + Alt` + `Slot Number`):** Bypass the instantly jump to an assigned cell slot.
+    - **Slot Manager Dialog (`NVDA+E`, then `Alt+M`):** Opens a dialog listing all your actively monitored cells. Press `Enter` to instantly jump to one.
+    - **Warp Back (`NVDA+E`, then `\`):** Instantly teleports you back to your previous working cell after checking a slot.
+    - **Direct Slot Jump (`Prefix + Alt` + `Slot Number`):** Bypass the instantly jump to an assigned cell slot.
 
 #### 9 Power editor
 * **Excel: The Power Editor (Accessible Formula Editor):** An absolute game-changer for modifying massive formulas.
-  - **Single-Tap `NVDA+E`, then `F2`:** Instantly announces the raw formula string of the active cell (or announces "No formula").
-  - **Double-Tap `NVDA+E`, then `F2`:** Opens a fully accessible, multi-line editor to safely modify massive, nested formulas. Native `Enter` adds line breaks for easy reading, and `Ctrl+Enter` saves it back to Excel.
-  - *Safety Checks:* Safely traps syntax errors before they corrupt your sheet, and detects post-calculation errors (like `#NAME?` or `#DIV/0!`) to instantly warn you if a formula broke.
+    - **Single-Tap `NVDA+E`, then `F2`:** Instantly announces the raw formula string of the active cell (or announces "No formula").
+    - **Double-Tap `NVDA+E`, then `F2`:** Opens a fully accessible, multi-line editor to safely modify massive, nested formulas. Native `Enter` adds line breaks for easy reading, and `Ctrl+Enter` saves it back to Excel.
+    - *Safety Checks:* Safely traps syntax errors before they corrupt your sheet, and detects post-calculation errors (like `#NAME?` or `#DIV/0!`) to instantly warn you if a formula broke.
 
 #### 10 Formula auditing and evaluation enhancements:
 * **Excel: Formula Auditing & Evaluation:** Added custom shortcuts (`NVDA+E`, then `Shift+P` and `NVDA+E`, then `Shift+D`) to reliably trace Precedents and Dependents. Furthermore, Excel's native "Evaluate Formula" dialog is now fully accessible; NVDA automatically reads the evaluated results as you step through the calculation!
@@ -119,24 +131,41 @@ reads if cell or range selected or unselected.
 #### 1. Document Analyzer inspired and derived from Paul's word access addon:
 * **Word: Document Analyzer (`NVDA+E`, then `D`):** Instantly pull up a structural overview of your Word document. *(A special note of credit and thanks to Paul: This feature was directly inspired by his brilliant "Word Access" add-on. We are deeply grateful for his foundational work in this space!)*
 
-#### 2 Formatting Auditor
+#### 2. Formatting Auditor
 * **Word: Formatting Auditor (`NVDA+E`, then `F`):** Scans your Word document for formatting inconsistencies to ensure visual standards.
 
-#### 3. Footnotes, Endnotes & Comments Reading & Editing Engine
-* **Continuous & Inline Reading:** Automatically reads Footnotes, Endnotes, and Comments inline as you navigate. Includes an optional **Acoustic Earcon Mode** that frames annotations with pleasant high- and low-pitch beeps to cleanly distinguish notes from body text.
-* **On-Demand Inspection & Quick Editing:**
-  - **Footnotes (`NVDA+E`, then `N`):** Single tap reads the footnote at the cursor; quick double-tap opens the accessible **Footnote Editor** dialog.
-  - **Endnotes (`NVDA+E`, then `Shift+N`):** Single tap reads the endnote at the cursor; quick double-tap opens the accessible **Endnote Editor** dialog.
-  - **Comments & Replies (`NVDA+E`, then `C`):** Single tap reads the comment, author, and replies count at the cursor; quick double-tap opens the **Comment Editor & Thread Viewer**.
-  - *Full Customization:* All on-demand scripts are fully exposed in NVDA's Input Gestures dialog under `BOA (Better Office Accessibility)`.
+#### 3. Footnotes, Endnotes & Comments Engine
+A unified reading, browsing, and editing system for Word annotations across both modern Microsoft 365 (UIA) and classic Word.
 
-#### 4. Document Elements Dissector
-* **Word: Document Elements Dissector (`NVDA+E`, then `E`):** Surgically inspects, navigates, and modifies document elements (comments, revisions, footnotes, tables, equations, citations, bookmarks, etc.) in Word. A comprehensive, non-blocking navigation and inspection workstation supporting 20 distinct element types with live text preview, in-place actions, and conflict-free shortcuts.
+* **Character & Word Navigation Mode:** Configure **Footnotes**, **Endnotes**, and **Comments** independently in BOA Settings (`Default NVDA behavior`, `Announce content (speech only)`, or `Announce content with acoustic earcons (beeps)`). Footnotes read inline by default; optional subtle tones (**600 Hz** opening / **400 Hz** closing) separate annotation content from body text, and moving inside a commented phrase avoids repetitive announcements.
+* **Continuous Reading & Say All Mode:** Optionally announce footnotes, endnotes, and comments inline during **Say All**, line, paragraph, and chunk reading (`Off` by default, or switch to `Speech only` or `Speech with acoustic earcons` with separate checkboxes for footnotes, endnotes, active comments, and ignoring resolved comments). Rich notes speak nested lists, hyperlinks, tables, images, charts, embedded objects, and equations smoothly in order.
+* **On-Demand Inspection & Smart Routing (`NVDA+E`, then `N`, `Shift+N`, `C`):**
+    - **Single Tap:** Speaks the footnote (`N`), endnote (`Shift+N`), or comment (`C`) at your cursor—including author, resolved status, reply count, and latest reply for comments.
+    - **Double-Tap (`< 0.5 s`):**
+        * **Plain-Text Notes:** Opens the **Note Editor** with a 4-column overview (`Mark / Index`, `Contents`, `Page`, `Preview`) or a **`Page X` Folder Tree View** (`Alt+V`), letting you edit and save plain text (`Alt+S` / `Ctrl+S`).
+        * **Complex Notes (Rich Note Browser):** Notes containing tables, images, charts, equations, lists, links, or fields open in a navigable **Browse Mode viewer** (on NVDA 2026.3+, falling back cleanly to the Note Editor on older versions) preserving clickable links and structured tables. Use **`Alt+W`** (*Edit in Word*), **`Alt+P` / `Alt+N`** (*Previous / Next Note*, when 2+ notes exist), **`Alt+L`** (*All Notes List*), **`Alt+E`** (*Edit Plain Text*, plain notes only), **`Alt+C`** (*Copy*), or **`Escape`** (*Close*).
+        * **Comments:** Opens the **Comment Editor & Thread Viewer** with a 3-column list (`Author`, `Status`, `Comment Preview`) or a **Comment & Replies Tree View** (`Alt+V`), editable comment box (`Alt+S` / `Ctrl+S`), and a read-only replies panel.
+* **Page & Overflow Reporting + Safety Guard:** Shows both the main-text reference page and whether a footnote overflows onto another page or where an endnote body appears. Plain-text editing is safely blocked on rich notes so embedded tables, images, links, or equations cannot be wiped out accidentally—guiding you to **Edit in Word (`Alt+W`)** instead.
+* **Edit in Word & Return Anchor (`NVDA+E`, then `\`):** Choosing **Edit in Word (`Alt+W`)** in the Note Browser or Note Editor jumps straight into Word's footnote/endnote pane and speaks the line cleanly. When finished editing, press **`NVDA+E`, then `\`** to return directly to your exact saved spot in the main document and hear the restored line.
+* **Dialog Keyboard Shortcuts:** Inside the Note and Comment Editors, press **`Alt+V`** to jump to Presentation View (`List view` / `Tree view`), **`Ctrl+Tab` or `F6`** to move between the Notes/Comments list or tree and the text editor, **`Alt+B`** to open Browse Formatted, **`Alt+S` or `Ctrl+S`** to save, and **`Escape`** to cancel/close.
+* **Customizable Gestures:** All on-demand scripts can also be bound directly in NVDA's Input Gestures dialog under `BOA (Better Office Accessibility)`.
+
+#### 4. Document Elements Dissector (`NVDA+E`, then `E`)
+A non-blocking Word workstation for scanning, exploring, navigating, and modifying document elements without freezing NVDA.
+
+* **20 Element Types (`Alt+E`):** Inspect **Comments**, **Revisions (Track Changes)**, **Footnotes**, **Endnotes**, **Bookmarks**, **Headings / Titles**, **Tables**, **Hyperlinks**, **Fields**, **Form Fields**, **Content Controls**, **Drawing Shapes (Floating)**, **Inline Shapes (Text Layer)**, **Frames**, **Sections**, **Spelling Errors**, **Grammatical Errors**, **Math Equations**, **Citations & References**, and **Captions (Figures & Tables)**.
+* **5 Search Scopes (`Alt+S`) & Incremental Loading:** Scan **Selection / Cursor Area** (or enclosing paragraph), **Whole Document**, **Current Page**, **Cursor to End of Document**, or **Start of Document to Cursor**. Large documents scan in responsive batches with a **Load More (`Alt+L`)** button to fetch additional items on demand.
+* **List View & Smart Tree View (`Alt+V`):** Switch instantly between a flat **List view** and a type-aware **Tree view** without re-scanning Word—including nested H1–H9 outline levels for Headings, `Page X` anchor folders with overflow badges for Footnotes/Endnotes, Active vs. Resolved folders with expandable replies for Comments, Verified vs. Unresolved bibliography status for Citations, Missing Alt Text vs. Has Alt Text / Text Boxes for Shapes, Uniform vs. Irregular structure for Tables, and grouped categories for Revisions, Hyperlinks, Bookmarks, Captions, Fields, Content Controls, and Equations.
+* **Rich Metadata Preview (`Alt+P`):** Read element-specific details at a glance—such as linear Math Equations and surrounding context, bibliography source verification and sentence context for Citations, adjacent figure/table checks for Captions, Section page setup (margins in cm, paper size, orientation, break type), Form Field status/help prompts, Content Control types and checked states, Shape/Frame dimensions, spelling suggestions, and Microsoft Editor review guidance for grammar errors.
+* **In-Place Actions & Shortcuts:**
+    - **Navigation & Reading:** **`Enter`** or **`Alt+G`** (*Go To* element in Word, or toggle folder in Tree View), **`Ctrl+Tab` / `F6`** (switch between filters and results), **`Space`** (speak full text/folder state), **`Ctrl+Space`** (announce latest comment reply), **`Alt+C`** (*Copy All* summary), **`Escape`** (*Close*).
+    - **Editing & Actions:** **`Alt+O` / `Ctrl+O`** (*Open Link*), **`Alt+N` / `F2`** (*Rename Bookmark*), **`Alt+A`** (*Apply* spelling correction or *Accept* revision), **`Alt+J`** (*Reject* revision), **`Alt+T` / `Ctrl+T`** (*Edit Alt Text* on shapes), **`Alt+R`** (*Reply* to comment), **`Alt+M` / `Ctrl+M`** (*Modify Text* on comments or plain footnotes/endnotes), **`Alt+U` / `Ctrl+U`** (*Modify Author* on comments), and **`Alt+D` / `Delete`** (*Delete* supported items, or reject confirmation for revisions).
 
 ### Infrastructure & Technical Mechanisms
 
 #### The Command Prefix Mode
 To prevent keystroke conflicts with other NVDA plugins, BOA uses a **Command Prefix Mode**:
+
 1. Press the activation hotkey to enter Command Mode. You will hear a high-pitched beep. Default is NVDA plus E.
 2. Press a secondary key to trigger a specific feature.
 3. If you press an invalid key, you will hear an error beep.
@@ -150,14 +179,14 @@ To prevent keystroke conflicts with other NVDA plugins, BOA uses a **Command Pre
 
 #### Security & Integration Boundaries
 * Clipboard injections strictly verify window foreground process IDs to prevent leakage of data into other applications.
-* some Custom hotkeys are fully exposed in NVDA's Input Gestures dialog under the "Better Office Accessibility" category.
+* Custom hotkeys across Excel, Word, and PowerPoint are exposed in NVDA's Input Gestures dialog under the `"BOA (Better Office Accessibility)"` category.
 
 ---
 
 ## 📋 Requirements
 
-* **NVDA:** Version 2026.1.0 or later.
-* **Applications:** Microsoft Excel & Microsoft PowerPoint.
+* **NVDA:** Version 2026.1.0 or later (tested through 2026.3.1).
+* **Applications:** Microsoft Excel, Microsoft Word, and Microsoft PowerPoint.
 
 ---
 
@@ -172,13 +201,18 @@ To prevent keystroke conflicts with other NVDA plugins, BOA uses a **Command Pre
 ## 🛠️ Changelog
 ### Version 3.0.0
 #### New Features
-* **Word: Document Elements Dissector (`NVDA+E`, then `E`):** A comprehensive, non-blocking navigation and surgical inspection workstation for Microsoft Word documents. Provides instant background scanning and dissection across 20 distinct element types (Comments, Revisions, Footnotes, Endnotes, Bookmarks, Headings, Tables, Hyperlinks, Fields, Form Fields, Content Controls, Drawing Shapes, Inline Shapes, Frames, Sections, Spelling Errors, Grammatical Errors, Math Equations, Citations & References, and Captions) with live text preview, in-place actions, and conflict-free keyboard shortcuts.
-* **STEM & Academic Package:** Integrated native support for Math Equations (`doc.OMaths`) with linear UnicodeMath preview, Citations & References (`wdFieldCitation`) cross-referenced against `doc.Bibliography.Sources`, and numbered Captions (`wdFieldSequence`) with adjacent object proximity audits.
-* **Interactive Action Engines:** Built-in Revision management (`&Accept` `Alt+A`, `Re&ject` `Alt+J`), in-place Comment text and author modification (`Alt+M` / `Alt+U`), and Footnote & Endnote safe text editing protected by the Safe Rich Content Guard.
-* **Deep Metadata Expansion:** Rich PageSetup details (margins in cm, orientation, paper size), Content Control 10-type taxonomy and checkbox state, Table uniformity checks (`tbl.Uniform`), Field dual preview, FormField status/help prompts, Heading Word style names, Bookmark StoryType, Frame dimensions in cm, and Hyperlink type/sub-address targets.
-* **Empty List Accessibility:** Accessible static placeholder row and speech announcements when 0 elements are discovered in a scope.
-* **Comment Threading & Replies:** Filtered child comment replies to eliminate clutter, added reply count indicators in the list, and introduced `Ctrl+Space` to announce the latest reply.
-* **Infallible Offset Navigation:** Stored exact `[start_pos, end_pos]` offsets for all element types with decoupled post-modal COM selection and anti-freeze guards.
+* **Word: Document Elements Dissector (`NVDA+E`, then `E`):** A fast, responsive workstation to scan, browse, and edit **20 Word document element types**—including Comments, Tracked Revisions, Footnotes, Endnotes, Bookmarks, Headings, Tables, Hyperlinks, Fields, Form Fields, Content Controls, Floating & Inline Shapes, Frames, Sections, Spelling Errors, Grammatical Errors, Math Equations, Citations & References, and Captions. Includes 5 search scopes, batch loading (**Load More**, `Alt+L`), rich previews, and in-place actions (jump to element, open links, rename bookmarks, apply spelling fixes, edit alt text, reply/edit comments, and accept/reject revisions).
+* **Word: Footnotes, Endnotes & Comments Engine (`NVDA+E`, then `N`, `Shift+N`, `C`, `\`):**
+    - **Separate Character vs. Continuous Reading:** Choose whether Footnotes, Endnotes, and Comments are read during character/word navigation, during Say All / line / paragraph reading, or both—with optional gentle framing tones (**600 Hz** start / **400 Hz** end) and controls to ignore resolved comments.
+    - **On-Demand Reading & Smart Viewers:** Single-tap `N` (footnote), `Shift+N` (endnote), or `C` (comment) to hear full details at your cursor; double-tap to edit plain notes, manage comment threads, or browse rich notes (with tables, images, equations, lists, and links) in an accessible **Browse Mode** viewer on NVDA 2026.3+.
+    - **Page Overflow & Safe Editing:** Shows where footnotes and endnotes sit or overflow across pages, protects complex notes from accidental plain-text overwrites, and lets you jump into Word (**Edit in Word**, `Alt+W`) and jump right back to your exact reading spot with `NVDA+E`, then `\`.
+    - **Customizable Gestures:** All commands can be assigned custom shortcuts in NVDA's Input Gestures dialog under `BOA (Better Office Accessibility)`.
+* **List View & Tree View Presentations (`Alt+V`):** Added a remembered **List view / Tree view** toggle across the Elements Dissector, Note Editor (`Page X` folders), and Comment Editor (comment reply threads), with `Ctrl+Tab` / `F6` pane switching and zero focus jumping when views update.
+
+#### UX/UI & Compatibility Improvements
+* **Expanded Word Settings Tab:** Replaced the old single footnote dropdown with separate settings for Elements Dissector, per-type character/word navigation, Say All continuous reading, comment filtering, and on-demand hotkeys—automatically preserving your previous BOA settings.
+* **Improved Word 365 & Classic Word Reliability:** Strengthened Word document access in **Document Analyzer** and across annotation reading so features work consistently in both Modern Microsoft 365 and Classic Word.
+* **NVDA 2026.3.1 Support:** Tested and updated compatibility for NVDA 2026.3.1.
 
 ### Version 2.0.1
 #### UX/UI Enhancements
@@ -195,14 +229,14 @@ To prevent keystroke conflicts with other NVDA plugins, BOA uses a **Command Pre
 * **Word: Document Analyzer (`NVDA+E`, then `D`):** Instantly pull up a structural overview of your Word document. *(A special note of credit and thanks to Paul: This feature was directly inspired by his brilliant "Word Access" add-on. We are deeply grateful for his foundational work in this space!)*
 * **Word: Automated Footnote Announcer:** Footnotes will now be automatically announced inline as you read, depending on your custom BOA settings. *(Note: Support for endnotes and comments is planned for a future release).*
 * **Excel: The Power Editor (Accessible Formula Editor):** An absolute game-changer for modifying massive formulas.
-  - **Single-Tap `NVDA+E`, then `F2`:** Instantly announces the raw formula string of the active cell (or announces "No formula").
-  - **Double-Tap `NVDA+E`, then `F2`:** Opens a fully accessible, multi-line editor to safely modify massive, nested formulas. Native `Enter` adds line breaks for easy reading, and `Ctrl+Enter` saves it back to Excel.
-  - *Safety Checks:* Safely traps syntax errors before they corrupt your sheet, and detects post-calculation errors (like `#NAME?` or `#DIV/0!`) to instantly warn you if a formula broke.
+    - **Single-Tap `NVDA+E`, then `F2`:** Instantly announces the raw formula string of the active cell (or announces "No formula").
+    - **Double-Tap `NVDA+E`, then `F2`:** Opens a fully accessible, multi-line editor to safely modify massive, nested formulas. Native `Enter` adds line breaks for easy reading, and `Ctrl+Enter` saves it back to Excel.
+    - *Safety Checks:* Safely traps syntax errors before they corrupt your sheet, and detects post-calculation errors (like `#NAME?` or `#DIV/0!`) to instantly warn you if a formula broke.
 * **Excel: Formula Auditing & Evaluation:** Added custom shortcuts (`NVDA+E`, then `Shift+P` and `NVDA+E`, then `Shift+D`) to reliably trace Precedents and Dependents. Furthermore, Excel's native "Evaluate Formula" dialog is now fully accessible; NVDA automatically reads the evaluated results as you step through the calculation!
 * **Excel: Cell Monitor Pro Upgrades:** 
-  - **Slot Manager Dialog (`NVDA+E`, then `Alt+M`):** Opens a dialog listing all your actively monitored cells. Press `Enter` to instantly jump to one.
-  - **Warp Back (`NVDA+E`, then `\`):** Instantly teleports you back to your previous working cell after checking a slot.
-  - **Direct Slot Jump (`Alt` + `Slot Number`):** Bypass the prefix entirely and instantly jump to an assigned cell slot.
+    - **Slot Manager Dialog (`NVDA+E`, then `Alt+M`):** Opens a dialog listing all your actively monitored cells. Press `Enter` to instantly jump to one.
+    - **Warp Back (`NVDA+E`, then `\`):** Instantly teleports you back to your previous working cell after checking a slot.
+    - **Direct Slot Jump (`Alt` + `Slot Number`):** Bypass the prefix entirely and instantly jump to an assigned cell slot.
 * **Input Gestures Customization:** All features across all Office apps have been explicitly exposed to the native NVDA Input Gestures dialog, granting you complete freedom to customize every keyboard shortcut.
 
 #### UX/UI Enhancements
@@ -222,19 +256,22 @@ To prevent keystroke conflicts with other NVDA plugins, BOA uses a **Command Pre
 ### v1.6.0
 * **Comprehensive Translation Support**: The add-on is now fully localized with support for 17 global languages. 
   *(Note: These translations were generated by AI, so some minor translation errors or inaccuracies may be present.)*
-* **Strict Code Governance**: Applied GPL-2.0 copyright headers across the entire codebase."""),
+* **Strict Code Governance**: Applied GPL-2.0 copyright headers across the entire codebase.
 
 ### Version 1.5.0 
 #### New Features
 ##### End of Data Radar
 When navigating through large spreadsheets, it can be difficult to tell if an empty cell means you've reached the end of a list, or if there is simply a gap in the data. The **End of Data Radar** acts as a smart perimeter check to save you from blindly arrowing through empty space.
 Whenever you navigate into an empty cell, BOA instantly scans the remaining cells in your direction of travel. If there is absolutely no data left, it will proactively announce:
+
 * *"No more data below"*
 * *"No more data above"*
 * *"No more data to the right"*
 * *"No more data to the left"*
+
 **Configuration Options:**
 You can configure this feature via `NVDA Preferences -> Settings -> BOA Office Enhancements`. Because spreadsheets can contain hidden complexities (like invisible formulas or collapsed rows), the radar provides three operating modes:
+
 1. **Off**: Disables the radar entirely.
 2. **Strict Memory Check (CountA) [Default]**: The safest and fastest approach. It checks the raw memory of the spreadsheet. If it detects *anything* below you (including hidden rows, text, numbers, or invisible formulas), it stays completely silent to prevent false alarms. It only announces "No more data" when the remainder of the sheet is 100% mathematically blank.
 3. **Visible Data Only (Math Engine)**: A highly advanced engine designed for complex sheets. It intelligently filters out hidden rows and invisible formulas (e.g., `=""`). It will only stay silent if there are actual, visible numbers or text left in your path.
@@ -293,3 +330,11 @@ You can configure this feature via `NVDA Preferences -> Settings -> BOA Office E
 * **Excel: Smart Selection Tracking:** Accurately announces multi-cell range selections and deselections.
 * **PowerPoint: Accessible Color Pickers:** Enables NVDA to accurately read RGB and Hex values inside the Custom Color dialog.
 * **PowerPoint: Standard Color Grid Support:** Intercepts arrow key navigation to read hidden Hex codes from the inaccessible color hexagon grid.
+
+---
+
+## 🙏 Credits & Acknowledgments
+
+* **Paul (`paulber19`) — *Word Access* (`wordAccessEnhancement`, GPL-2.0):** Special thanks for foundational Word object property and enumeration concepts that inspired BOA's **Word Document Analyzer** and **Word Document Elements Dissector**.
+* **Vision Assistant Pro:** Acknowledged for inspiring the accessible tabbed Notebook layout in BOA's Settings panel (`&Excel`, `&Word`, `&PowerPoint`).
+* **Testers & Feedback Contributors:** Sincere thanks to the NVDA users and community testers whose real-world feedback, bug reports, and suggestions help shape and refine BOA.
