@@ -23,7 +23,7 @@ Key Features:
     - PowerPoint Color Pickers: Read hidden Hex and RGB codes inside standard color grids.
     
     Please refer to the add-on help documentation for a complete list of features and shortcuts."""),
-    "addon_version": "3.0.0",
+    "addon_version": "3.0.1",
     # Author(s)
     "addon_author": "MisterK with Anti Gravity2 <ravana.krn@gmail.com>",
     # URL for the add-on documentation support
@@ -35,11 +35,15 @@ Key Features:
     # Minimum NVDA version supported
     "addon_minimumNVDAVersion": "2026.1.0",
     # Last NVDA version supported/tested
-    "addon_lastTestedNVDAVersion": "2026.3.1",
+    "addon_lastTestedNVDAVersion": "2026.3.2",
     # True if the addon requires an update to the manifest format.
     "addon_updateChannel": None,
     # Changelog URL or None
-    "addon_changelog": _("""### Version 3.0.0
+    "addon_changelog": _("""### Version 3.0.1
+#### UX/UI & Compatibility Improvements
+* **NVDA 2026.3.2 Support:** Tested and updated compatibility for NVDA 2026.3.2.
+
+### Version 3.0.0
 #### New Features
 * **Word: Document Elements Dissector (`NVDA+E`, then `E`):** A fast, responsive workstation to scan, browse, and edit **20 Word document element types**—including Comments, Tracked Revisions, Footnotes, Endnotes, Bookmarks, Headings, Tables, Hyperlinks, Fields, Form Fields, Content Controls, Floating & Inline Shapes, Frames, Sections, Spelling Errors, Grammatical Errors, Math Equations, Citations & References, and Captions. Includes 5 search scopes, batch loading (**Load More**, `Alt+L`), rich previews, and in-place actions (jump to element, open links, rename bookmarks, apply spelling fixes, edit alt text, reply/edit comments, and accept/reject revisions).
 * **Word: Footnotes, Endnotes & Comments Engine (`NVDA+E`, then `N`, `Shift+N`, `C`, `\\`):**
