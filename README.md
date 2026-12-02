@@ -185,7 +185,7 @@ To prevent keystroke conflicts with other NVDA plugins, BOA uses a **Command Pre
 
 ## 📋 Requirements
 
-* **NVDA:** Version 2026.1.0 or later (tested through 2026.3.1).
+* **NVDA:** Version 2026.1.0 or later (tested through 2026.3.2).
 * **Applications:** Microsoft Excel, Microsoft Word, and Microsoft PowerPoint.
 
 ---
@@ -199,6 +199,10 @@ To prevent keystroke conflicts with other NVDA plugins, BOA uses a **Command Pre
 ---
 
 ## 🛠️ Changelog
+### Version 3.0.1
+#### UX/UI & Compatibility Improvements
+* **NVDA 2026.3.2 Support:** Tested and updated compatibility for NVDA 2026.3.2.
+
 ### Version 3.0.0
 #### New Features
 * **Word: Document Elements Dissector (`NVDA+E`, then `E`):** A fast, responsive workstation to scan, browse, and edit **20 Word document element types**—including Comments, Tracked Revisions, Footnotes, Endnotes, Bookmarks, Headings, Tables, Hyperlinks, Fields, Form Fields, Content Controls, Floating & Inline Shapes, Frames, Sections, Spelling Errors, Grammatical Errors, Math Equations, Citations & References, and Captions. Includes 5 search scopes, batch loading (**Load More**, `Alt+L`), rich previews, and in-place actions (jump to element, open links, rename bookmarks, apply spelling fixes, edit alt text, reply/edit comments, and accept/reject revisions).
